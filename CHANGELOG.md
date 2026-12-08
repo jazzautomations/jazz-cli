@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.1 — 2026-12-08
+
+DNS real no Android/Termux e a primeira fatia do servidor ACP para clientes externos.
+
+- **Termux passa a resolver DNS pelo Android.** Binários Go puros não acham `/etc/resolv.conf` no Android e caíam em loopback (`[::1]:53`), fazendo todo provedor parecer morto. Em Android 10+ o jazz agora fala com o `dnsproxyd` do sistema, preservando DNS da rede, VPN e Private DNS. Validado no Samsung A22 no contexto real do Termux: `doctor` voltou a alcançar o Kilo e os modelos `nemotron-3-ultra`/`nemotron-3.5-lightning` responderam com `--strict-model`, sem `proot`, `LD_PRELOAD` ou proxy DNS improvisado.
+- **Novo `jazz acp`.** Servidor Agent Client Protocol v1 em stdin/stdout para OpenBot, Zed e clientes compatíveis: `initialize`, `session/new`, `session/load`, `session/prompt` com streaming de texto/ferramentas, `session/cancel` e `session/request_permission`. Cada prompt roda pelo mesmo motor auditável do `jazz -p`; a continuação da conversa retoma a sessão interna do jazz.
+- **Aprovação machine-to-machine sem abrir yolo.** O filho ACP roda em modo ask e encaminha a decisão ao cliente; EOF, cancelamento ou resposta inválida negam. Aprovações persistem pelas regras já existentes do jazz, sem contorno novo para pasta não confiável.
+- **Interop medida.** O cliente oficial `@agentclientprotocol/sdk` 1.9.0 — a versão embutida no OpenBot 0.81.3 — completou handshake, prompt offline e tool call contra `jazz acp` (`stopReason=end_turn`). A primeira fatia rejeita explicitamente `additionalDirectories` e MCP servers enviados pelo cliente em vez de ignorá-los.
+- **Catálogo free.** Saiu `openrouter/cohere/north-mini-code:free`, confirmado 404 no smoke linux/386.
+
 ## 0.15.0 — 2026-12-08
 
 Pool de chaves por provedor, catálogo keyless ressincronizado com o que responde hoje e monitoramento que fecha o próprio alerta.
