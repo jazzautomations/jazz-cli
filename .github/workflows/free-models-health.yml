@@ -56,3 +56,17 @@ jobs:
             } else {
               await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['free-models-health']});
             }
+      - name: fecha issue quando o catálogo volta a ficar saudável
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const existing = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'free-models-health'});
+            if (!existing.data.length) return;
+            let body = 'O healthcheck voltou a passar na main; fechando automaticamente.\n\n```\n';
+            try { body += fs.readFileSync('health.txt','utf8'); } catch (e) { body += '(sem saída)'; }
+            body += '\n```';
+            const n = existing.data[0].number;
+            await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: n, body});
+            await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: n, state: 'closed'});
