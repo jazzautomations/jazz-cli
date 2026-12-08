@@ -9,6 +9,7 @@ Pool de chaves por provedor, catálogo keyless ressincronizado com o que respond
 - **Default keyless sai dos modelos mortos.** Probe ao vivo em 08/12/2026 confirmou `cohere/north-mini-code:free` e `reflection/beam-free` removidos pelo Kilo (404). O novo padrão é `kilo/nvidia/nemotron-3-ultra-550b-a55b:free`, com `nemotron-3.5-lightning:free` e `openrouter/free` como reservas; configs salvas com defaults aposentados migram sem reescrever escolha manual.
 - **Documentação sincronizada.** README em português e inglês passam a citar o default real em vez do Laguna morto.
 - **Healthcheck free com ciclo fechado.** O workflow diário que abre/atualiza issue quando um modelo free vira 404 agora também comenta e fecha a issue quando `jazz omni health` volta a passar.
+- **Portão offline isolado de verdade.** `eval offline --gate` roda com cache XDG limpo no gate e no CI: um `XDG_CACHE_HOME` da máquina hospedeira não vira cache read-only dentro do sandbox nem derruba tarefas de Go por acidente de ambiente.
 
 ## 0.14.1 — 2026-11-18
 

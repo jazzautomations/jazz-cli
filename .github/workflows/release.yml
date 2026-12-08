@@ -40,7 +40,7 @@ jobs:
       # the offline brain suite is a hard gate here too (same as ci.yml)
       - run: |
           go build -trimpath -o /tmp/jazz-eval .
-          cd "$(mktemp -d)" && HOME="$PWD" JAZZ_HOME="$PWD/.jazz-home" /tmp/jazz-eval eval offline --gate "$GITHUB_WORKSPACE/evals/offline/known-failing.txt" --out "$PWD/results"
+          cd "$(mktemp -d)" && HOME="$PWD" JAZZ_HOME="$PWD/.jazz-home" XDG_CACHE_HOME= /tmp/jazz-eval eval offline --gate "$GITHUB_WORKSPACE/evals/offline/known-failing.txt" --out "$PWD/results"
       - name: gate (results/gate-<version>.json)
         id: gate
         run: |

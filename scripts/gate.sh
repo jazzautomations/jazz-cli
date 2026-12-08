@@ -60,7 +60,7 @@ elif [ "${GATE_SKIP_GO:-}" != 1 ]; then
   "$GO" build -trimpath -o "$tmp/jazz" .
   mkdir -p "$tmp/home"
   known="$PWD/evals/offline/known-failing.txt"
-  if (cd "$tmp/home" && HOME="$tmp/home" JAZZ_HOME="$tmp/home/.jazz-home" XDG_CONFIG_HOME= XDG_DATA_HOME= \
+  if (cd "$tmp/home" && HOME="$tmp/home" JAZZ_HOME="$tmp/home/.jazz-home" XDG_CONFIG_HOME= XDG_DATA_HOME= XDG_CACHE_HOME= \
         "$tmp/jazz" eval offline --gate "$known" --out "$tmp/home/results") >"$tmp/offline.log" 2>&1; then
     offline=true
   else
