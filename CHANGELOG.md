@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.0 — 2026-12-08
+
+Pool de chaves por provedor, catálogo keyless ressincronizado com o que responde hoje e monitoramento que fecha o próprio alerta.
+
+- **Pool de chaves por provedor.** `jazz key` aceita lote separado por linha/vírgula/ponto-e-vírgula/espaço; cota, recusa 401/403 e rotação passam a ser por chave, sem derrubar o provedor inteiro quando uma chave morre. Um turno pode tentar a próxima chave do pool na mesma requisição, e segredos do pool entram no scrub de saída/auditoria.
+- **Entrada de chave em lote sem corte prático.** A leitura oculta aceita milhares de chaves até 16 MiB e erro explícito no estouro, em vez do truncamento silencioso antigo.
+- **Default keyless sai dos modelos mortos.** Probe ao vivo em 08/12/2026 confirmou `cohere/north-mini-code:free` e `reflection/beam-free` removidos pelo Kilo (404). O novo padrão é `kilo/nvidia/nemotron-3-ultra-550b-a55b:free`, com `nemotron-3.5-lightning:free` e `openrouter/free` como reservas; configs salvas com defaults aposentados migram sem reescrever escolha manual.
+- **Documentação sincronizada.** README em português e inglês passam a citar o default real em vez do Laguna morto.
+- **Healthcheck free com ciclo fechado.** O workflow diário que abre/atualiza issue quando um modelo free vira 404 agora também comenta e fecha a issue quando `jazz omni health` volta a passar.
+
 ## 0.14.1 — 2026-11-18
 
 Correções sobre a 0.14.0, e o que os modelos pequenos e grátis precisavam para terminar o turno direito.
