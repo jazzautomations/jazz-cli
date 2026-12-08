@@ -312,6 +312,9 @@ func (s *acpServer) loadSession(params json.RawMessage) (any, *acpError) {
 		if ss.cwd != base.Cwd {
 			return nil, acpErr(-32602, "session/load: cwd diferente da sessão")
 		}
+		if err := s.replayJazzSession(ss); err != nil {
+			return nil, acpErr(-32603, "lendo histórico da sessão jazz: "+err.Error())
+		}
 		return map[string]any{}, nil
 	}
 	rec, ok := s.loadSessionRecord(p.SessionID)
@@ -325,7 +328,97 @@ func (s *acpServer) loadSession(params json.RawMessage) (any, *acpError) {
 	s.sessionsMu.Lock()
 	s.sessions[p.SessionID] = ss
 	s.sessionsMu.Unlock()
+	if err := s.replayJazzSession(ss); err != nil {
+		s.sessionsMu.Lock()
+		delete(s.sessions, p.SessionID)
+		s.sessionsMu.Unlock()
+		return nil, acpErr(-32603, "lendo histórico da sessão jazz: "+err.Error())
+	}
 	return map[string]any{}, nil
+}
+
+// replayJazzSession streams the active branch of the underlying jazz session
+// before session/load answers, as ACP requires. Each complete message is one
+// chunk; tool calls are replayed in their final state, with the output already
+// attached. Reasoning blobs are deliberately not replayed: providers can treat
+// them as private model state and the live ACP slice does not stream them.
+func (s *acpServer) replayJazzSession(ss *acpSession) error {
+	ss.stateMu.Lock()
+	jazzID := ss.jazzID
+	ss.stateMu.Unlock()
+	if jazzID == "" {
+		return nil // a session that never prompted has an empty history
+	}
+	if strings.ContainsAny(jazzID, `/\`) {
+		return fmt.Errorf("session_id interno inválido")
+	}
+	path := filepath.Join(sessionsDir(ss.cwd), jazzID+".jsonl")
+	ents, err := sessReadEntries(path)
+	if err != nil {
+		return err
+	}
+	rep := sessReplay(sessPath(ents, ""))
+	fallback := map[string]Message{}
+	for _, m := range rep.msgs {
+		if m.Role == "tool" && m.ToolCallID != "" {
+			fallback[m.ToolCallID] = m
+		}
+	}
+	for i, m := range rep.msgs {
+		mid := ""
+		if i < len(rep.ids) && rep.ids[i] != "" {
+			mid = "jazz-" + rep.ids[i]
+		}
+		content := func(text string) map[string]any {
+			return map[string]any{"type": "text", "text": truncateHeadTail(text, 64<<10)}
+		}
+		put := func(update map[string]any) {
+			if mid != "" {
+				update["messageId"] = mid
+			}
+			s.notifyUpdate(ss.id, update)
+		}
+		switch m.Role {
+		case "user":
+			if strings.TrimSpace(m.Content) != "" {
+				put(map[string]any{"sessionUpdate": "user_message_chunk", "content": content(m.Content)})
+			}
+		case "assistant":
+			if strings.TrimSpace(m.Content) != "" {
+				put(map[string]any{"sessionUpdate": "agent_message_chunk", "content": content(m.Content)})
+			}
+			for _, tc := range m.ToolCalls {
+				out, isErr, finished := "", true, false
+				if wal, ok := rep.wal[tc.ID]; ok {
+					out, isErr, finished = wal.Result, wal.IsErr, true
+				} else if tm, ok := fallback[tc.ID]; ok {
+					out, finished = tm.Content, true
+				}
+				status := "failed"
+				if finished && !isErr {
+					status = "completed"
+				}
+				title := strings.TrimSpace(tc.Name + " " + oneLine(tc.Args, 120))
+				up := map[string]any{
+					"sessionUpdate": "tool_call",
+					"toolCallId":    tc.ID,
+					"title":         title,
+					"name":          tc.Name,
+					"kind":          acpToolKind(tc.Name),
+					"status":        status,
+					"rawInput":      truncateHeadTail(tc.Args, 64<<10),
+				}
+				if out != "" {
+					out = truncateHeadTail(out, 64<<10)
+					up["content"] = []any{map[string]any{"type": "content", "content": map[string]any{"type": "text", "text": out}}}
+					up["rawOutput"] = out
+				}
+				// ToolCall has no messageId field in ACP; only user/agent chunks do.
+				s.notifyUpdate(ss.id, up)
+			}
+		}
+	}
+	return nil
 }
 
 type acpSessionRecord struct {

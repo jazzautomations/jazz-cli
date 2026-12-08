@@ -113,8 +113,27 @@ func acpNewTestSession(t *testing.T, h *acpTestHarness, cwd string) string {
 	return out.SessionID
 }
 
+func acpWriteTestSession(t *testing.T, root string) string {
+	t.Helper()
+	js, err := NewSession(root, "fake", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	js.Append(Message{Role: "user", Content: "pergunta de teste"})
+	tc := ToolCall{ID: "t1", Name: "read", Args: "a.txt"}
+	js.Append(Message{Role: "assistant", ToolCalls: []ToolCall{tc}})
+	js.ToolStart(tc, 1)
+	js.ToolResult(tc, 1, ToolOutput{Text: "conteúdo do arquivo"}, time.Millisecond)
+	js.Append(Message{Role: "tool", ToolCallID: tc.ID, ToolName: tc.Name, Content: "conteúdo do arquivo"})
+	js.Append(Message{Role: "assistant", Content: "resposta de teste"})
+	js.Close()
+	return js.ID
+}
+
 func TestACPLoadSessionRestoresJazzID(t *testing.T) {
+	t.Setenv("JAZZ_HOME", t.TempDir())
 	root := t.TempDir()
+	jazzID := acpWriteTestSession(t, root)
 	store := filepath.Join(t.TempDir(), "acp-sessions.json")
 	s1 := newACPServer(strings.NewReader(""), io.Discard)
 	s1.storePath = store
@@ -123,7 +142,7 @@ func TestACPLoadSessionRestoresJazzID(t *testing.T) {
 		t.Fatalf("newSession: %+v", e)
 	}
 	sid := res.(map[string]any)["sessionId"].(string)
-	if err := s1.rememberSession(sid, root, "jazz-old"); err != nil {
+	if err := s1.rememberSession(sid, root, jazzID); err != nil {
 		t.Fatal(err)
 	}
 
@@ -134,12 +153,66 @@ func TestACPLoadSessionRestoresJazzID(t *testing.T) {
 		t.Fatalf("loadSession: %+v", e)
 	}
 	ss := s2.session(sid)
-	if ss == nil || ss.jazzID != "jazz-old" || ss.cwd != root {
+	if ss == nil || ss.jazzID != jazzID || ss.cwd != root {
 		t.Fatalf("sessão carregada: %+v", ss)
 	}
 	_, e = s2.loadSession(mustJSON(map[string]any{"cwd": t.TempDir(), "mcpServers": []any{}, "sessionId": sid}))
 	if e == nil {
 		t.Fatal("loadSession aceitou cwd diferente")
+	}
+}
+
+func TestACPLoadSessionReplaysHistory(t *testing.T) {
+	t.Setenv("JAZZ_HOME", t.TempDir())
+	root := t.TempDir()
+	jazzID := acpWriteTestSession(t, root)
+	store := filepath.Join(t.TempDir(), "acp-sessions.json")
+
+	s1 := newACPServer(strings.NewReader(""), io.Discard)
+	s1.storePath = store
+	res, e := s1.newSession(mustJSON(map[string]any{"cwd": root, "mcpServers": []any{}}))
+	if e != nil {
+		t.Fatalf("newSession: %+v", e)
+	}
+	sid := res.(map[string]any)["sessionId"].(string)
+	if err := s1.rememberSession(sid, root, jazzID); err != nil {
+		t.Fatal(err)
+	}
+
+	var out bytes.Buffer
+	s2 := newACPServer(strings.NewReader(""), &out)
+	s2.storePath = store
+	if _, e = s2.loadSession(mustJSON(map[string]any{"cwd": root, "mcpServers": []any{}, "sessionId": sid})); e != nil {
+		t.Fatalf("loadSession: %+v", e)
+	}
+	lines := strings.Split(strings.TrimSpace(out.String()), "\n")
+	if len(lines) != 3 {
+		t.Fatalf("replay lines=%d out=%s", len(lines), out.String())
+	}
+	kinds := make([]string, 0, len(lines))
+	for _, line := range lines {
+		var m acpWire
+		if err := json.Unmarshal([]byte(line), &m); err != nil {
+			t.Fatal(err)
+		}
+		if m.Method != "session/update" {
+			t.Fatalf("mensagem fora de session/update: %s", line)
+		}
+		b, _ := json.Marshal(m.Params)
+		line := string(b)
+		switch {
+		case strings.Contains(line, "user_message_chunk") && strings.Contains(line, "pergunta de teste"):
+			kinds = append(kinds, "user")
+		case strings.Contains(line, "tool_call") && strings.Contains(line, "conteúdo do arquivo") && strings.Contains(line, "completed"):
+			kinds = append(kinds, "tool")
+		case strings.Contains(line, "agent_message_chunk") && strings.Contains(line, "resposta de teste"):
+			kinds = append(kinds, "agent")
+		default:
+			kinds = append(kinds, "?")
+		}
+	}
+	if strings.Join(kinds, ",") != "user,tool,agent" {
+		t.Fatalf("replay kinds=%v out=%s", kinds, out.String())
 	}
 }
 
