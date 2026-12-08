@@ -459,8 +459,8 @@ func pvFillProvider(u, d *ProviderConf) {
 	if u.KeyEnv == "" {
 		u.KeyEnv = d.KeyEnv
 	}
-	if u.DefaultModel == "" || (u.DefaultModel == pvOldKiloDefault && d.DefaultModel == kiloDefaultModel) {
-		u.DefaultModel = d.DefaultModel // the old keyless default stalls: migrate it
+	if u.DefaultModel == "" || (pvRetiredKiloDefaults[u.DefaultModel] && d.DefaultModel == kiloDefaultModel) {
+		u.DefaultModel = d.DefaultModel // a retired keyless default stalls or 404s: migrate it
 	}
 	if u.Headers == nil && d.Headers != nil {
 		u.Headers = d.Headers

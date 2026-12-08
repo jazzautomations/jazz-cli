@@ -66,8 +66,8 @@ func TestConfigFirstByte(t *testing.T) {
 func TestKeylessDefaultAndImplicitChain(t *testing.T) {
 	c := pvTestCfg(t)
 	got := c.Candidates("kilo/" + kiloDefaultModel)
-	want := "kilo/cohere/north-mini-code:free,kilo/nvidia/nemotron-3.5-lightning:free," +
-		"kilo/reflection/beam-free,kilo/nvidia/nemotron-3-ultra-550b-a55b:free"
+	want := "kilo/nvidia/nemotron-3-ultra-550b-a55b:free,kilo/nvidia/nemotron-3.5-lightning:free," +
+		"kilo/openrouter/free"
 	if strings.Join(got, ",") != want {
 		t.Fatalf("chain %v", got)
 	}
@@ -82,10 +82,15 @@ func TestKeylessDefaultAndImplicitChain(t *testing.T) {
 	if got := c.Candidates("kilo/kilo-auto/free"); got[0] != "kilo/kilo-auto/free" {
 		t.Fatalf("manual pick %v", got)
 	}
-	// an old saved default is migrated
-	u := &ProviderConf{DefaultModel: "kilo-auto/free"}
-	pvFillProvider(u, omniPresets()["kilo"])
-	if u.DefaultModel != kiloDefaultModel {
-		t.Fatalf("not migrated: %s", u.DefaultModel)
+	// old saved defaults are migrated; a manually named dead id is not rewritten
+	for _, dead := range []string{"kilo-auto/free", "cohere/north-mini-code:free", "poolside/laguna-s-2.1:free"} {
+		u := &ProviderConf{DefaultModel: dead}
+		pvFillProvider(u, omniPresets()["kilo"])
+		if u.DefaultModel != kiloDefaultModel {
+			t.Fatalf("%s not migrated: %s", dead, u.DefaultModel)
+		}
+	}
+	if got := c.Candidates("kilo/cohere/north-mini-code:free"); got[0] != "kilo/cohere/north-mini-code:free" {
+		t.Fatalf("manual dead model rewritten: %v", got)
 	}
 }

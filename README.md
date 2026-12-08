@@ -160,7 +160,7 @@ jazz login                # entra com a conta do ChatGPT (código de dispositivo
 jazz key openrouter       # salva uma chave (lida escondida); vale pra qualquer provedor
 ```
 
-- **Sem chave nenhuma** o jazz já funciona: o padrão é `kilo/poolside/laguna-s-2.1:free`, com
+- **Sem chave nenhuma** o jazz já funciona: o padrão é `kilo/nvidia/nemotron-3-ultra-550b-a55b:free`, com
   reserva automática em outros modelos grátis rápidos. São 200 pedidos/hora por IP nos modelos
   `:free`; a qualidade varia e **não é lugar pra dado sensível**.
 - **Provedores grátis e o roteador omni:** com chaves grátis de vários provedores (OpenRouter, Groq,

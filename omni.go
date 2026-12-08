@@ -66,27 +66,36 @@ type Need struct {
 func pvLim(l Limits) *Limits { return &l }
 
 // Kilo presets: Context/MaxOut (context_length / top_provider.max_completion_tokens)
-// read from https://api.kilo.ai/api/gateway/models on 2026-10-20; MaxOut is the
-// ceiling of the output raise after a cutoff (cutoff.go).
+// read from https://api.kilo.ai/api/gateway/models; MaxOut is the ceiling of the
+// output raise after a cutoff (cutoff.go).
 
-// kiloDefaultModel is the keyless default. poolside/laguna-s-2.1:free was
-// removed by kilo (HTTP 404) by 2026-11; measured 2026-11-04 over the kilo
-// gateway, cohere/north-mini-code:free answers in ~4.4 s with tool calls (a
-// coding model) while kilo-auto/free still stalls — so it is the new default.
-const kiloDefaultModel = "cohere/north-mini-code:free"
+// kiloDefaultModel is the keyless default. Measured live on 2026-12-08:
+// cohere/north-mini-code:free and reflection/beam-free answer 404, while
+// nvidia/nemotron-3-ultra-550b-a55b:free answers and emits a native tool call.
+// openrouter/free and kilo-auto/free also emitted tool calls in the same probe,
+// but kilo-auto/free keeps its history of stalls and stays manual-only.
+const kiloDefaultModel = "nvidia/nemotron-3-ultra-550b-a55b:free"
 
 // pvOldKiloDefault was the keyless default before 2026-10; saved configs that
 // still carry it are migrated to kiloDefaultModel (it stays selectable with -m).
 const pvOldKiloDefault = "kilo-auto/free"
 
-// kiloFastFree are the other free Kilo models that answer with tool calls;
-// they follow the default in the implicit chain. Refreshed 2026-11-04 after
-// kilo removed poolside/laguna, minimax-m3.1-flash and nemotron-3-super-120b
-// (all HTTP 404); these three answered in 3-5 s over the gateway.
+// pvRetiredKiloDefaults are dead or demoted keyless defaults saved by older
+// releases. They migrate to the current default; naming one with -m still tries
+// it, so the user gets the provider's real 404 instead of a hidden rewrite.
+var pvRetiredKiloDefaults = map[string]bool{
+	pvOldKiloDefault:                  true,
+	"poolside/laguna-s-2.1:free":      true,
+	"cohere/north-mini-code:free":     true,
+	"minimax/minimax-m3.1-flash:free": true,
+}
+
+// kiloFastFree are the other free Kilo models that answer today; they follow
+// the default in the implicit chain. Live probe on 2026-12-08: lightning and
+// openrouter/free answered 200; openrouter/free also emitted a native tool call.
 var kiloFastFree = []string{
 	"nvidia/nemotron-3.5-lightning:free",
-	"reflection/beam-free",
-	"nvidia/nemotron-3-ultra-550b-a55b:free",
+	"openrouter/free",
 }
 
 // pvManualOnly refs are never picked automatically (omni tiers, implicit chain);
@@ -183,10 +192,9 @@ var presetModels = []presetModel{
 	{"openrouter/nvidia/nemotron-3.5-lightning:free", ModelConf{Q: 55, Tiers: pvTiers("fast", "free")}},
 	{"sambanova/DeepSeek-V3.1", ModelConf{Q: 74, Context: 131072, Tiers: pvTiers("coder", "free")}},
 	{"sambanova/gpt-oss-120b", ModelConf{Q: 66, Context: 131072, Tiers: pvTiers("fast", "free")}},
-	{"kilo/" + kiloDefaultModel, ModelConf{Q: 70, Context: 256000, MaxOut: 64000, Tiers: pvTiers("coder", "free")}}, // cohere/north-mini-code:free
-	{"kilo/reflection/beam-free", ModelConf{Q: 60, MaxOut: 65536, Tiers: pvTiers("fast", "free")}},
-	{"kilo/nvidia/nemotron-3-ultra-550b-a55b:free", ModelConf{Q: 75, Context: 1000000, MaxOut: 235929, Tiers: pvTiers("coder", "free", "long")}},
-	{"kilo/nvidia/nemotron-3.5-lightning:free", ModelConf{Q: 55, MaxOut: 65536, Tiers: pvTiers("fast", "free")}},
+	{"kilo/" + kiloDefaultModel, ModelConf{Q: 75, Context: 1000000, MaxOut: 65536, Tiers: pvTiers("coder", "free", "long")}},
+	{"kilo/openrouter/free", ModelConf{Q: 58, Context: 200000, Tiers: pvTiers("fast", "free")}},
+	{"kilo/nvidia/nemotron-3.5-lightning:free", ModelConf{Q: 55, Context: 1000000, MaxOut: 65536, Tiers: pvTiers("fast", "free")}},
 	{"kilo/" + pvOldKiloDefault, ModelConf{Q: 60, Context: 256000}}, // manual only: stalls often
 	{"zai/glm-4.7-flash", ModelConf{Q: 70, Tiers: pvTiers("coder", "free")}},
 	{"groq/openai/gpt-oss-120b", ModelConf{Q: 66, Context: 131072, MaxReq: 7500, Tiers: pvTiers("fast")}},

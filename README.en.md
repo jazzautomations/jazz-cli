@@ -141,7 +141,7 @@ jazz login                # sign in with your ChatGPT account (device code, no b
 jazz key openrouter       # store a key (hidden input); works for any provider
 ```
 
-- **No key at all** still works: the default is `kilo/poolside/laguna-s-2.1:free`, with automatic
+- **No key at all** still works: the default is `kilo/nvidia/nemotron-3-ultra-550b-a55b:free`, with automatic
   fallback to other fast free models. Free `:free` models allow 200 requests/hour per IP; quality
   varies and they are **no place for sensitive data**.
 - **Free providers and the omni router:** with free keys from several providers (OpenRouter, Groq,
