@@ -25,7 +25,7 @@ nas variáveis de ambiente (ex.: `GROQ_API_KEY`). `jazz login` é só para o Cha
 
 | Provedor | Cadastro | O que vem de graça (fonte, 26/10/2026) | Modelos por faixa (padrão do jazz) | Chave |
 |---|---|---|---|---|
-| kilo | https://app.kilo.ai | Sem chave: modelos `:free`, ~200 pedidos/hora por IP (valor do preset, **não confirmado** na doc lida: kilo.ai/docs/gateway) | coder `poolside/laguna-s-2.1:free`; fast `minimax/minimax-m3.1-flash:free` | não precisa |
+| kilo | https://app.kilo.ai | Sem chave: modelos `:free`, ~200 pedidos/hora por IP (valor do preset, **não confirmado** na doc lida: kilo.ai/docs/gateway) | coder `nvidia/nemotron-3-ultra-550b-a55b:free`; fast `nvidia/nemotron-3.5-lightning:free` | não precisa |
 | openrouter | https://openrouter.ai/settings/keys | Modelos `:free`: 20/min; 50/dia (menos de US$10 comprados) ou 1000/dia — https://openrouter.ai/docs/api-reference/limits | smart/coder `nvidia/nemotron-3-ultra-550b-a55b:free` | `jazz key openrouter` |
 | gemini | https://aistudio.google.com/apikey | Plano grátis existe; **números não publicados** na doc (veja aistudio.google.com/rate-limit); RPD zera à meia-noite do Pacífico — https://ai.google.dev/gemini-api/docs/rate-limits. O Google pode usar os dados para treino | smart/coder `gemini-3.8-flash`; fast `gemini-3.5-flash-lite` | `jazz key gemini` |
 | groq | https://console.groq.com/keys | `openai/gpt-oss-120b`, `gpt-oss-20b`, `qwen/qwen3.8-27b`: 30/min, 1000/dia, 8k tokens/min, 200k tokens/dia (tabela "Developer plan"; a aba do plano grátis não pôde ser lida: **incerto**) — https://console.groq.com/docs/rate-limits | fast `openai/gpt-oss-120b` | `jazz key groq` |
