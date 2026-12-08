@@ -222,6 +222,19 @@ Exit codes: 0 ok · 1 error · 2 bad usage · 3 step limit · 4 loop detected ·
 folder, non-read-only bash is denied unless `--allow-tools` allows it (`'Bash(npm test:*)'`) or you
 pass `--yolo`; in CI run `jazz trust --yes` first if the repository is yours.
 
+## ACP (OpenBot, Zed and external clients)
+
+`jazz acp` starts an **Agent Client Protocol v1** server on stdin/stdout (JSON-RPC/NDJSON), without
+the TUI. In OpenBot, register an ACP agent with the command `jazz acp`. The server implements
+`initialize`, `session/new`, `session/load`, `session/prompt` with text/tool streaming, `session/cancel` and
+`session/request_permission`.
+
+Every prompt runs through the same audited engine as `jazz -p`; later prompts in the same session
+resume jazz's internal session. Approvals do not inherit `yolo`: the ACP client receives the request
+and decides. This first slice does not include `additionalDirectories` or MCP servers sent by
+the client (use jazz's own MCP config); the server rejects those cases explicitly instead of
+silently ignoring them.
+
 ## Honest "done"
 
 Weak models like to claim they did things. jazz checks:

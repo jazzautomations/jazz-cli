@@ -284,6 +284,18 @@ Em pasta não confiada, comando bash que não é só leitura é negado, a não s
 o libere (`'Bash(npm test:*)'`) ou você passe `--yolo`; em CI rode `jazz trust --yes` antes, se o
 repositório é seu.
 
+## ACP (OpenBot, Zed e clientes externos)
+
+`jazz acp` sobe um servidor **Agent Client Protocol v1** em stdin/stdout (JSON-RPC/NDJSON), sem TUI.
+No OpenBot, cadastre um agente ACP com o comando `jazz acp`. O servidor implementa `initialize`,
+`session/new`, `session/load`, `session/prompt` com streaming de texto e ferramentas, `session/cancel` e
+`session/request_permission`.
+
+Cada prompt roda pelo mesmo motor auditável do `jazz -p`; prompts seguintes da mesma sessão retomam a
+sessão interna do jazz. Aprovações não herdam `yolo`: o cliente ACP recebe o pedido e decide. Nesta
+primeira fatia não entram `additionalDirectories` nem MCP servers enviados pelo cliente
+(use a config MCP do próprio jazz); o servidor recusa esses casos explicitamente em vez de ignorar.
+
 ## "Pronto" honesto
 
 Modelo fraco gosta de dizer que fez. O jazz confere:
@@ -520,6 +532,7 @@ Leia antes de usar em repositório de terceiros (resumo na seção [Segurança](
 | `jazz provider add <nome> --url URL [--type openai] [--key-env VAR] [--model M] [--header K=V] [--no-key] [--ollama]` | adiciona um provedor (Ollama, llama.cpp, LM Studio, qualquer URL compatível com OpenAI) |
 | `jazz models [provedor]` | lista modelos |
 | `jazz omni setup` | liga o roteamento entre todos os provedores |
+| `jazz acp` | servidor Agent Client Protocol v1 em stdin/stdout para OpenBot/Zed |
 | `jazz export <id> [md\|html] [arq]` | exporta uma sessão |
 | `jazz trust [--yes] [--revoke]` | confia na pasta e na configuração do projeto (AGENTS.md/CLAUDE.md, skills, comandos, `.mcp.json`, hooks, regras allow, steering, scripts); `--revoke` desfaz |
 | `jazz scan [--since ref] [--rules]` | roda a revisão do diff (regras de `diffrules.json` e pacotes) na árvore de trabalho contra `HEAD` ou `ref`; sai com 5 se houver achado CRITICAL/HIGH; `--rules` lista os pacotes carregados |

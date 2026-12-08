@@ -46,6 +46,7 @@ uso:
   jazz models [provedor]             lista modelos
   jazz models --scores               placar do juiz: acerto, tempo e 429 por modelo e tipo de tarefa
   jazz omni setup                    liga o roteamento entre todos os seus provedores (grátis primeiro)
+  jazz acp                           servidor Agent Client Protocol (NDJSON stdin/stdout) para clientes como OpenBot
   jazz export <id> [md|html] [arq]   exporta uma sessão desta pasta
   jazz trust [--yes] [--revoke]      confia na pasta e na configuração do projeto (AGENTS.md, skills, .mcp.json, hooks, regras allow)
   jazz deps audit [pasta]            verifica as dependências do projeto (existe? idade, typosquat, OSV)
@@ -475,6 +476,11 @@ func main() {
 			}
 			fmt.Print(out)
 			return
+		case "acp":
+			if len(rest) > 1 {
+				pfUsageErr("jazz acp não recebe argumentos; o protocolo vai no stdin/stdout")
+			}
+			pfQuit(cmdACP())
 		case "export":
 			cmdExport(cfg, root, rest[1:])
 			return
@@ -625,12 +631,30 @@ func main() {
 		pfUsageErr("--ask-stdin reserva o stdin para respostas; passe o prompt como argumento, sem --stdin ou '-'")
 	}
 	prompt := strings.Join(rest, " ")
+	if promptFile := strings.TrimSpace(os.Getenv("JAZZ_PROMPT_FILE")); promptFile != "" {
+		// Internal machine protocol (jazz acp): the prompt travels outside argv,
+		// which is small on Windows and cannot represent a leading '-' here. The
+		// file is read once before tools start and the env var does not leak to them.
+		st, err := os.Stat(promptFile)
+		if err != nil {
+			fatal("lendo JAZZ_PROMPT_FILE: " + err.Error())
+		}
+		if st.Size() > siMax {
+			fatal("prompt em JAZZ_PROMPT_FILE passa do limite de 4 MiB")
+		}
+		b, err := os.ReadFile(promptFile)
+		if err != nil {
+			fatal("lendo JAZZ_PROMPT_FILE: " + err.Error())
+		}
+		prompt = string(b)
+		_ = os.Unsetenv("JAZZ_PROMPT_FILE")
+	}
 	stdinTTY := isTTY(os.Stdin)
 	if pfHeadlessYoloNeedsAck(cfg.EffMode(), turboSandboxOK(), *pr || !stdinTTY || forceStdin) && !*ackNoSandbox {
 		pfUsageErr("YOLO headless sem sandbox do sistema não é isolado; passe --ack-no-sandbox para confirmar explicitamente")
 	}
 	if *pr || !stdinTTY || forceStdin {
-		if (!stdinTTY || forceStdin) && !o.askStdin {
+		if (!stdinTTY || forceStdin) && !o.askStdin && os.Getenv("JAZZ_STDIN_PROMPT") != "0" {
 			wait := siWaitArg
 			if prompt == "" {
 				wait = siWaitNoArg
@@ -660,7 +684,7 @@ func main() {
 
 // pfSubcommands are the first words that take their own flags.
 var pfSubcommands = map[string]bool{"login": true, "logout": true, "key": true, "models": true, "provider": true, "providers": true,
-	"omni": true, "export": true, "trust": true, "update": true, "upgrade": true, "bug": true, "doctor": true, "version": true, "help": true,
+	"omni": true, "acp": true, "export": true, "trust": true, "update": true, "upgrade": true, "bug": true, "doctor": true, "version": true, "help": true,
 	"script": true, "deps": true, "sanitize": true, "trace": true, "sessions": true, "resume": true, "setup": true, "audit": true, "changes": true, "blame": true, "improve": true, "worktree": true, "worktrees": true, "scan": true, "mcp": true, "env": true, "eval": true, "forge": true, "distill": true, "alexandria": true, "ax": true, "skill": true, "skills": true}
 
 // pfGlobalAfterSub are the global flags still honoured after a subcommand word.
@@ -773,7 +797,11 @@ func runHeadless(cfg *Config, root, ref, prompt string, o pfOpts) int {
 	case "json":
 		ui = NewJSONUI(os.Stdout, false)
 	case "stream-json":
-		ui = NewJSONUI(os.Stdout, true)
+		ju := NewJSONUI(os.Stdout, true)
+		if os.Getenv("JAZZ_APPROVE_STDIN") == "1" {
+			ju.approveIn = os.Stdin
+		}
+		ui = ju
 	default:
 		ui = &HeadlessUI{Verbose: o.verbose}
 	}
@@ -781,6 +809,10 @@ func runHeadless(cfg *Config, root, ref, prompt string, o pfOpts) int {
 	// (UntrustedBash off below) nor with --allow-tools (the user set the rules;
 	// a call still blocked says so itself, with the exact rule)
 	pfTrustGateBash(root, true, false, pfHeadlessBashGated(cfg, o), nil, os.Stderr)
+	// Machine-approval/stdin control envs are process-local implementation
+	// details. Do not leak them into project commands or nested jazz runs.
+	_ = os.Unsetenv("JAZZ_APPROVE_STDIN")
+	_ = os.Unsetenv("JAZZ_STDIN_PROMPT")
 	tools := NewToolbox(root)
 	tools.Web = cfg.Web
 	tools.MaxJobs = cfg.MaxJobs
@@ -797,7 +829,8 @@ func runHeadless(cfg *Config, root, ref, prompt string, o pfOpts) int {
 	ag.Headless, ag.PrivacyCheck = true, true
 	pfOnCrash(func() { obCrash(ag, tools) }) // checkpoint + handoff + end record (obs.go)
 	auConfigStart(cfg, root, ref, pfSandboxStatus(), pfAuditFields(ag, o, true))
-	// untrusted folder (F1): bash that is not read-only needs --allow-tools rules or --yolo
+	// untrusted folder (F1): non-read-only bash needs approval. ACP does not
+	// clear this flag; its machine channel only answers the same ask-mode prompt.
 	ag.UntrustedBash = !pfFolderTrusted(root) && cfg.EffMode() != "yolo"
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()

@@ -18,8 +18,10 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 	"unicode/utf8"
 )
@@ -33,12 +35,21 @@ type JSONUI struct {
 	w      io.Writer
 	stream bool
 	mu     sync.Mutex // guards w and the fields below
-	cur    strings.Builder
-	last   string
-	kept   string // final answer saved before a harness gate reopened the turn
-	failed bool   // that gate ended the turn as failed (GateFailed)
-	steps  int
-	tools  int
+	// approveIn, when set, is a machine-controlled approval channel: Approve
+	// emits permission_request and waits for one permission_response JSON
+	// object. The ACP server uses it over the child process's stdin. nil keeps
+	// the safe old behavior (headless denies).
+	approveIn    io.Reader
+	approveMu    sync.Mutex // one machine approval round trip at a time
+	approveOnce  sync.Once
+	approveLines chan jsonApproveLine
+	approveSeq   atomic.Uint64
+	cur          strings.Builder
+	last         string
+	kept         string // final answer saved before a harness gate reopened the turn
+	failed       bool   // that gate ended the turn as failed (GateFailed)
+	steps        int
+	tools        int
 	// Extra: fields added to the result object (outcome, checkpoint,
 	// handoff, resume; obs.go). Set before Finish.
 	Extra map[string]any
@@ -152,11 +163,73 @@ func (j *JSONUI) Notice(m string) { j.event(map[string]any{"type": "notice", "te
 func (j *JSONUI) Warn(m string)   { j.event(map[string]any{"type": "warn", "text": m}) }
 func (j *JSONUI) Error(m string)  { j.event(map[string]any{"type": "error", "text": m}) }
 
-// Approve never asks: headless runs deny anything that needs confirmation
-// (use --allow-tools or --yolo) and report it as a "denied" event.
+type jsonApproveLine struct {
+	msg map[string]any
+	err error
+}
+
+func (j *JSONUI) startApproveInput() {
+	j.approveOnce.Do(func() {
+		j.approveLines = make(chan jsonApproveLine, 8)
+		go func() {
+			defer close(j.approveLines)
+			dec := json.NewDecoder(j.approveIn)
+			for {
+				var m map[string]any
+				if err := dec.Decode(&m); err != nil {
+					j.approveLines <- jsonApproveLine{err: err}
+					return
+				}
+				j.approveLines <- jsonApproveLine{msg: m}
+			}
+		}()
+	})
+}
+
+// Approve denies by default in headless mode. With a machine approval channel
+// (JAZZ_APPROVE_STDIN=1, used by jazz acp) it emits permission_request and
+// waits for {"type":"permission_response","id":...,"decision":"allow|allow_always|deny","feedback"?}.
+// EOF, cancellation or an invalid answer deny; they never silently allow.
 func (j *JSONUI) Approve(ctx context.Context, tool, detail, reason string) (Approval, string) {
-	j.event(map[string]any{"type": "denied", "name": tool, "args": jsonValidUTF8(detail), "reason": reason})
-	return Deny, ""
+	if j.approveIn == nil {
+		j.event(map[string]any{"type": "denied", "name": tool, "args": jsonValidUTF8(detail), "reason": reason})
+		return Deny, ""
+	}
+	j.approveMu.Lock()
+	defer j.approveMu.Unlock()
+	j.startApproveInput()
+	id := "ap" + strconv.FormatUint(j.approveSeq.Add(1), 10)
+	j.event(map[string]any{"type": "permission_request", "id": id, "name": tool,
+		"args": jsonClip(detail, 8<<10), "reason": jsonValidUTF8(reason)})
+	for {
+		select {
+		case line, ok := <-j.approveLines:
+			if !ok || line.err != nil {
+				j.event(map[string]any{"type": "denied", "name": tool, "args": jsonValidUTF8(detail), "reason": "approval input fechado"})
+				return Deny, ""
+			}
+			m := line.msg
+			if m["type"] != "permission_response" || m["id"] != id {
+				continue
+			}
+			feedback, _ := m["feedback"].(string)
+			decision, _ := m["decision"].(string)
+			j.event(map[string]any{"type": "permission_result", "id": id, "decision": decision})
+			switch decision {
+			case "allow":
+				return Allow, ""
+			case "allow_always":
+				return AllowAlways, ""
+			case "deny":
+				return Deny, strings.TrimSpace(feedback)
+			default:
+				return Deny, ""
+			}
+		case <-ctx.Done():
+			j.event(map[string]any{"type": "permission_result", "id": id, "decision": "cancelled"})
+			return Deny, ""
+		}
+	}
 }
 
 func (j *JSONUI) TurnEnd(st TurnStats) {

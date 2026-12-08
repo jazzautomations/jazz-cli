@@ -745,9 +745,10 @@ func pfTrustGateWith(root string, folder, interactive bool, in io.Reader, w io.W
 }
 
 // pfHeadlessBashGated: in -p, does an untrusted folder block bash that is not
-// read-only with no rule from the user? Not with --yolo, not with --allow-tools.
+// read-only with no rule from the user? Not with --yolo, not with --allow-tools,
+// and not when a machine approval channel can answer the ask-mode prompt (ACP).
 func pfHeadlessBashGated(cfg *Config, o pfOpts) bool {
-	return cfg.EffMode() != "yolo" && len(o.allowTools) == 0
+	return cfg.EffMode() != "yolo" && len(o.allowTools) == 0 && os.Getenv("JAZZ_APPROVE_STDIN") != "1"
 }
 
 // pfTrustGateBash is pfTrustGateWith; bashGated=false (headless --yolo or
