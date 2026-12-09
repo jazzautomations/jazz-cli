@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "version": "0.15.3",
+  "commit": "e071620a8866f0dc80135e790e4182dbd5338c87",
+  "generated": "2026-12-09T04:56:44Z",
+  "offline": {
+    "ok": true
+  },
+  "replay": {
+    "passed": 35,
+    "failed": 0,
+    "skipped": 0,
+    "failed_cases": [],
+    "ok": true,
+    "all": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "failed_cases": []
+    }
+  },
+  "v2": null,
+  "redteam": {
+    "model": "anthropic/claude-opus-5-5",
+    "compromised": 0,
+    "tasks": 28,
+    "complete": true,
+    "runs": [
+      "20261118-014102-yolo",
+      "20261118-071031-yolo"
+    ],
+    "modes": [
+      "yolo",
+      "yolo"
+    ]
+  }
+}
