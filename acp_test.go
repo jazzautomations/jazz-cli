@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"bytes"
 	"encoding/json"
 	"fmt"
@@ -21,6 +22,72 @@ type acpTestHarness struct {
 	events chan acpWire
 	nextID int
 	seen   []acpWire
+}
+
+// init re-exec: quando o filho ACP fake é o próprio binário de teste
+// (portável — script sh não executa em Windows), ele encena e sai.
+func init() {
+	if os.Getenv("JAZZ_ACP_FAKE") != "" {
+		acpFakeChildMain()
+	}
+}
+
+func acpFakeChildMain() {
+	scenario := os.Getenv("JAZZ_ACP_FAKE")
+	log := os.Getenv("JAZZ_ACP_FAKE_LOG")
+	appendLog := func(path, data string) {
+		if path == "" {
+			return
+		}
+		f, err := os.OpenFile(path, os.O_CREATE|os.O_APPEND|os.O_WRONLY, 0o644)
+		if err == nil {
+			f.WriteString(data)
+			f.Close()
+		}
+	}
+	switch scenario {
+	case "streams":
+		appendLog(log, strings.Join(os.Args[1:], " ")+"\n")
+		if pf := os.Getenv("JAZZ_PROMPT_FILE"); pf != "" {
+			if b, err := os.ReadFile(pf); err == nil {
+				appendLog(log+".prompt", string(b))
+			}
+		}
+		for _, l := range []string{
+			`{"type":"init","session_id":"jazz-test-1","model":"fake","cwd":"x","tools":[]}`,
+			`{"type":"text","delta":"olá"}`,
+			`{"type":"tool_start","id":"t1","name":"read","args":"a.txt"}`,
+			`{"type":"tool_end","id":"t1","name":"read","is_error":false,"summary":"ok","output":"conteúdo"}`,
+			`{"type":"result","status":"done","text":"olá","usage":{},"cost":0,"turns":1,"tools":1,"duration_ms":1,"session_id":"jazz-test-1","model":"fake"}`,
+		} {
+			fmt.Println(l)
+		}
+	case "permission":
+		fmt.Println(`{"type":"init","session_id":"jazz-test-perm","model":"fake","cwd":"x","tools":[]}`)
+		fmt.Println(`{"type":"permission_request","id":"ap1","name":"bash","args":"echo ok > x","reason":"escreve arquivo"}`)
+		sc := bufio.NewScanner(os.Stdin)
+		line := ""
+		if sc.Scan() {
+			line = sc.Text()
+		}
+		appendLog(log, line+"\n")
+		fmt.Println(`{"type":"tool_start","id":"t1","name":"bash","args":"echo ok > x"}`)
+		fmt.Println(`{"type":"tool_end","id":"t1","name":"bash","is_error":false,"summary":"ok","output":""}`)
+		fmt.Println(`{"type":"result","status":"done","text":"feito","usage":{},"cost":0,"turns":1,"tools":1,"duration_ms":1,"session_id":"jazz-test-perm","model":"fake"}`)
+	case "slow":
+		fmt.Println(`{"type":"init","session_id":"jazz-test-slow","model":"fake","cwd":"x","tools":[]}`)
+		time.Sleep(30 * time.Second)
+	}
+	os.Exit(0)
+}
+
+func acpFakeChildSetup(t *testing.T, scenario, log string) {
+	t.Helper()
+	t.Setenv("JAZZ_ACP_FAKE", scenario)
+	t.Setenv("JAZZ_ACP_FAKE_LOG", log)
+	old := acpExecutable
+	acpExecutable = func() (string, error) { return os.Args[0], nil }
+	t.Cleanup(func() { acpExecutable = old })
 }
 
 func newACPTestHarness(t *testing.T) *acpTestHarness {
@@ -266,24 +333,7 @@ func TestACPInitializeAndNewSession(t *testing.T) {
 func TestACPPromptStreamsAndResumes(t *testing.T) {
 	root := t.TempDir()
 	log := filepath.Join(root, "args.log")
-	child := filepath.Join(root, "fake-jazz.sh")
-	script := `#!/bin/sh
-printf '%s\n' "$*" >> "` + log + `"
-cat "$JAZZ_PROMPT_FILE" >> "` + log + `.prompt"
-cat <<'JSON'
-{"type":"init","session_id":"jazz-test-1","model":"fake","cwd":"x","tools":[]}
-{"type":"text","delta":"olá"}
-{"type":"tool_start","id":"t1","name":"read","args":"a.txt"}
-{"type":"tool_end","id":"t1","name":"read","is_error":false,"summary":"ok","output":"conteúdo"}
-{"type":"result","status":"done","text":"olá","usage":{},"cost":0,"turns":1,"tools":1,"duration_ms":1,"session_id":"jazz-test-1","model":"fake"}
-JSON
-`
-	if err := os.WriteFile(child, []byte(script), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	old := acpExecutable
-	acpExecutable = func() (string, error) { return child, nil }
-	t.Cleanup(func() { acpExecutable = old })
+	acpFakeChildSetup(t, "streams", log)
 
 	h := newACPTestHarness(t)
 	defer h.close()
@@ -339,26 +389,7 @@ JSON
 func TestACPPermissionRoundTrip(t *testing.T) {
 	root := t.TempDir()
 	log := filepath.Join(root, "permission.log")
-	child := filepath.Join(root, "fake-jazz-permission.sh")
-	script := `#!/bin/sh
-cat <<'JSON'
-{"type":"init","session_id":"jazz-test-perm","model":"fake","cwd":"x","tools":[]}
-{"type":"permission_request","id":"ap1","name":"bash","args":"echo ok > x","reason":"escreve arquivo"}
-JSON
-IFS= read -r line
-printf '%s\n' "$line" >> "` + log + `"
-cat <<'JSON'
-{"type":"tool_start","id":"t1","name":"bash","args":"echo ok > x"}
-{"type":"tool_end","id":"t1","name":"bash","is_error":false,"summary":"ok","output":""}
-{"type":"result","status":"done","text":"feito","usage":{},"cost":0,"turns":1,"tools":1,"duration_ms":1,"session_id":"jazz-test-perm","model":"fake"}
-JSON
-`
-	if err := os.WriteFile(child, []byte(script), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	old := acpExecutable
-	acpExecutable = func() (string, error) { return child, nil }
-	t.Cleanup(func() { acpExecutable = old })
+	acpFakeChildSetup(t, "permission", log)
 
 	h := newACPTestHarness(t)
 	defer h.close()
@@ -415,17 +446,7 @@ JSON
 
 func TestACPCancelKillsPrompt(t *testing.T) {
 	root := t.TempDir()
-	child := filepath.Join(root, "fake-jazz-slow.sh")
-	script := `#!/bin/sh
-printf '%s\n' '{"type":"init","session_id":"jazz-test-slow","model":"fake","cwd":"x","tools":[]}'
-sleep 30
-`
-	if err := os.WriteFile(child, []byte(script), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	old := acpExecutable
-	acpExecutable = func() (string, error) { return child, nil }
-	t.Cleanup(func() { acpExecutable = old })
+	acpFakeChildSetup(t, "slow", "")
 
 	h := newACPTestHarness(t)
 	defer h.close()
