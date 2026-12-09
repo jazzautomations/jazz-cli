@@ -269,7 +269,10 @@ func acpValidateSessionParams(method string, params json.RawMessage, p *acpSessi
 		return acpErr(-32602, "additionalDirectories ainda não é suportado pelo jazz")
 	}
 	if len(p.MCPServers) != 0 {
-		return acpErr(-32602, "mcpServers do cliente ainda não é suportado; use a config MCP do jazz")
+		// capabilities do handshake já anunciam mcp acp/http/sse=false;
+		// clientes reais (OpenBot) injetam mesmo assim — tolera e ignora
+		// em vez de matar a sessão, senão o agente nunca inicia.
+		p.MCPServers = nil
 	}
 	return nil
 }
