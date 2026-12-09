@@ -1,6 +1,14 @@
 # Changelog
 
+## 0.15.3 — 2026-12-09
+
+Interop real com clientes ACP e correção do CI Windows.
+
+- **`session/new` tolera `mcpServers` do cliente.** OpenBot sempre injeta seus servidores MCP na criação da sessão; recusar com erro matava o agente antes do primeiro turno — jazz nunca respondia. O handshake já anuncia `mcpCapabilities` false; agora a sessão ignora o que não pode atender e segue. Provado de ponta a ponta: agente jazz (ACP) criado no OpenBot respondeu em 4s.
+- **Harness de teste ACP portátil.** Os filhos fake eram scripts `#!/bin/sh` e quebravam o CI Windows ("not a valid Win32 application"); viraram re-exec do próprio binário de teste com cenário selecionado por env.
+
 ## 0.15.2 — 2026-12-08
+
 
 Conformidade do ACP no session/load e uma poda no catálogo.
 
