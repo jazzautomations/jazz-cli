@@ -1,6 +1,14 @@
 # Changelog
 
+## 0.15.2 — 2026-12-08
+
+Conformidade do ACP no session/load e uma poda no catálogo.
+
+- **`session/load` agora replaya o histórico como manda a especificação.** A primeira fatia restaurava apenas o id interno da sessão; clientes ACP (OpenBot, Zed) precisam receber a conversa de volta em notificações `session/update` antes da resposta — mensagens de usuário/assistente como chunks e tool calls em estado final, com `rawInput`/`rawOutput` e conteúdo truncado em 64 KiB. Sem isso o cliente reabria a sessão muda.
+- **Catálogo gemini.** Saiu `gemini/gemini-2.5-pro`, confirmado 404 (aposentado) em probe ao vivo; `gemini-3.6-flash` e `gemini-3.5-flash-lite` seguem vivos e o 503 do `gemini-3.8-flash` é demanda temporária, não morte.
+
 ## 0.15.1 — 2026-12-08
+
 
 DNS real no Android/Termux e a primeira fatia do servidor ACP para clientes externos.
 

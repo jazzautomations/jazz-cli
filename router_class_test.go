@@ -104,7 +104,7 @@ func TestClassifierPersistsGoneAndAuthByKey(t *testing.T) {
 	if st := c.pvState(gem, 0); !st.Dead || !strings.Contains(st.Why, "credencial") {
 		t.Fatalf("400 bad key must mark the key refused: %+v", st)
 	}
-	if st := c.pvState("gemini/gemini-2.5-pro", 0); !st.Dead {
+	if st := c.pvState("gemini/gemini-3.6-flash", 0); !st.Dead {
 		t.Fatal("a refused key is refused for every model of the provider")
 	}
 	t.Setenv("GEMINI_API_KEY", "AIza-new-key")

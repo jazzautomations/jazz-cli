@@ -175,12 +175,12 @@ func pvTiers(t ...string) []string { return t }
 
 // presetModels: Q is a prior (to be calibrated by an eval); tiers decide the aliases.
 var presetModels = []presetModel{
-	// removed 2026-11: nvidia/z-ai/glm-5.3 (410 end of life 28/10),
+	// removed 2026-12: gemini/gemini-2.5-pro (404 retired, live probe). Before that,
+	// 2026-11: nvidia/z-ai/glm-5.3 (410 end of life 28/10),
 	// nvidia/moonshotai/kimi-k2.6 (9/9 404) and nvidia/deepseek-v4.1-flash (0/37 ok).
 	// gemini 3.x-flash left the coder tier: 20 requests/day is ~1 task.
 	{"gemini/gemini-3.8-flash", ModelConf{Q: 84, Context: 1048576, Tiers: pvTiers("smart", "long"), Limits: pvLim(Limits{RPD: 20, Reset: "PT"})}},
 	{"gemini/gemini-3.6-flash", ModelConf{Q: 80, Context: 1048576, Tiers: pvTiers("smart", "long"), Limits: pvLim(Limits{RPD: 20, Reset: "PT"})}},
-	{"gemini/gemini-2.5-pro", ModelConf{Q: 78, Context: 1048576, Tiers: pvTiers("smart"), Limits: pvLim(Limits{RPD: 50, Reset: "PT"})}},
 	{"gemini/gemini-3.5-flash-lite", ModelConf{Q: 65, Context: 1048576, Tiers: pvTiers("fast", "long", "free"), Limits: pvLim(Limits{RPD: 500, Reset: "PT"})}},
 	// the NVIDIA route of the model that answers 98% via OpenRouter (122/124);
 	// listed by integrate.api.nvidia.com/v1/models on 2026-11-12
