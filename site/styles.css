@@ -478,6 +478,35 @@ p { margin: 0; text-wrap: pretty; }
 .roadmap h3 { font-size: 1.12rem; }
 .roadmap p { margin-top: 0.4rem; color: var(--muted); font-size: 0.95rem; }
 
+/* talks */
+.talks {
+  display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 940px) { .talks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.talk {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  padding: clamp(1.35rem, 2.5vw, 1.9rem);
+}
+.talk > [data-l] { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.talk-meta { font-size: 0.76rem; color: var(--accent); letter-spacing: 0.04em; text-transform: lowercase; }
+.talk h3 { margin-top: 0.75rem; font-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.48rem); }
+.talk p:not(.talk-meta) { margin-top: 0.85rem; font-size: 0.95rem; color: var(--fg-2); }
+.talk p.talk-note {
+  padding: 0.85rem 1rem; border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0; background: var(--surface-2);
+  font-size: 0.88rem; color: var(--muted);
+}
+.talk-links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 1.25rem; }
+.talk-links a {
+  display: inline-flex; align-items: center; min-height: 2rem;
+  padding: 0.42rem 0.7rem; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--fg-2); text-decoration: none; font: 500 0.76rem/1.1 var(--font-mono);
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.talk-links a:hover { color: var(--fg); border-color: var(--accent); background: var(--surface-2); }
+.talks-foot { margin: 1.4rem 0 0; max-width: 58rem; font-size: 0.95rem; color: var(--muted); }
+
 /* footer */
 .site-footer { border-top: 1px solid var(--line); padding: clamp(3rem, 6vw, 4.5rem) 0 3rem; }
 .footer-grid { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }

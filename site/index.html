@@ -33,7 +33,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
 <link rel="stylesheet" href="/styles.css">
 <script src="/boot.js"></script>
 <script src="/app.js" defer></script>
@@ -705,11 +705,65 @@ install -m 755 jazz ~/.local/bin/jazz"><span data-l="pt">copiar</span><span data
 <section class="section alt" id="palestras" aria-labelledby="palestras-title">
   <div class="wrap">
     <header class="sec-head">
-      <p class="kicker mono">08 · <span data-l="pt">no palco</span><span data-l="en" lang="en">on stage</span></p>
-      <h2 id="palestras-title"><span data-l="pt">Construir o próprio harness virou palestra.</span><span data-l="en" lang="en">Building your own harness became a talk.</span></h2>
-      <p class="sec-lede"><span data-l="pt"><strong>Agentes de IA na prática</strong> (WoHackers, 26/10/2026): o que é um harness, por que o modelo é só uma peça, e o que acontece quando você mede o seu de verdade. Deck, vídeo e transcrição estão em <a href="https://agentesdeianapratica.jazzautomations.com.br">agentesdeianapratica.jazzautomations.com.br</a>. Outras duas palestras estão marcadas.</span><span data-l="en" lang="en"><strong>Agentes de IA na prática</strong> (WoHackers, 2026-10-26, in Portuguese): what a harness is, why the model is only one part, and what happens when you really measure yours. Slides, video and transcript are at <a href="https://agentesdeianapratica.jazzautomations.com.br">agentesdeianapratica.jazzautomations.com.br</a>. Two more talks are booked.</span></p>
-      <p class="sec-lede"><span data-l="pt">Quer levar esse assunto para o seu evento, ou esse jeito de trabalhar para o seu time? O projeto é da <a href="https://github.com/jazzautomations">Jazz Automations</a>; o código, os estudos e os números estão todos abertos no <a href="https://github.com/jazzautomations/jazz-cli">repositório</a>.</span><span data-l="en" lang="en">Want this topic at your event, or this way of working on your team? The project belongs to <a href="https://github.com/jazzautomations">Jazz Automations</a>; the code, the studies and the numbers are all open in the <a href="https://github.com/jazzautomations/jazz-cli">repository</a>.</span></p>
+      <p class="kicker mono">08 · <span data-l="pt">em público</span><span data-l="en" lang="en">in public</span></p>
+      <h2 id="palestras-title"><span data-l="pt">Construir o próprio harness virou live e palco.</span><span data-l="en" lang="en">Building your own harness became a livestream and a stage talk.</span></h2>
+      <p class="sec-lede"><span data-l="pt">Duas apresentações públicas, com as fontes linkadas em cada card: página oficial, gravação, slides e transcrição quando existem.</span><span data-l="en" lang="en">Two public presentations, with sources linked in each card: official page, recording, slides and transcript when they exist.</span></p>
     </header>
+    <div class="talks">
+      <article class="talk">
+        <div data-l="pt">
+          <p class="talk-meta mono">AI Tinkerers São Paulo · Felipe Salvego · 26/11/2026</p>
+          <h3>Um agente de código em um notebook de 2005: Jazz-CLI</h3>
+          <p>A página da talk descreve o jazz fazendo trabalho real num Dell Latitude D610 de 2005 — Pentium M, 2 GB, 32 bits: consertar código, criar e servir páginas na rede, gerar documentos e escrever aplicações. Na descrição, o resultado vem do harness em volta do modelo: roteamento que troca de provedor sozinho quando um cai, verificação do que ele mesmo produziu e cada ação numa cadeia de auditoria.</p>
+          <p class="talk-note">A página oficial não linka gravação nem slides desta talk; os vídeos exibidos nela são conteúdo relacionado do AI Tinkerers, não desta apresentação.</p>
+          <div class="talk-links">
+            <a href="https://saopaulo.aitinkerers.org/talks/rsvp_yIkGg2y2PsI">página da talk</a>
+            <a href="https://saopaulo.aitinkerers.org/p/ai-tinkerers-sp-tractian-e-oracle">evento</a>
+          </div>
+        </div>
+        <div data-l="en" lang="en">
+          <p class="talk-meta mono">AI Tinkerers São Paulo · Felipe Salvego · 2026-11-26</p>
+          <h3>Um agente de código em um notebook de 2005: Jazz-CLI</h3>
+          <p>The talk page describes jazz doing real work on a 2005 Dell Latitude D610 — Pentium M, 2 GB, 32-bit: fixing code, creating and serving pages on the network, generating documents and writing applications. In that description, the result comes from the harness around the model: routing that automatically switches providers when one fails, verification of what it produced itself and every action in an audit chain.</p>
+          <p class="talk-note">The official page does not link a recording or slides for this talk; the videos shown there are related AI Tinkerers content, not this presentation.</p>
+          <div class="talk-links">
+            <a href="https://saopaulo.aitinkerers.org/talks/rsvp_yIkGg2y2PsI">talk page</a>
+            <a href="https://saopaulo.aitinkerers.org/p/ai-tinkerers-sp-tractian-e-oracle">event</a>
+          </div>
+        </div>
+      </article>
+      <article class="talk">
+        <div data-l="pt">
+          <p class="talk-meta mono">WoHackers · live em pt-BR · 26/10/2026 · 44 min</p>
+          <h3>Agentes de IA na prática</h3>
+          <p>A tese: construir agentes em código é perda de tempo em ~99% dos casos; organize o contexto em pastas, use um harness e o agente nasce da pergunta. O jazz-cli foi o caso concreto — o harness apresentado na live: slide próprio, bloco <a href="https://www.youtube.com/watch?v=lE02QjSnzo8&amp;t=793s">Skills e o Jazz CLI aos 13:13</a> e tela compartilhada com ele <a href="https://www.youtube.com/watch?v=lE02QjSnzo8&amp;t=1572s">rodando ao vivo aos 26:12</a>. No material da live, a prova é um <a href="https://agentesdeianapratica.jazzautomations.com.br/media/video-feito-pelo-jazz.mp4">vídeo renderizado pelo Jazz</a> com modelo grátis, pela skill Video Forge.</p>
+          <p class="talk-note">A imagem central da live: o modelo é o motor; o harness é o carro inteiro em volta dele.</p>
+          <div class="talk-links">
+            <a href="https://agentesdeianapratica.jazzautomations.com.br/">site da live</a>
+            <a href="https://www.youtube.com/watch?v=lE02QjSnzo8">YouTube</a>
+            <a href="https://www.youtube.com/watch?v=lE02QjSnzo8&amp;t=793s">Jazz aos 13:13</a>
+            <a href="https://www.youtube.com/watch?v=lE02QjSnzo8&amp;t=1572s">ao vivo aos 26:12</a>
+            <a href="https://agentesdeianapratica.jazzautomations.com.br/media/agentes-ia-na-pratica-slides.pdf">slides (PDF)</a>
+            <a href="https://agentesdeianapratica.jazzautomations.com.br/transcricao">transcrição</a>
+          </div>
+        </div>
+        <div data-l="en" lang="en">
+          <p class="talk-meta mono">WoHackers · pt-BR livestream · 2026-10-26 · 44 min</p>
+          <h3>Agentes de IA na prática</h3>
+          <p>The thesis: building agents in code is a waste of time in ~99% of cases; organize context into folders, use a harness and the agent emerges from the question. jazz-cli was the concrete case — the harness presented in the livestream: its own slide, the <a href="https://www.youtube.com/watch?v=lE02QjSnzo8&amp;t=793s">Skills and Jazz CLI segment at 13:13</a> and a shared screen with it <a href="https://www.youtube.com/watch?v=lE02QjSnzo8&amp;t=1572s">running live at 26:12</a>. In the published material, the proof is a <a href="https://agentesdeianapratica.jazzautomations.com.br/media/video-feito-pelo-jazz.mp4">video rendered by Jazz</a> with a free model, through the Video Forge skill.</p>
+          <p class="talk-note">The livestream's central image: the model is the engine; the harness is the whole car around it.</p>
+          <div class="talk-links">
+            <a href="https://agentesdeianapratica.jazzautomations.com.br/">livestream site</a>
+            <a href="https://www.youtube.com/watch?v=lE02QjSnzo8">YouTube</a>
+            <a href="https://www.youtube.com/watch?v=lE02QjSnzo8&amp;t=793s">Jazz at 13:13</a>
+            <a href="https://www.youtube.com/watch?v=lE02QjSnzo8&amp;t=1572s">live at 26:12</a>
+            <a href="https://agentesdeianapratica.jazzautomations.com.br/media/agentes-ia-na-pratica-slides.pdf">slides (PDF)</a>
+            <a href="https://agentesdeianapratica.jazzautomations.com.br/transcricao">transcript</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <p class="talks-foot"><span data-l="pt">Quer levar esse assunto para o seu evento, ou esse jeito de trabalhar para o seu time? O projeto é da <a href="https://github.com/jazzautomations">Jazz Automations</a>; o código, os estudos e os números estão todos abertos no <a href="https://github.com/jazzautomations/jazz-cli">repositório</a>.</span><span data-l="en" lang="en">Want this topic at your event, or this way of working on your team? The project belongs to <a href="https://github.com/jazzautomations">Jazz Automations</a>; the code, the studies and the numbers are all open in the <a href="https://github.com/jazzautomations/jazz-cli">repository</a>.</span></p>
   </div>
 </section>
 </main>
