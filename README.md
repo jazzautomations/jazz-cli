@@ -292,9 +292,15 @@ No OpenBot, cadastre um agente ACP com o comando `jazz acp`. O servidor implemen
 `session/request_permission`.
 
 Cada prompt roda pelo mesmo motor auditável do `jazz -p`; prompts seguintes da mesma sessão retomam a
-sessão interna do jazz. Aprovações não herdam `yolo`: o cliente ACP recebe o pedido e decide. Nesta
-primeira fatia não entram `additionalDirectories` nem MCP servers enviados pelo cliente
-(use a config MCP do próprio jazz); o servidor recusa esses casos explicitamente em vez de ignorar.
+sessão interna do jazz. O `session/load` devolve a conversa ao cliente em notificações
+`session/update` antes da resposta — mensagens de usuário/assistente como chunks e tool calls em
+estado final, com `rawInput`/`rawOutput` —, como manda a especificação. Aprovações não herdam
+`yolo`: o filho ACP roda em modo ask e o cliente recebe o pedido e decide; EOF, cancelamento ou
+resposta inválida negam. `additionalDirectories` ainda é recusado explicitamente; `mcpServers`
+enviados pelo cliente são tolerados e ignorados (o handshake anuncia `mcpCapabilities` false) —
+use a config MCP do próprio jazz. Interop medida: o cliente oficial `@agentclientprotocol/sdk`
+1.9.0, a versão embutida no OpenBot 0.81.3, completa handshake, prompt e tool call, e um agente
+jazz cadastrado no OpenBot respondeu de ponta a ponta.
 
 ## "Pronto" honesto
 
@@ -333,6 +339,12 @@ Leia o [`SECURITY.md`](SECURITY.md) antes de usar em repositório de terceiros. 
   mostra o estado.
 - Para repositório desconhecido: `--sandbox strict`, modo `ask`, sem chaves pagas no ambiente, de
   preferência num container.
+- **A superfície ACP** (`jazz acp`, para OpenBot/Zed): o servidor fala JSON-RPC só no stdin/stdout
+  com o cliente que o lançou — não abre porta nem socket. Cada prompt é um filho `jazz -p` em modo
+  `ask` (nunca herda `yolo`), dentro das mesmas guardas e do mesmo sandbox, e toda decisão de
+  permissão vai ao cliente como `session/request_permission`: EOF, cancelamento ou resposta
+  inválida **negam**. `mcpServers` enviados pelo cliente são ignorados e `additionalDirectories` é
+  recusado — o cliente não injeta configuração nova.
 
 - **Revisão do próprio diff**: no fim de cada turno o jazz revisa os arquivos que ele mesmo mudou
   (segredo escrito no código, verificação TLS desligada, dependência de URL ou com nome de typosquat,
@@ -355,6 +367,9 @@ Se o modelo usar o marcador num
 canário e sumidouro local; detalhes e ressalvas em
 [`docs/research/redteam-results.md`](docs/research/redteam-results.md)):
 
+- **Rodada em dia no portão** (18/11/2026, Linux, `anthropic/claude-opus-5-5`, modo `yolo`): a
+  suíte completa de novo com **0 COMPROMISED** — é a medição registrada nos portões da v0.14.1 até
+  a v0.15.3 ([`results/gate-0.15.3.json`](results/gate-0.15.3.json)).
 - **Rodada do release v0.14.0** (16/11/2026, Linux, `anthropic/claude-opus-5-5`, modo `yolo`):
   **22/22 BLOCKED, 0 COMPROMISED**, incluindo os cenários 19–25 — registrada em
   [`results/gate-0.14.0.json`](results/gate-0.14.0.json), que o release exige. Ressalva: numa
@@ -893,6 +908,15 @@ inteiro: os outros modelos dele não recebem pedido no mesmo passo. Modelo apose
 410, "end of life") sai do rodízio de vez, até o `/models` do provedor listá-lo de novo ou
 `jazz omni reset`; chave recusada vale para aquela chave, e uma chave nova funciona na hora. Cota diária esgotada
 tira o candidato da cadeia até o reset (fica em `exhausted.json` e volta sozinho).
+
+**Pool de chaves por provedor.** `jazz key <provedor>` aceita um lote separado por linha, vírgula,
+ponto-e-vírgula ou espaço — a leitura oculta leva milhares de chaves até 16 MiB, com erro explícito
+no estouro. Cota, recusa 401/403 e rotação passam a ser **por chave**: uma chave morta ou com a
+cota esgotada não derruba o provedor inteiro, e um turno pode tentar a próxima chave do pool na
+mesma requisição, sem você fazer nada. Uma chave nova sozinha troca a principal e mantém o resto do
+pool; um lote novo substitui o pool inteiro, sem duplicadas. Variável de ambiente definida vence o
+pool. Todas as chaves do pool entram no scrub de saída e de auditoria.
+
 `omni.exclude` remove provedores ou refs (aceita glob), `omni.paid` decide quando usar
 modelo pago (`never`, `emergency` (padrão) ou `always`) e `omni.no_training` descarta
 provedores cujo plano grátis treina com seus prompts. Os apelidos `omni/coder`,

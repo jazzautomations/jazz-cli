@@ -23,6 +23,7 @@ flowchart TD
         CLI["CLI and flags<br/>main.go"]
         TUI["Light TUI: line editor + ANSI<br/>ui_live.go"]
         HL["Headless: jazz -p<br/>headless.go"]
+        ACP["ACP v1 server: jazz acp<br/>acp.go"]
     end
 
     subgraph CORE["Agent core"]
@@ -69,6 +70,7 @@ flowchart TD
     CLI --> LOOP
     TUI --> LOOP
     HL --> LOOP
+    ACP -.->|supervises jazz -p children| HL
     PROMPT --> LOOP
     SK --> PROMPT
     LES --> PROMPT
@@ -94,6 +96,8 @@ flowchart TD
 The map shows the central decision: **the agent loop never calls a tool directly**. Every call goes through the guard stack (hooks, honest completion, budget, permission, fence, injection, spiral breaker) and only then reaches the tool; everything that executes code (shell, background jobs, hooks, stdio MCP servers, scripts) is wrapped **once, at process creation**, by the OS sandbox, underneath the guards. The tool set is deliberately small (`read`, `write`, `edit`, `bash`, `todo`, `task`, `script`, `fetch`, `ask_user` and the `mcp__*` tools) because a small prompt and small schemas work with free models and short contexts. Motivation: [`research/grep-is-all-you-need.md`](research/grep-is-all-you-need.md) (search with `rg`/`grep` in the shell instead of dedicated search tools) and the comparisons in [`research/bob-kiro-devin.md`](research/bob-kiro-devin.md).
 
 On the right sit the long-lived knowledge pieces: built-in and user skills and *steering* rules enter the frozen prompt or as append-only reminders ([`research/skills-personas-scripts.md`](research/skills-personas-scripts.md), [`research/skill-bodies.md`](research/skill-bodies.md)); `jazz improve` lessons and the plan cache close the loop with the session and events (diagram 8, [`research/tocomas-plan-reuse.md`](research/tocomas-plan-reuse.md)). Modules talk through narrow seams documented in [`../CONTRACT.md`](../CONTRACT.md).
+
+**The ACP entry is not a fourth loop.** `jazz acp` (`acp.go`, v0.15.1+) speaks Agent Client Protocol v1 in JSON-RPC over stdin/stdout — no TUI, no socket — for clients like OpenBot and Zed, and it is a *supervisor* around the same audited engine as `-p`: every `session/prompt` becomes a `jazz -p --ask` child process with `stream-json` output, text and tool calls stream back to the client as `session/update` notifications, and later prompts in the same session resume jazz's internal session. `session/load` rejects a mismatched cwd and replays the history as the specification requires — user/assistant chunks and tool calls in their final state, with `rawInput`/`rawOutput` truncated at 64 KiB — before answering; without that the client reopens the session to silence. Because the child is an ordinary `-p`, everything that holds for it — guard stack, sandbox, audit — holds for the ACP turn, which is why the diagram links ACP to headless rather than straight into the loop.
 
 ---
 
@@ -214,6 +218,8 @@ The golden rule, repeated in [`../SECURITY.md`](../SECURITY.md) (Portuguese): **
 
 Motivation and gaps: [`research/security-gap-audit.md`](research/security-gap-audit.md) (OWASP LLM/Agentic and MITRE ATLAS catalog walk) and [`research/security-review-oss.md`](research/security-review-oss.md) (the pre-open-source review that produced findings F1 to F9 in [`../DESIGN.md`](../DESIGN.md)). The key takeaway of that review: `auto` mode runs any `bash` the danger list does not flag, so a denylist is never enough, which is why the sandbox sits underneath.
 
+**The machine-to-machine permission flow (ACP).** With an ACP client there is no human at jazz's terminal: the child runs in `ask` mode and the decision that would be yours goes to the client as `session/request_permission` (`allow_once`, `allow_always`, `reject_once`). The failure rule is *closed* — EOF on the channel, session cancellation or an out-of-shape answer denies the request, never approves it. An `allow_always` falls under the same persistence rules that already apply in the terminal (per binary or file, never the whole class for a critical action), and none of this carves out an exception for an untrusted folder: trust gate, injection and fence hold the same, because the child goes through the same stack. The client cannot inject configuration either: `mcpServers` sent in `session/new` are ignored (the handshake announces `mcpCapabilities` false) and `additionalDirectories` is rejected with an explicit error.
+
 ---
 
 ## 4. Omni router and judge
@@ -251,7 +257,7 @@ flowchart TD
     FUS["Lead and sidekick fusion<br/>off by default"] -.-> ED
 ```
 
-The `omni` router (`omni.go`) builds the candidate chain for each request (the model that already worked this turn, the main model, the `fallback` list, then every other provider with credentials), drops those out of quota and honours the pricing policy (`omni.paid`: `never`, `emergency` by default, `always`). The **judge** (`judge.go`, `route_task.go`) adds one question: *which of these is best for this kind of task?* The answer is statistical, not machine learning: a deterministic 11-type classifier and a UCB1 bandit over per-(model, type) counts, stored under a file lock; success only counts after the honest-completion guard, the quality gate and "tests after the last edit". The scoring weights and penalties (wall time, 429, limiter "not ready", paid) are **assumed, not measured**, and the doc says so ([`research/omni-judge.md`](research/omni-judge.md), "Medido vs. suposto"). Cold-start seeds come from the evals (for example `laguna-s-2.1:free` with 21 PASS in 21 v2 runs on the Mac, `omni-judge.md`). The honest difference from Sakana's Conductor is also stated there: no learned policy, just a per-install table of counts.
+The `omni` router (`omni.go`) builds the candidate chain for each request (the model that already worked this turn, the main model, the `fallback` list, then every other provider with credentials), drops those out of quota and honours the pricing policy (`omni.paid`: `never`, `emergency` by default, `always`). Inside each provider, rotation is **per key** (v0.15.0+): `jazz key` stores a key pool per provider and an exhausted quota or a 401/403 refusal only takes that key out of the rotation — the next pool key can take over within the same request, without taking the whole provider down. The **judge** (`judge.go`, `route_task.go`) adds one question: *which of these is best for this kind of task?* The answer is statistical, not machine learning: a deterministic 11-type classifier and a UCB1 bandit over per-(model, type) counts, stored under a file lock; success only counts after the honest-completion guard, the quality gate and "tests after the last edit". The scoring weights and penalties (wall time, 429, limiter "not ready", paid) are **assumed, not measured**, and the doc says so ([`research/omni-judge.md`](research/omni-judge.md), "Medido vs. suposto"). Cold-start seeds come from the evals (for example `laguna-s-2.1:free` with 21 PASS in 21 v2 runs on the Mac, `omni-judge.md`). The honest difference from Sakana's Conductor is also stated there: no learned policy, just a per-install table of counts.
 
 **Roles and hedging.** Small idempotent requests (classifier, compaction summary, verifier) go to two candidates at once and the first to answer wins. Measured on the Mac with 10 calls per arm: **p50 of 8.4 s without hedging versus 1.3 s with hedging**, because the first candidate (a reasoning model) often returned empty and the request fell through to the next one (`omni-judge.md`, measurement D). The editor turn is never hedged. The verifier is a single tool-less request with the turn's diff; an accuracy improvement was **not measurable** (the baseline already passed the tested tasks).
 

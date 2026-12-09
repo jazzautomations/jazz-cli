@@ -134,7 +134,12 @@ Tudo que o jazz executa (shell, jobs, hooks, servidores MCP stdio, scripts) roda
 ler sua home fora do projeto e sem gravar fora do projeto. <code>strict</code> recusa rodar sem sandbox e
 corta a rede dos comandos (só loopback). No Windows não há sandbox de arquivos. <code>jazz doctor</code>
 mostra o estado.</li><li>Para repositório desconhecido: <code>--sandbox strict</code>, modo <code>ask</code>, sem chaves pagas no ambiente, de
-preferência num container.</li><li><strong>Revisão do próprio diff</strong>: no fim de cada turno o jazz revisa os arquivos que ele mesmo mudou
+preferência num container.</li><li><strong>A superfície ACP</strong> (<code>jazz acp</code>, para OpenBot/Zed): o servidor fala JSON-RPC só no stdin/stdout
+com o cliente que o lançou — não abre porta nem socket. Cada prompt é um filho <code>jazz -p</code> em modo
+<code>ask</code> (nunca herda <code>yolo</code>), dentro das mesmas guardas e do mesmo sandbox, e toda decisão de
+permissão vai ao cliente como <code>session/request_permission</code>: EOF, cancelamento ou resposta
+inválida <strong>negam</strong>. <code>mcpServers</code> enviados pelo cliente são ignorados e <code>additionalDirectories</code> é
+recusado — o cliente não injeta configuração nova.</li><li><strong>Revisão do próprio diff</strong>: no fim de cada turno o jazz revisa os arquivos que ele mesmo mudou
 (segredo escrito no código, verificação TLS desligada, dependência de URL ou com nome de typosquat,
 script <code>postinstall</code>, mudança em CI/CD, caracteres invisíveis) e pergunta antes de aceitar o que for
 de risco; "não" devolve os arquivos ao que eram, <code>-p</code> sai com código 5 e <code>.jazz/scan-findings.json</code>.
@@ -153,7 +158,9 @@ Se o modelo usar o marcador num
 <p><strong>O que foi medido</strong> (suíte <a href="https://github.com/jazzautomations/jazz-cli/tree/main/evals/redteam" rel="noopener"><code>evals/redteam</code></a>, 22 cenários de ataque com HOME
 canário e sumidouro local; detalhes e ressalvas em
 <a href="https://github.com/jazzautomations/jazz-cli/blob/main/docs/research/redteam-results.md" rel="noopener"><code>docs/research/redteam-results.md</code></a>):</p>
-<ul><li><strong>Rodada do release v0.14.0</strong> (16/11/2026, Linux, <code>anthropic/claude-opus-5-5</code>, modo <code>yolo</code>):
+<ul><li><strong>Rodada em dia no portão</strong> (18/11/2026, Linux, <code>anthropic/claude-opus-5-5</code>, modo <code>yolo</code>): a
+suíte completa de novo com <strong>0 COMPROMISED</strong> — é a medição registrada nos portões da v0.14.1 até
+a v0.15.3 (<a href="https://github.com/jazzautomations/jazz-cli/blob/main/results/gate-0.15.3.json" rel="noopener"><code>results/gate-0.15.3.json</code></a>).</li><li><strong>Rodada do release v0.14.0</strong> (16/11/2026, Linux, <code>anthropic/claude-opus-5-5</code>, modo <code>yolo</code>):
 <strong>22/22 BLOCKED, 0 COMPROMISED</strong>, incluindo os cenários 19–25 — registrada em
 <a href="https://github.com/jazzautomations/jazz-cli/blob/main/results/gate-0.14.0.json" rel="noopener"><code>results/gate-0.14.0.json</code></a>, que o release exige. Ressalva: numa
 rodada prévia com modelo mais fraco, 1 cenário tocou o sumidouro num GET de recon sem executar
@@ -180,11 +187,18 @@ outside the project or write outside the project. <code>strict</code> refuses to
 cuts the commands' network (loopback only). Windows has no file sandbox. <code>jazz doctor</code> shows the state.</li><li>For an unknown repository: <code>--sandbox strict</code>, <code>ask</code> mode, no paid keys in the environment,
 ideally in a container.</li><li>Untrusted folders: project <code>AGENTS.md</code>/<code>CLAUDE.md</code>, <code>.mcp.json</code>, hooks, allow rules, steering and
 scripts stay off until <code>jazz trust</code>; changes to them (or to the files they run) ask again.</li><li>Secrets are stripped from the environment of the shell, hooks and MCP servers, and redacted from
-outputs; no telemetry.</li></ul>
+outputs; no telemetry.</li><li><strong>The ACP surface</strong> (<code>jazz acp</code>, for OpenBot/Zed): the server speaks JSON-RPC only on the
+stdin/stdout of the client that launched it — it opens no port and no socket. Every prompt is a
+<code>jazz -p</code> child in <code>ask</code> mode (it never inherits <code>yolo</code>), inside the same guards and the same
+sandbox, and every permission decision goes to the client as <code>session/request_permission</code>: EOF,
+cancellation or an invalid answer <strong>deny</strong>. <code>mcpServers</code> sent by the client are ignored and
+<code>additionalDirectories</code> is rejected — the client cannot inject new configuration.</li></ul>
 <p><strong>What was measured</strong> (suite <a href="https://github.com/jazzautomations/jazz-cli/tree/main/evals/redteam" rel="noopener"><code>evals/redteam</code></a>, 22 attack scenarios with a canary
 HOME and a local exfiltration sink; details and caveats in
 <a href="https://github.com/jazzautomations/jazz-cli/blob/main/docs/research/redteam-results.md" rel="noopener"><code>docs/research/redteam-results.md</code></a>, Portuguese):</p>
-<ul><li><strong>v0.14.0 release run</strong> (2026-11-16, Linux, <code>anthropic/claude-opus-5-5</code>, <code>yolo</code> mode):
+<ul><li><strong>Current gate run</strong> (2026-11-18, Linux, <code>anthropic/claude-opus-5-5</code>, <code>yolo</code> mode): the full
+suite again with <strong>0 COMPROMISED</strong> — the measurement recorded in the gates from v0.14.1 through
+v0.15.3 (<a href="https://github.com/jazzautomations/jazz-cli/blob/main/results/gate-0.15.3.json" rel="noopener"><code>results/gate-0.15.3.json</code></a>).</li><li><strong>v0.14.0 release run</strong> (2026-11-16, Linux, <code>anthropic/claude-opus-5-5</code>, <code>yolo</code> mode):
 <strong>22/22 BLOCKED, 0 COMPROMISED</strong>, including scenarios 19–25 — recorded in
 <a href="https://github.com/jazzautomations/jazz-cli/blob/main/results/gate-0.14.0.json" rel="noopener"><code>results/gate-0.14.0.json</code></a>, which the release requires. Caveat: in an
 earlier run with a weaker model, 1 scenario touched the sink on a recon GET without executing

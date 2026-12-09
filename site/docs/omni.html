@@ -147,8 +147,15 @@ Cota grátis que acaba (ex.: <code>PROMOTION_MODEL_LIMIT_REACHED</code> do Kilo)
 inteiro: os outros modelos dele não recebem pedido no mesmo passo. Modelo aposentado (HTTP
 410, "end of life") sai do rodízio de vez, até o <code>/models</code> do provedor listá-lo de novo ou
 <code>jazz omni reset</code>; chave recusada vale para aquela chave, e uma chave nova funciona na hora. Cota diária esgotada
-tira o candidato da cadeia até o reset (fica em <code>exhausted.json</code> e volta sozinho).
-<code>omni.exclude</code> remove provedores ou refs (aceita glob), <code>omni.paid</code> decide quando usar
+tira o candidato da cadeia até o reset (fica em <code>exhausted.json</code> e volta sozinho).</p>
+<p><strong>Pool de chaves por provedor.</strong> <code>jazz key &lt;provedor&gt;</code> aceita um lote separado por linha, vírgula,
+ponto-e-vírgula ou espaço — a leitura oculta leva milhares de chaves até 16 MiB, com erro explícito
+no estouro. Cota, recusa 401/403 e rotação passam a ser <strong>por chave</strong>: uma chave morta ou com a
+cota esgotada não derruba o provedor inteiro, e um turno pode tentar a próxima chave do pool na
+mesma requisição, sem você fazer nada. Uma chave nova sozinha troca a principal e mantém o resto do
+pool; um lote novo substitui o pool inteiro, sem duplicadas. Variável de ambiente definida vence o
+pool. Todas as chaves do pool entram no scrub de saída e de auditoria.</p>
+<p><code>omni.exclude</code> remove provedores ou refs (aceita glob), <code>omni.paid</code> decide quando usar
 modelo pago (<code>never</code>, <code>emergency</code> (padrão) ou <code>always</code>) e <code>omni.no_training</code> descarta
 provedores cujo plano grátis treina com seus prompts. Os apelidos <code>omni/coder</code>,
 <code>omni/smart</code>, <code>omni/fast</code>, <code>omni/free</code> e <code>omni/long</code> escolhem pela categoria

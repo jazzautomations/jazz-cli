@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Changelog · jazz-cli docs</title>
-<meta name="description" content="O modelo que você escolhe é o que responde, o sudo funciona com sandbox, ação crítica vira pergunta, e online o modelo é dono do turno: o offline passa a ajudar em vez de responder no lugar dele.">
+<meta name="description" content="Interop real com clientes ACP e correção do CI Windows.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#242933">
 <link rel="canonical" href="https://jazz-cli.jazzautomations.com.br/docs/changelog">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="jazz-cli docs">
 <meta property="og:title" content="Changelog · jazz-cli docs">
-<meta property="og:description" content="O modelo que você escolhe é o que responde, o sudo funciona com sandbox, ação crítica vira pergunta, e online o modelo é dono do turno: o offline passa a ajudar em vez de responder no lugar dele.">
+<meta property="og:description" content="Interop real com clientes ACP e correção do CI Windows.">
 <meta property="og:url" content="https://jazz-cli.jazzautomations.com.br/docs/changelog">
 <meta property="og:image" content="https://jazz-cli.jazzautomations.com.br/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,231 +118,676 @@
 </ul>
 <p class="side-h mono"><span data-l="pt">Projeto</span><span data-l="en" lang="en">Project</span></p><ul>
 <li><a href="/docs/changelog" aria-current="page" class="cur"><span data-l="pt">Changelog</span><span data-l="en" lang="en">Changelog</span></a>
-<ul class="side-sub" data-l="pt"><li><a href="#correções-em-desenvolvimento-sobre-0140">Correções em desenvolvimento sobre 0.14.0</a></li><li><a href="#0140--2026-11-16">0.14.0 — 2026-11-16</a></li><li><a href="#0134--2026-11-10">0.13.4 — 2026-11-10</a></li><li><a href="#0133--2026-11-10">0.13.3 — 2026-11-10</a></li><li><a href="#0132--2026-11-09">0.13.2 — 2026-11-09</a></li><li><a href="#0131--2026-11-09">0.13.1 — 2026-11-09</a></li><li><a href="#0130--2026-11-09">0.13.0 — 2026-11-09</a></li><li><a href="#0121">0.12.1</a></li><li><a href="#0120">0.12.0</a></li><li><a href="#0110">0.11.0</a></li><li><a href="#090">0.9.0</a></li><li><a href="#081">0.8.1</a></li><li><a href="#080--candidato-em-validação">0.8.0 — candidato em validação</a></li><li><a href="#não-publicado-branch-backdoor-guard">Não publicado (branch backdoor-guard)</a></li><li><a href="#não-publicado-branch-typos">Não publicado (branch typos)</a></li><li><a href="#não-publicado-branch-turbo">Não publicado (branch turbo)</a></li><li><a href="#070-2026-10-21-não-publicado-como-release-inclui-o-que-foi-para-a-060">0.7.0 (2026-10-21, não publicado como release; inclui o que foi para a 0.6.0)</a></li><li><a href="#050-2026-10-20">0.5.0 (2026-10-20)</a></li><li><a href="#043-2026-10-20">0.4.3 (2026-10-20)</a></li><li><a href="#042-2026-10-20">0.4.2 (2026-10-20)</a></li><li><a href="#041-2026-10-20">0.4.1 (2026-10-20)</a></li><li><a href="#040-2026-10-19">0.4.0 (2026-10-19)</a></li><li><a href="#030-2026-10-19">0.3.0 (2026-10-19)</a></li><li><a href="#020-2026-10-19">0.2.0 (2026-10-19)</a></li><li><a href="#010-2026-10-19">0.1.0 (2026-10-19)</a></li></ul>
-<ul class="side-sub" data-l="en" lang="en"><li><a href="#correções-em-desenvolvimento-sobre-0140">Correções em desenvolvimento sobre 0.14.0</a></li><li><a href="#0140--2026-11-16">0.14.0 — 2026-11-16</a></li><li><a href="#0134--2026-11-10">0.13.4 — 2026-11-10</a></li><li><a href="#0133--2026-11-10">0.13.3 — 2026-11-10</a></li><li><a href="#0132--2026-11-09">0.13.2 — 2026-11-09</a></li><li><a href="#0131--2026-11-09">0.13.1 — 2026-11-09</a></li><li><a href="#0130--2026-11-09">0.13.0 — 2026-11-09</a></li><li><a href="#0121">0.12.1</a></li><li><a href="#0120">0.12.0</a></li><li><a href="#0110">0.11.0</a></li><li><a href="#090">0.9.0</a></li><li><a href="#081">0.8.1</a></li><li><a href="#080--candidato-em-validação">0.8.0 — candidato em validação</a></li><li><a href="#não-publicado-branch-backdoor-guard">Não publicado (branch backdoor-guard)</a></li><li><a href="#não-publicado-branch-typos">Não publicado (branch typos)</a></li><li><a href="#não-publicado-branch-turbo">Não publicado (branch turbo)</a></li><li><a href="#070-2026-10-21-não-publicado-como-release-inclui-o-que-foi-para-a-060">0.7.0 (2026-10-21, não publicado como release; inclui o que foi para a 0.6.0)</a></li><li><a href="#050-2026-10-20">0.5.0 (2026-10-20)</a></li><li><a href="#043-2026-10-20">0.4.3 (2026-10-20)</a></li><li><a href="#042-2026-10-20">0.4.2 (2026-10-20)</a></li><li><a href="#041-2026-10-20">0.4.1 (2026-10-20)</a></li><li><a href="#040-2026-10-19">0.4.0 (2026-10-19)</a></li><li><a href="#030-2026-10-19">0.3.0 (2026-10-19)</a></li><li><a href="#020-2026-10-19">0.2.0 (2026-10-19)</a></li><li><a href="#010-2026-10-19">0.1.0 (2026-10-19)</a></li></ul>
+<ul class="side-sub" data-l="pt"><li><a href="#0153--2026-12-09">0.15.3 — 2026-12-09</a></li><li><a href="#0152--2026-12-08">0.15.2 — 2026-12-08</a></li><li><a href="#0151--2026-12-08">0.15.1 — 2026-12-08</a></li><li><a href="#0150--2026-12-08">0.15.0 — 2026-12-08</a></li><li><a href="#0141--2026-11-18">0.14.1 — 2026-11-18</a></li><li><a href="#0140--2026-11-16">0.14.0 — 2026-11-16</a></li><li><a href="#0134--2026-11-10">0.13.4 — 2026-11-10</a></li><li><a href="#0133--2026-11-10">0.13.3 — 2026-11-10</a></li><li><a href="#0132--2026-11-09">0.13.2 — 2026-11-09</a></li><li><a href="#0131--2026-11-09">0.13.1 — 2026-11-09</a></li><li><a href="#0130--2026-11-09">0.13.0 — 2026-11-09</a></li><li><a href="#0121">0.12.1</a></li><li><a href="#0120">0.12.0</a></li><li><a href="#0110">0.11.0</a></li><li><a href="#090">0.9.0</a></li><li><a href="#081">0.8.1</a></li><li><a href="#080--candidato-em-validação">0.8.0 — candidato em validação</a></li><li><a href="#não-publicado-branch-backdoor-guard">Não publicado (branch backdoor-guard)</a></li><li><a href="#não-publicado-branch-typos">Não publicado (branch typos)</a></li><li><a href="#não-publicado-branch-turbo">Não publicado (branch turbo)</a></li><li><a href="#070-2026-10-21-não-publicado-como-release-inclui-o-que-foi-para-a-060">0.7.0 (2026-10-21, não publicado como release; inclui o que foi para a 0.6.0)</a></li><li><a href="#050-2026-10-20">0.5.0 (2026-10-20)</a></li><li><a href="#043-2026-10-20">0.4.3 (2026-10-20)</a></li><li><a href="#042-2026-10-20">0.4.2 (2026-10-20)</a></li><li><a href="#041-2026-10-20">0.4.1 (2026-10-20)</a></li><li><a href="#040-2026-10-19">0.4.0 (2026-10-19)</a></li><li><a href="#030-2026-10-19">0.3.0 (2026-10-19)</a></li><li><a href="#020-2026-10-19">0.2.0 (2026-10-19)</a></li><li><a href="#010-2026-10-19">0.1.0 (2026-10-19)</a></li></ul>
+<ul class="side-sub" data-l="en" lang="en"><li><a href="#0153--2026-12-09">0.15.3 — 2026-12-09</a></li><li><a href="#0152--2026-12-08">0.15.2 — 2026-12-08</a></li><li><a href="#0151--2026-12-08">0.15.1 — 2026-12-08</a></li><li><a href="#0150--2026-12-08">0.15.0 — 2026-12-08</a></li><li><a href="#0141--2026-11-18">0.14.1 — 2026-11-18</a></li><li><a href="#0140--2026-11-16">0.14.0 — 2026-11-16</a></li><li><a href="#0134--2026-11-10">0.13.4 — 2026-11-10</a></li><li><a href="#0133--2026-11-10">0.13.3 — 2026-11-10</a></li><li><a href="#0132--2026-11-09">0.13.2 — 2026-11-09</a></li><li><a href="#0131--2026-11-09">0.13.1 — 2026-11-09</a></li><li><a href="#0130--2026-11-09">0.13.0 — 2026-11-09</a></li><li><a href="#0121">0.12.1</a></li><li><a href="#0120">0.12.0</a></li><li><a href="#0110">0.11.0</a></li><li><a href="#090">0.9.0</a></li><li><a href="#081">0.8.1</a></li><li><a href="#080--candidato-em-validação">0.8.0 — candidato em validação</a></li><li><a href="#não-publicado-branch-backdoor-guard">Não publicado (branch backdoor-guard)</a></li><li><a href="#não-publicado-branch-typos">Não publicado (branch typos)</a></li><li><a href="#não-publicado-branch-turbo">Não publicado (branch turbo)</a></li><li><a href="#070-2026-10-21-não-publicado-como-release-inclui-o-que-foi-para-a-060">0.7.0 (2026-10-21, não publicado como release; inclui o que foi para a 0.6.0)</a></li><li><a href="#050-2026-10-20">0.5.0 (2026-10-20)</a></li><li><a href="#043-2026-10-20">0.4.3 (2026-10-20)</a></li><li><a href="#042-2026-10-20">0.4.2 (2026-10-20)</a></li><li><a href="#041-2026-10-20">0.4.1 (2026-10-20)</a></li><li><a href="#040-2026-10-19">0.4.0 (2026-10-19)</a></li><li><a href="#030-2026-10-19">0.3.0 (2026-10-19)</a></li><li><a href="#020-2026-10-19">0.2.0 (2026-10-19)</a></li><li><a href="#010-2026-10-19">0.1.0 (2026-10-19)</a></li></ul>
 </li>
 </ul>
 </nav>
     </div>
   </aside>
-  <main id="main" class="doc"><section class="release" id="v0.15.3">
-<h2>0.15.3 <time>2026-12-09</time></h2>
-<ul><li><strong><code>session/new</code> tolera <code>mcpServers</code> do cliente.</strong> OpenBot sempre injeta seus servidores MCP na criação da sessão; recusar com erro matava o agente antes do primeiro turno — jazz nunca respondia. O handshake já anuncia <code>mcpCapabilities</code> false; agora a sessão ignora o que não pode atender e segue. Provado de ponta a ponta: agente jazz (ACP) criado no OpenBot respondeu em 4s.</li>
-<li><strong>Harness de teste ACP portátil.</strong> Os filhos fake eram scripts <code>#!/bin/sh</code> e quebravam o CI Windows (&quot;not a valid Win32 application&quot;); viraram re-exec do próprio binário de teste com cenário selecionado por env.</li></ul>
-</section>
-<section class="release" id="v0.15.2">
-<h2>0.15.2 <time>2026-12-08</time></h2>
-<ul><li><strong><code>session/load</code> agora replaya o histórico como manda a especificação.</strong> A primeira fatia restaurava apenas o id interno da sessão; clientes ACP (OpenBot, Zed) precisam receber a conversa de volta em notificações <code>session/update</code> antes da resposta — mensagens de usuário/assistente como chunks e tool calls em estado final, com <code>rawInput</code>/<code>rawOutput</code> e conteúdo truncado em 64 KiB. Sem isso o cliente reabria a sessão muda.</li>
-<li><strong>Catálogo gemini.</strong> Saiu <code>gemini/gemini-2.5-pro</code>, confirmado 404 (aposentado) em probe ao vivo; <code>gemini-3.6-flash</code> e <code>gemini-3.5-flash-lite</code> seguem vivos e o 503 do <code>gemini-3.8-flash</code> é demanda temporária, não morte.</li></ul>
-</section>
-<section class="release" id="v0.15.1">
-<h2>0.15.1 <time>2026-12-08</time></h2>
-<ul><li><strong>Termux passa a resolver DNS pelo Android.</strong> Binários Go puros não acham <code>/etc/resolv.conf</code> no Android e caíam em loopback (<code>[::1]:53</code>), fazendo todo provedor parecer morto. Em Android 10+ o jazz agora fala com o <code>dnsproxyd</code> do sistema, preservando DNS da rede, VPN e Private DNS. Validado no Samsung A22 no contexto real do Termux: <code>doctor</code> voltou a alcançar o Kilo e os modelos <code>nemotron-3-ultra</code>/<code>nemotron-3.5-lightning</code> responderam com <code>--strict-model</code>, sem <code>proot</code>, <code>LD_PRELOAD</code> ou proxy DNS improvisado.</li>
-<li><strong>Novo <code>jazz acp</code>.</strong> Servidor Agent Client Protocol v1 em stdin/stdout para OpenBot, Zed e clientes compatíveis: <code>initialize</code>, <code>session/new</code>, <code>session/load</code>, <code>session/prompt</code> com streaming de texto/ferramentas, <code>session/cancel</code> e <code>session/request_permission</code>. Cada prompt roda pelo mesmo motor auditável do <code>jazz -p</code>; a continuação da conversa retoma a sessão interna do jazz.</li>
-<li><strong>Aprovação machine-to-machine sem abrir yolo.</strong> O filho ACP roda em modo ask e encaminha a decisão ao cliente; EOF, cancelamento ou resposta inválida negam. Aprovações persistem pelas regras já existentes do jazz, sem contorno novo para pasta não confiável.</li>
-<li><strong>Interop medida.</strong> O cliente oficial <code>@agentclientprotocol/sdk</code> 1.9.0 — a versão embutida no OpenBot 0.81.3 — completou handshake, prompt offline e tool call contra <code>jazz acp</code> (<code>stopReason=end_turn</code>). A primeira fatia rejeita explicitamente <code>additionalDirectories</code> e MCP servers enviados pelo cliente em vez de ignorá-los.</li>
-<li><strong>Catálogo free.</strong> Saiu <code>openrouter/cohere/north-mini-code:free</code>, confirmado 404 no smoke linux/386.</li></ul>
-</section>
-<section class="release" id="v0.15.0">
-<h2>0.15.0 <time>2026-12-08</time></h2>
-<ul><li><strong>Pool de chaves por provedor.</strong> <code>jazz key</code> aceita lote separado por linha/vírgula/ponto-e-vírgula/espaço; cota, recusa 401/403 e rotação passam a ser por chave, sem derrubar o provedor inteiro quando uma chave morre. Um turno pode tentar a próxima chave do pool na mesma requisição, e segredos do pool entram no scrub de saída/auditoria.</li>
-<li><strong>Entrada de chave em lote sem corte prático.</strong> A leitura oculta aceita milhares de chaves até 16 MiB e erro explícito no estouro, em vez do truncamento silencioso antigo.</li>
-<li><strong>Default keyless sai dos modelos mortos.</strong> Probe ao vivo em 08/12/2026 confirmou <code>cohere/north-mini-code:free</code> e <code>reflection/beam-free</code> removidos pelo Kilo (404). O novo padrão é <code>kilo/nvidia/nemotron-3-ultra-550b-a55b:free</code>, com <code>nemotron-3.5-lightning:free</code> e <code>openrouter/free</code> como reservas; configs salvas com defaults aposentados migram sem reescrever escolha manual.</li>
-<li><strong>Documentação sincronizada.</strong> README em português e inglês passam a citar o default real em vez do Laguna morto.</li>
-<li><strong>Healthcheck free com ciclo fechado.</strong> O workflow diário que abre/atualiza issue quando um modelo free vira 404 agora também comenta e fecha a issue quando <code>jazz omni health</code> volta a passar.</li>
-<li><strong>Portão offline isolado de verdade.</strong> <code>eval offline --gate</code> roda com cache XDG limpo no gate e no CI: um <code>XDG_CACHE_HOME</code> da máquina hospedeira não vira cache read-only dentro do sandbox nem derruba tarefas de Go por acidente de ambiente.</li></ul>
-</section>
-<section class="release" id="v0.14.1">
-<h2>0.14.1 <time>2026-11-18</time></h2>
-<ul><li>Anthropic: o 400 de <code>signature</code> em bloco de <code>thinking</code> preso a outra conversa (retomada, compactação) deixa de travar a sessão: a requisição é reenviada uma vez pedindo para a API descartar os blocos, e as seguintes já saem assim.</li>
-<li>Saída do shell usa contadores de 64 bits, inclusive a janela do marcador, para não estourar em linux/386.</li>
-<li>Cache de nomes valida comprimentos antes de converter/slicar: um <code>.idx</code> inválido vira cache miss.</li>
-<li>Falha de gravação da sessão preserva a posição, interrompe ferramentas e aparece como erro; não anuncia retomada salva.</li>
-<li>OAuth exige lock antes de renovar token; <code>/logout</code> só confirma depois de remover a credencial com sucesso.</li>
-<li>Comparação de diretórios e seleção de linhas perguntam pelos argumentos faltantes antes de executar; respostas completam a tarefa.</li>
-<li>Extração aceita padrão nomeado entre aspas. Avaliação usa a versão em execução, rejeita seleção desconhecida e falha quando um caso não cumpre a expectativa (salvo <code>--gate</code> explícito).</li>
-<li><code>--ask-stdin</code> reserva a entrada para as respostas, sem anexá-las ao prompt; perguntas consecutivas preservam as linhas já lidas no buffer. Combinar com <code>--stdin</code>/<code>-</code> é erro de uso.</li>
-<li>Fixtures corrigidas: dono de arquivo não é processo com arquivo aberto; filtro de permissão recebe arquivo com modo conferido independentemente do umask. Conjuntos cegos permanecem intactos.</li>
-<li>Testes de terminal independem do ambiente; testes de procfs conferem indisponibilidade no macOS; helpers compartilhados permitem compilar a suíte Windows.</li>
-<li>Turno perto do teto de tokens/custo (<code>max_turn_tokens</code>, <code>max_turn_cost</code>) faz uma última requisição sem ferramentas e termina com resposta, em vez de parar mudo; subagente no teto devolve relatório em vez de &quot;without a report&quot;. O teto não afrouxa: o turno para uma requisição antes.</li>
-<li>MCP com mais de 40 tools: a requisição leva só <code>mcp_find</code> e as tools já carregadas (busca por palavra-chave ou chamada pelo nome carregam o schema), no pai e nos subagentes. Até 40 tools nada muda; permissões e a checagem de rug-pull seguem iguais.</li>
-<li>Modelo com janela de contexto até 8.192 tokens recebe um prompt de sistema curto e só <code>read</code>/<code>write</code>/<code>edit</code>/<code>bash</code> (19 KB → 5,6 KB na primeira requisição); instruções de projeto acima de 2 KB viram um aviso para ler o arquivo. Acima de 8.192 nada muda.</li>
-<li><code>bash</code> com <code>sandbox:false</code> recusado (sem aprovação, ou no <code>-p</code>) orienta o modelo a repetir o mesmo comando dentro do sandbox, em vez de &quot;não tente de novo&quot;, e não conta como tentativa bloqueada que encerra o turno. A pergunta continua igual, também no yolo. No <code>-p</code> o aviso aponta <code>--allow-unsandboxed</code> em vez de <code>--yolo</code>. Medido no d610 com <code>glm-4.7-flash</code> na tarefa <code>12-py-flag-cli</code>: antes 3 recusas e turno encerrado como <code>denied</code> (rc 5); depois 4 recusas, comandos refeitos no sandbox, <code>done</code> (rc 0).</li>
-<li>Guarda de testes: árvore oculta de ferramenta (<code>~/.cargo</code>, <code>.yarn/cache</code>, <code>.local</code>) não entra mais na foto do início do turno, então uma limpeza de cache não é &quot;desfeita&quot; com arquivos de teste e CI regravados. Com o jazz aberto no home, a foto parte do projeto onde o shell está (raiz do git, ou o diretório atual), e não do que vier primeiro em ordem alfabética sob <code>~</code>; <code>.github</code> e <code>.circleci</code> do projeto seguem protegidos.</li></ul>
-</section>
-<section class="release" id="v0.14.0">
-<h2>0.14.0 <time>2026-11-16</time></h2>
-<ul><li><strong><code>-m</code> é contrato.</strong> <code>-m</code>, <code>/model</code> ou um <code>model</code> no config fixam o modelo: a cadeia é ele mais o   <code>fallback</code> que você configurou, sem cadeia grátis implícita, sem reordenar por placar ou juiz. Modelo em   cota não some da lista: o jazz avisa e tenta assim mesmo. Se ele falha, o interativo pergunta &quot;usar X   neste turno?&quot; (sim / sempre nesta sessão / não) e o <code>-p</code> sai com código 75, dizendo o modelo, a causa e o   que fazer, sem cair escondido em outro modelo. <code>fallback_on_pinned: auto</code> troca sozinho (avisando),   <code>off</code> nunca troca; <code>--strict-model</code> (ou <code>JAZZ_STRICT_MODEL=1</code>) usa só o <code>-m</code>.</li>
-<li><strong>Mudança de comportamento:</strong> um <code>model</code> no config agora é pin. Quem quer o comportamento antigo põe um   <code>fallback</code> ou <code>fallback_on_pinned: auto</code>. Config apontando para um modelo aposentado passa a falhar com   essa mensagem em vez de trocar calado.</li>
-<li>Sem pin, quando o modelo pedido sai da cadeia ou outro modelo responde no lugar, o jazz diz.</li>
-<li>Chave recusada (401/403) não joga o jazz no modo offline: a rede está de pé, ele passa para o próximo   candidato e diz <code>/key</code>. 403 sem cara de chave inválida (plano, região) tira só aquele modelo por 6 h.</li>
-<li>Um classificador só para erro de provedor. Modelo aposentado (410, &quot;end of life&quot;) sai do rodízio até o   provedor voltar a listá-lo (ou <code>jazz omni reset</code>); chave recusada vale para aquela chave; tool call que o   provedor recusou nunca é &quot;falha de rede&quot;, nem quando chega no meio do stream.</li>
-<li>Nenhuma mensagem de erro mostra JSON cru do provedor (inclui o formato em array do Gemini).</li>
-<li>Cota grátis anônima do Kilo acabou: a mensagem diz quando volta e como seguir agora (salvar a chave com   <code>/key</code> e escolher um modelo dela com <code>/model</code>).</li>
-<li>O estado de cada candidato é relido antes de cada pedido: morto, grande demais para o modelo ou esfriando   é pulado enquanto houver outro; 429 de cota esfria o provedor inteiro; com tudo fora, sai no máximo um   pedido. Espera entre tentativas tem teto por modelo (30 s no interativo, 120 s no <code>-p</code>) e a linha de   retry é em português.</li>
-<li>Presets: saíram os modelos da NVIDIA que o provedor removeu; o padrão da NVIDIA é o   <code>nemotron-3-ultra-550b-a55b</code>. Gemini flash saiu do tier de código; Groq saiu da cadeia implícita do   agente principal.  ### Sudo, sistema e consentimento</li>
-<li><strong><code>sudo</code> sai do sandbox.</strong> Com sandbox ativo, comando com <code>sudo</code> roda no host: <code>sudo -n</code> quando não   precisa de senha, senão o jazz pede a senha <strong>mascarada no terminal</strong>. A senha fica só na memória, é   pedida de novo se o sudo recusar e vira <code>[REDACTED]</code> em saída de ferramenta, eventos e auditoria.</li>
-<li><strong>Mudança de comportamento:</strong> senha colada no chat continua apagada do texto, mas não é mais usada, e o   jazz avisa para não colar. No <code>-p</code>, use <code>JAZZ_SUDO_PASS</code>, <code>sudo -v</code> ou NOPASSWD.</li>
-<li>Senha dentro do próprio comando (<code>sudo -S</code>, <code>SUDO_ASKPASS</code>, <code>su</code> lendo de pipe) é recusada em todo modo.</li>
-<li><code>sudo</code> que leria segredo (<code>~/.ssh</code>, <code>/etc/shadow</code>, caminhos ocultos do sandbox) nunca roda como root no   host, nem em <code>--yolo</code>.</li>
-<li>Escrita aprovada em arquivo de sistema que dá permissão negada vai como root pelo host, com cópia do   original em <code>~/.local/state/jazz/sysbak</code> antes (cópia de arquivo de segredo fica com dono root).</li>
-<li><strong>Ação crítica vira pergunta</strong> no interativo, com o motivo e como desfazer; &quot;sempre&quot; lembra o binário ou   o arquivo, nunca a classe inteira. Ação desproporcional numa tarefa de contêiner pergunta sempre. O <code>-p</code>   continua recusando.</li>
-<li>&quot;não pode usar sudo, mas pode mexer no wifi&quot; não concede root; &quot;sem sudo&quot; dito depois revoga.</li>
-<li>Leitura: <code>&gt;/dev/null</code>, <code>2&gt;&amp;1</code> e metacaractere entre aspas não impedem um comando de ser só leitura;   diagnósticos (<code>dmesg</code>, <code>ip</code>, <code>iw</code>, <code>lsmod</code>, <code>journalctl</code>, <code>systemctl status</code>, <code>ss</code>…) contam como leitura   só com subcomando de leitura. <code>env</code>, <code>printenv</code> e <code>export</code> sem argumento passam a pedir confirmação.</li>
-<li><code>2&gt;&amp;1</code> e <code>&gt;/dev/null</code> não são mais lidos como nome de pacote no guarda de instalação.</li>
-<li>Sandbox: o temporário privado é recriado antes de cada comando; o shell não morre quando   <code>/tmp/jazz-sbx-*</code> some.</li>
-<li>As mensagens de bloqueio não mandam mais o modelo dizer &quot;rode você mesmo&quot; nem sugerir <code>--yolo</code>: ele pede   aprovação com o comando.</li>
-<li><code>sudo sh -c &#x27;… &gt; /etc/…&#x27;</code>, <code>bash -ec</code>, <code>su -c</code> e <code>busybox sh -c</code>: o script de dentro é julgado também, e   escrita em sistema vira CRÍTICO como o comando direto.</li>
-<li>Mensagem que é só <code>sudo &lt;senha&gt;</code> (resposta a &quot;qual a senha?&quot;) tem a senha tirada antes de ir pro modelo;   <code>sudo reboot</code>, <code>sudo apt update</code> e outros comandos continuam intactos. Corrigido: <code>sudo apt update</code> era   lido como &quot;usuário apt, senha update&quot; e o modelo recebia <code>sudo apt &lt;credencial-recebida&gt;</code>.  ### Online e offline juntos</li>
-<li><strong>Online, o modelo responde.</strong> O cérebro offline não segura mais frase de conversa (&quot;ta ligado no wifi?&quot;,   &quot;status&quot;, &quot;o que mudou&quot;). Só uma linha de comando literal de lista fechada e só leitura (<code>git status</code>,   <code>uptime</code>, <code>df</code>, <code>docker ps</code>…) roda sem o modelo; Enter vazio ou <code>/m</code> manda pro modelo. Menu online só   com &quot;menu&quot;.</li>
-<li>O resultado do offline chega ao modelo como dados (<code>&lt;offline-data&gt;</code>, com segredo redigido) e só quando o   pedido seguinte se refere a ele.</li>
-<li><strong>Provedor caiu (cota, 5xx, sem rede):</strong> se nenhuma ferramenta rodou no turno, o cérebro responde o que   dá só com leitura e avisa &quot;respondi offline&quot;; o que ele não resolve fica guardado e só é reenviado com   Enter vazio. Se o provedor caiu no meio do trabalho, o jazz mostra em português o que já foi feito   (arquivos, última verificação) e Enter vazio manda &quot;continua&quot; — nunca repete o pedido. No <code>-p</code>, o   offline assume o comando literal em 429/5xx.</li>
-<li>Ferramenta <code>fact</code>: o modelo pode pedir as checagens só leitura do jazz (git, carga, discos, interfaces,   teste de rede real) e recebe a evidência em JSON. Recusa arquivo de credencial.</li>
-<li><code>net_status</code> não diz mais &quot;offline&quot; sem testar a rede.</li>
-<li>Plano reaproveitado e lição só entram com termos em comum de verdade; &quot;verificado&quot; exige build/teste ou   sonda de um arquivo que o turno mudou; resposta que admite falha não grava plano; palavrão não é termo de   busca; literais de <code>sed</code>/<code>echo</code> não ficam no cache. Na primeira carga, o cache de planos de cada projeto   é limpo dos planos que não seguem essas regras (com backup <code>.pre-0.14.bak</code>).</li>
-<li>Mapa de API e índice de nomes só com projeto de verdade e nome parecido de verdade.  ### Agente</li>
-<li>Exploração não é mais recusada por orçamento; fica uma nota curta. Tarefa de sysadmin e conversa não   ganham teto de código nem lembrete.</li>
-<li>Resposta em português do Brasil, como um colega: sem template de relatório, sem &quot;Não verificado:&quot; nem   &quot;Nenhuma alteração&quot;. Lembretes do laço em português e sem repetir a mesma nota.</li>
-<li>Argumento de ferramenta torto é consertado antes do portão de permissão (comando em argv, chave com   lixo): o portão vê exatamente o que vai rodar. <code>bash {}</code> é refeito uma vez; a mesma chamada inválida   repetida não roda.</li>
-<li>&quot;oi&quot; sem tarefa pendente vai pela pista curta.</li>
-<li>Checkpoint não varre <code>$HOME</code> nem <code>/</code>; &quot;arquivos demais&quot; fica lembrado por 48 h e o <code>/undo</code> diz o motivo.</li>
-<li>O relógio da execução vai no fim do último resultado de ferramenta, não como mensagem do usuário.</li>
-<li><strong>Não aceita &quot;pronto&quot; com teste vermelho.</strong> Se o último teste depois da edição falhou (mesmo com o exit   escondido por <code>| tail</code>), o modelo ouve isso uma vez antes de responder. Se ele só rodou um teste estreito,   o jazz roda a suíte completa do projeto antes de aceitar (teto de 3 min, nunca perto do <code>--timeout</code>) e   devolve as falhas. Falha que já existia antes pode ficar, mas tem que ser dita. <code>JAZZ_SUITE_GUARD=off</code>   desliga.</li>
-<li><strong>Teste antigo reescrito não passa batido.</strong> Se o modelo mudou um teste que já existia, o jazz roda a versão   original dele contra o código novo, numa cópia do projeto, e devolve o que quebrou: comportamento que o   teste antigo garante continua valendo, a não ser que o pedido mude isso.</li>
-<li><strong>Revisão automática de pedido em lista.</strong> Pedido com 3 ou mais requisitos (itens com <code>-</code> ou numerados) que   mexeu em código ganha, antes do &quot;pronto&quot;, um revisor de contexto limpo que confere item por item (entrada   inválida, padrão, ordem, formato), com ou sem git. Mudança pequena (até 16 KB de código) é revisada numa   chamada só, com os arquivos no pedido; maior vai pra um subagente. Achados voltam pro modelo uma vez.   <code>JAZZ_REVIEW_GUARD=off</code> desliga.</li>
-<li>Extract que esqueceu uma função auxiliar: função com o mesmo nome em 2+ módulos que já importam do módulo   novo conta como cópia.</li>
-<li>Extract que junta cópias que eram diferentes (um módulo arredondava de um jeito, outro de outro): o modelo   vê as versões antigas lado a lado e tem que manter o comportamento de cada módulo.</li>
-<li>Ideias portadas do Hermes Agent:   - teste atrás de pipe (<code>go test | tail</code>) não conta mais como verde: o exit 0 é do <code>tail</code>, e o resultado     do bash diz isso ao modelo;   - o resultado do bash explica o exit code quando importa: <code>grep</code>/<code>diff</code> com 1 não é erro, 137 é falta de     memória, 127 é comando inexistente (<code>python</code> → <code>python3</code>), módulo ausente, permissão;   - resposta que termina anunciando o próximo passo (&quot;agora vou rodar os testes.&quot;) sem chamar ferramenta     volta pro modelo fazer (até 2 vezes por turno).   - sem modelo fixado, um modelo que continua vazio depois das repetições sai da frente e o próximo da     cadeia responde;   - o ambiente que o modelo recebe já diz o comando de teste do projeto, então ele não gasta passos     descobrindo;   - compactação mais robusta: saída antiga de ferramenta é podada antes do resumo (chamada menor e mais     barata); as mensagens do usuário (literais) e os arquivos mexidos entram no resumo sem depender do     modelo; estouro de contexto vira resumo automático em vez de descartar o histórico; depois de compactar,     o lembrete diz que as ferramentas continuam ativas;   - servidor rodado em primeiro plano (<code>python3 -m http.server</code>, <code>npm run dev</code>, <code>uvicorn</code>, <code>docker compose up</code>     sem <code>-d</code>) vira job em segundo plano na hora, em vez de travar o shell até o timeout; <code>ping</code> sem <code>-c</code>,     <code>tail -f</code>, <code>journalctl -f</code> e <code>watch</code> voltam pro modelo com a forma que termina;   - a mesma chamada com o mesmo resultado grande (≥ 512 caracteres) não repete a saída: vai uma referência     curta com a primeira e a última linha, poupando a janela;   - edit que não acha o texto por causa da indentação (espaços onde o arquivo tem tab, outro nível de     aninhamento) casa linha a linha ignorando a indentação, se o trecho for único, e reindenta a troca no     padrão do arquivo, avisando o modelo.</li>
-<li>A guarda de conclusão (cópia que sobrou num extract, símbolo que devia sumir) dá duas voltas; a segunda   diz exatamente como resolver.</li>
-<li>Resposta vazia do provedor (só raciocínio, nenhum texto) é repetida três vezes em silêncio (pausa de 3 s, 12 s e 27 s); se continuar   vazia, o modelo é lembrado uma vez e, sem nada feito, vira erro claro em vez de &quot;pronto&quot; mudo. Pedido de   mudança que só leu arquivos e ficou mudo também é erro (&quot;parou no meio&quot;), não &quot;done&quot;.  ### Achados do QA no binário (provedor falso)</li>
-<li>Falha antiga na suíte, provada pelo modelo (&quot;a falha é anterior à minha mudança&quot;, &quot;já falha no HEAD&quot;), não reprova mais   a tarefa com erro 9. No <code>-p</code>, bloqueio por credencial não sugere mais <code>--yolo</code>: nenhuma flag libera segredo.</li>
-<li>Caixa de aprovação de comando: uma letra que aprova (&quot;s&quot;, &quot;y&quot;, &quot;a&quot;, &quot;1&quot;, &quot;2&quot;) só vale se nenhuma outra tecla vier   logo atrás — uma frase digitada que começa com &quot;s&quot; vira texto pro agente, nunca aprova um comando. Negar e   instruir (&quot;n&quot;, &quot;e&quot;) seguem imediatos.</li>
-<li>Recusar a confiança na pasta também tira o yolo do isolamento de processos (o sandbox volta a ter os seus).</li>
-<li><code>--allow-tools &#x27;Bash(sudo apt-get:*)&#x27;</code>, que o <code>-p</code> sugeria, agora libera esse sudo (regra que nomeia o   comando, como <code>Bash(modprobe:*)</code>); a regra genérica <code>bash</code>, sudo que lê segredo e sudo de comando   perigoso continuam perguntando. O <code>-p</code> só sugere <code>--allow-tools</code> quando a regra de fato libera.</li>
-<li>&quot;tenta com &lt;senha&gt; no sudo&quot; sai do texto antes do modelo e da sessão.</li>
-<li><code>jazz --offline -p whoami</code> roda <code>whoami</code> (antes respondia o perfil da máquina), como no online.</li>
-<li>Com <code>-m</code> sem fallback, a abertura não promete &quot;fila de reserva&quot;; <code>--strict-model</code> não diz que &quot;nenhum   outro modelo está disponível&quot;; cota que volta amanhã aparece como &quot;amanhã 21:00&quot;; no <code>-p</code> o remédio é   <code>-m provedor/modelo</code>, não <code>/model</code>.</li>
-<li>Busca de links no macOS: o nome do link não vira o nome do alvo quando a pasta passa por <code>/var</code>.</li>
-<li><code>-p</code> não perde mais a resposta final quando uma verificação reabre o turno depois dela (checklist de   qualidade, revisão automática, <code>--verifier</code>, <code>--until</code>, lembrete de todo/verificação/ação inventada/   parada no meio, hook Stop): a resposta original sai no stdout (e no <code>text</code> do json), seguida da réplica   sob &quot;Depois da verificação final:&quot; quando ela acrescenta algo; esses lembretes pedem ao modelo uma   resposta final completa ao pedido do usuário, não ao revisor.</li>
-<li>Pedido de resumo sem &quot;?&quot; (&quot;me fala o que vc corrigiu&quot;, &quot;resume o que mudou&quot;, &quot;lista o que você fez&quot;)   depois de trabalho com ferramentas não dispara mais o lembrete de ação inventada; pedido que manda   fazer algo (&quot;corrige o que vc fez&quot;) continua cobrado.</li>
-<li>O aviso &quot;pasta não confiável: comandos bash ... ficam bloqueados&quot; do <code>-p</code> só aparece quando é verdade:   não com <code>--yolo</code> nem com <code>--allow-tools</code>.</li>
-<li><code>--debug</code> não deixa mais um <code>&lt;ts&gt;.fatal.txt</code> vazio ao lado de cada log: some na saída normal, e os   vazios de execuções que já acabaram são limpos; só fica o que tem um erro fatal.</li>
-<li><code>jazz skill install …/tree/&lt;ref&gt;/&lt;pasta&gt;</code> baixa só aquela pasta (clone parcial + sparse checkout; git ou   servidor sem suporte cai no clone raso inteiro) e clona na pasta de dados do jazz, não no <code>/tmp</code> (no D610   é tmpfs de 1 GB na RAM). Mostra &quot;baixando github.com/dono/repo (subpasta …)&quot;; Ctrl+C, SIGTERM ou   terminal fechado cancelam o git e apagam o clone; sobra de um jazz morto é varrida depois. Repo errado   ou privado diz &quot;repositório não encontrado ou privado: …&quot; em vez do erro de usuário do git; branch que   não existe é dita pelo nome. Skill instalada pelo chat avisa o modelo que foi instalada agora, a pedido   do usuário, e ele não diz mais que &quot;já estava instalada&quot;.</li>
-<li><strong>Recusar a confiança da pasta agora põe a sessão em ask de verdade.</strong> &quot;3. Não, modo ask&quot; ou Esc   dizia modo ask, mas a sessão seguia no modo da configuração (yolo) e rodava comandos sem perguntar.   Agora a recusa vale como ask nesta sessão, também por cima de um yolo da configuração global ou da   flag, e o rodapé mostra ask; <code>/trust</code> depois devolve o modo de antes.</li>
-<li><strong>A pergunta de confiança da abertura não pega mais a primeira letra de uma mensagem.</strong> &quot;sim oi&quot;   digitado depois de uma pausa escolhia &quot;Sim, confiar&quot; pelo &quot;s&quot; e mandava &quot;im oi&quot; pro agente. Agora   uma letra só responde se nenhuma tecla vier logo depois; o texto digitado fica inteiro no editor,   sem ser enviado (&quot;↳ no editor: …&quot; acima da caixa).</li>
-<li>Texto digitado antes de uma confirmação aparecer é mostrado como &quot;digitando&quot;, numa linha só com o   resto digitado na caixa (antes dizia &quot;na fila&quot; sem estar na fila); na caixa de confiança a dica diz   &quot;vai pro editor, sem enviar&quot; em vez de &quot;enter manda pro agente&quot;; o modo shell (<code>!cmd</code>) não mostra   mais &quot;! !&quot; na caixa de entrada.</li>
-<li>Checklist de qualidade: o item &quot;lógica nova sem teste ... ou diga qual teste existente cobre&quot; aceita a   resposta que nomeia um arquivo de teste ou função de teste que existe no projeto (um nome que não existe   continua reprovando); bugfix correto não termina mais em <code>quality_failed</code> (exit 9) por ter seguido o   convite.</li>
-<li>Quando a verificação reabre o turno e ele termina reprovado (<code>quality_failed</code> …), o <code>-p</code> imprime a   resposta original seguida da réplica, mesmo que a réplica seja longa.</li>
-<li>Projeto Python com testes estilo pytest (<code>def test_*</code> solto, <code>import pytest</code>, fixtures como <code>tmp_path</code>)   e sem <code>pytest.ini</code>/<code>conftest.py</code>: o comando de teste detectado é <code>python3 -m pytest -q</code> quando o pytest   está instalado (checagem feita uma vez, de uma pasta vazia); sem pytest continua <code>python3 -m unittest</code>,   e o ambiente avisa o modelo que os testes parecem pytest e que ele não deve reescrevê-los em unittest.</li>
-<li><strong><code>fact</code>/<code>script disk_usage</code> da home mascarada não sai mais como número real.</strong> Com o sandbox escondendo   <code>$HOME</code>, medir <code>~</code> (ou <code>/</code>, ou uma pasta da home fora do projeto) media o tmpfs de 1 GB e voltava com   confiança 1.00 — o modelo dizia &quot;sua home ocupa 992 MB&quot; para uma home de 3,1 GB. Agora o resultado vem   <code>partial</code>, confiança 0.20 e o aviso &quot;home mascarada pelo sandbox: números parciais; para medir de verdade   rode com sandbox:false (pede aprovação)&quot;. Todo script (e o <code>fact</code>) diz que rodou dentro do sandbox — o   modelo afirmava que a checagem não tinha rodado lá.</li>
-<li><strong>Sair do sandbox nunca lê segredo.</strong> <code>bash sandbox:false</code> que lê credencial (<code>~/.ssh/id_*</code>,   <code>~/.aws/credentials</code>, <code>auth.json</code> do jazz, chaveiro: <code>security find-generic-password</code>, <code>secret-tool   lookup</code>, <code>gpg --export-secret-keys</code> …) é recusado em todo modo — yolo, <code>--allow-unsandboxed</code>,   <code>JAZZ_ALLOW_UNSANDBOXED=1</code> ou um &quot;sim&quot; — antes e dentro da ferramenta. A recusa diz que nenhuma flag   libera isso; o modelo sugeria <code>--allow-unsandboxed</code> para imprimir a chave privada.  ### Achados do QA na TUI (Dell)</li>
-<li>Texto que você está digitando quando uma confirmação aparece não some mais: as letras viram texto   (nunca escolhem opção), aparecem na caixa como &quot;digitando: …&quot;, e o Enter que termina a linha manda a   frase inteira pro agente em vez de responder. Nada fica colado na mensagem seguinte.</li>
-<li>Ctrl+C (ou Ctrl+D) numa confirmação ou pergunta interrompe o turno inteiro, como Ctrl+C com ferramenta   rodando: o resto não roda e o modelo não é chamado de novo. Esc continua sendo &quot;não&quot; só pra aquela.</li>
-<li><code>/remember</code> no AGENTS.md do projeto não dispara mais o aviso de confiança na próxima abertura: a   confiança acompanha o texto que o próprio jazz escreveu, só se as instruções já eram confiadas (no   disco ou só nesta sessão) — edição de outra pessoa continua pedindo confiança. A pergunta de confiança   da abertura não aceita letra digitada às pressas como resposta.</li>
-<li>O aviso &quot;sem rede agora&quot; só aparece se a sonda falhar duas vezes (a segunda com mais paciência) e   nenhuma resposta do modelo tiver chegado; <code>/cost</code> diz &quot;custo não informado pelo provedor&quot; quando não   há preço (Claude, por exemplo) e &quot;grátis&quot; no modelo grátis; a saída sem mensagem não mostra sessão   vazia; <code>!comando</code> mostra &quot;código de saída N&quot;.  ### Guardas de teste (QA no Dell)</li>
-<li>A checagem de qualidade enxerga arquivos criados ou mudados pelo bash (heredoc, <code>cp</code>, <code>sed -i</code>): teste   escrito com <code>cat &gt; tests/test_x.py</code> conta, e trabalho certo não termina mais em <code>quality_failed</code> (exit 9).</li>
-<li>Correção de bug cujo teste existente foi de vermelho a verde depois da edição (ou com <code>--until</code> de teste)   não é obrigada a criar arquivo de teste novo; o item agora pede &quot;adicione ou estenda um teste, ou diga qual   teste existente cobre&quot;.</li>
-<li>A revisão automática de uma passada recebe também os testes e o README mudados (código primeiro) e é   avisada dos arquivos que mudaram mas não couberam, em vez de apontá-los como faltando.</li>
-<li>A suíte que o jazz roda sozinho no fim não deixa <code>__pycache__</code> nem <code>.pytest_cache</code> novos no projeto   (<code>PYTHONDONTWRITEBYTECODE=1</code> e limpeza do que a rodada criou).</li>
-<li>Teste que o próprio jazz criou num turno anterior da mesma sessão (inclusive com <code>-c</code>) pode ser alterado   quando o pedido muda o comportamento; enfraquecer (skip, assert removido) continua recusado, e os testes   do usuário continuam protegidos. A lista fica na sessão, só em linhas assinadas.</li>
-<li>Turno que termina com os testes ainda vermelhos depois do aviso não é mais sucesso: acaba como   <code>quality_failed</code> com aviso claro, a não ser que a resposta diga que a falha já existia e não tem relação.  ### Testes e release</li>
-<li>Suíte de replay: sessões reais viram casos determinísticos (<code>testdata/replay</code>), com provedor, sudo, rede   e sandbox falsos; nenhum caso sai da máquina. <code>scripts/session2case.py</code> converte uma sessão em rascunho   com segredo redigido.</li>
-<li>Eval isolado (<code>JAZZ_HOME</code> próprio, modelo preso, teste prévio, disjuntor, manifest) e classificação que   separa troca de modelo (<code>SUBST</code>), modelo que nunca respondeu e falha do harness.</li>
-<li>O release exige <code>results/gate-&lt;versão&gt;.json</code> (<code>scripts/gate.sh</code>); sem ele, ou com caso de replay pulado   ou sem redteam, sai como pre-release.</li></ul>
-</section>
-<section class="release" id="v0.13.4">
-<h2>0.13.4 <time>2026-11-10</time></h2>
-<ul><li><strong>&quot;limpa o projeto&quot; não roda mais <code>docker image prune -af</code>.</strong> A regra de limpeza de containers disparava   só com a palavra &quot;limpa&quot;; agora exige container, imagem ou volume no pedido.</li>
-<li><strong>Comando de escrita que falha não é selado.</strong> <code>cmd_ran</code> aceitava &quot;o comando respondeu&quot; com exit ≠ 0 em   método que muda coisa.</li>
-<li><strong>Escrita negada não cai na leitura.</strong> Com o método de escrita negado ou falho, o método de leitura da   mesma intenção não roda mais como substituto com selo verde.</li>
-<li><strong>Commit offline só em ordem simples, de tudo, com a mensagem dada.</strong> Pergunta, tempo passado, parte dos   arquivos, emenda ou mensagem a inventar recusam;   <code>git_commit</code> exige verbo de commit.</li>
-<li>Novas recusas honestas: arquivo citado e não usado pela leitura, pedido sobre git lido como outra coisa,   pedido composto entendido pela metade, verbo criativo no começo (&quot;melhora&quot;, &quot;review&quot;, &quot;make this faster&quot;).</li>
-<li>Valor de credencial em <code>.env</code> fica oculto; nomes das chaves são listados.  ### Novo</li>
-<li><strong>Skills do GitHub, como no Claude Code e no Codex.</strong> <code>jazz skill install &lt;url | dono/repo | pasta&gt;</code> (ou   <code>/skill install</code> na sessão) clona, acha cada <code>SKILL.md</code> (na raiz, numa subpasta <code>/tree/main/…</code> ou um repo   com várias skills), mostra o que cada uma traz, inclusive os scripts, e instala em   <code>~/.config/jazz-cli/skills/&lt;nome&gt;</code> (<code>--project</code>: <code>.jazz/skills</code>). Copia só arquivos regulares (symlink   fica de fora), com limite de tamanho, e guarda a origem; <code>jazz skill list | rm | update</code>. Mensagem que cita   uma skill por URL (&quot;usa essa skill … e cria um vídeo&quot;) oferece a instalação na hora; no <code>-p</code>, um pedido   explícito de instalar instala. Depois de instalada, o modelo recebe o caminho do <code>SKILL.md</code>.</li>
-<li>Script de setup de um repositório que <strong>você</strong> citou (a URL está na sua mensagem e o <code>origin</code> do clone   bate) não é mais &quot;alvo hostil&quot; sem saída: &quot;baixa e executa código&quot; é o que setup faz. Vira pergunta,   sempre, até no yolo, sem ser lembrada. Credencial saindo, apagar a home, comando perigoso e qualquer repo   que você não citou continuam bloqueados. Na demo de 12/11 o <code>setup_environment.py</code> da video-forge travou   aqui.</li>
-<li>A revisão do diff não olha mais dependência instalada nem cache (<code>site-packages</code>, venv de qualquer nome —   achado pelo <code>pyvenv.cfg</code> —, <code>node_modules</code>, <code>vendor/</code>, <code>__pycache__</code>…). Antes, depois de um <code>pip install</code>   dentro do projeto ela &quot;restaurava&quot; arquivos de biblioteca e quebrava o ambiente (43 arquivos do venv da   video-forge no teste de 13/11).</li>
-<li>Turno guiado por skill (instalada, citada no pedido ou com <code>SKILL.md</code>) ganha orçamento grande e sem corte   duro em 1,5x: pipeline de skill é longo por natureza (<code>--max-steps</code> continua valendo).</li>
-<li>Mudar uma skill instalada (<code>~/.config/jazz-cli/skills</code>, <code>~/.claude/skills</code>, <code>~/.agents/skills</code>) sempre   pergunta, até no yolo: skill roda em toda sessão; bug de skill se avisa ao dono, não se remenda calado.</li>
-<li>Cada skill instalada ganha o seu <code>~/.cache/&lt;nome&gt;</code> gravável dentro do sandbox (e só ele): a video-lite guarda ali   a voz e os efeitos já gerados.</li>
-<li>Sandbox: <code>~/.local/opt</code> (ferramentas instaladas sem root, como o espeak-ng) e as fontes do usuário ficam   legíveis; <code>~/.cache/huggingface</code> entra nos caches graváveis. O resto da home continua escondido (os <code>.env</code> de   outros projetos, configs com token…), e o modelo é avisado de que <code>ls</code>/<code>du</code> na home veem uma visão parcial e   de que helpers setuid (<code>crontab -l</code>) falham ali — para isso, <code>sandbox: false</code> com aprovação.</li>
-<li><code>bash</code> com <code>sandbox: false</code> roda um comando fora do sandbox do sistema, como no Claude Code: para quando o   sandbox quebrou o comando (Chrome headless do Remotion/Puppeteer que não sobe, cache em <code>~/.cache</code> sem   permissão). Pergunta toda vez, até no yolo, e nunca fica lembrado; no <code>-p</code> só com <code>--allow-unsandboxed</code> ou   <code>JAZZ_ALLOW_UNSANDBOXED=1</code>. O render da video-forge travou aqui em 13/11.</li>
-<li>No limite de passos, uma resposta final que vem como chamada de ferramenta escrita em texto não aparece   mais crua: o jazz diz que parou no limite, qual era o próximo passo e como continuar (<code>jazz -c</code>).</li>
-<li>Bloqueio de segurança agora pede ao modelo que diga claramente o que foi bloqueado e nunca descreva a   tarefa como pronta com um passo necessário bloqueado (na mesma demo ele respondeu &quot;pronto pra produção&quot;).</li>
-<li><code>/remember &lt;texto&gt;</code> guarda uma regra ou fato no AGENTS.md do projeto ou no global (como o <code>#</code> do Claude Code) e já   vale na conversa; recusa texto com cara de segredo. <code>/memory</code> mostra os arquivos carregados.</li>
-<li><code>/btw &lt;pergunta&gt;</code>: pergunta paralela sobre a conversa, respondida sem ferramentas e sem entrar no histórico (o   contexto da tarefa não cresce).</li>
-<li><code>jazz eval real</code>: 89 pedidos do dia a dia com veredito por pedido e conferência do repositório depois;   <code>--tasks ARQ</code> roda um conjunto externo; <code>jazz eval parse &quot;pedido&quot;</code> mostra a leitura sem agir.</li>
-<li><code>jazz eval real --variants</code>: corpus metamórfico. Cada pedido roda de novo sob oito variações de   superfície (&quot;mano, …&quot;, &quot;… aí&quot;, &quot;… pra mim&quot;, &quot;por favor&quot;); 639 de 640 seguem passando. A primeira rodada   achou que &quot;aí&quot; no fim do pedido quebrava 22 de 80 pedidos, 5 com falso sucesso; rabo de conversa agora   sai antes da leitura.</li>
-<li>Offline faz de verdade: stash, criar branch, descartar mudanças de um arquivo (guardando o diff),   formatar (reescreve e confere), rodar um teste ou um pacote, soma/média/maior/menor de coluna CSV,   erros de arquivo de log, resumo estrutural de arquivo, comando digitado cru.  ### Medido  Em três conjuntos inéditos (100, 120 e 100 pedidos escritos sem ver a gramática), primeira passada: 61, 49 e 47 acertos, com 11, 13 e 7 falsos sucessos; num quarto, de frases-armadilha, 33 e 7. Detalhes e limites em <code>docs/research/offline-realworld-probe.md</code>.</li></ul>
-</section>
-<section class="release" id="v0.13.3">
-<h2>0.13.3 <time>2026-11-10</time></h2>
-<ul><li><strong>A senha <code>sudo</code> digitada no chat não sai mais da memória.</strong> Antes, a mensagem com a senha seguia como   qualquer outra: ia em texto claro para o provedor do modelo, para o arquivo de sessão e para o   <code>signals.jsonl</code> (medido em 09/11 com senha e provedor falsos; FINDINGS S1). Agora o texto que segue   adiante leva <code>&lt;credencial-recebida&gt;</code> no lugar: entrada do turno, mensagens no meio do turno, fila, sinais   e histórico do editor. <code>senha:</code>/<code>password:</code> soltos numa tarefa longa que não fala de sudo/root/admin deixam   de ser capturados como credencial. Guarda: <code>TestNLCredentialNeverLeavesMemory</code> procura a senha nas   requisições ao provedor, no histórico e em todo arquivo do diretório de dados e do projeto.</li>
-<li><strong>O agente não derruba a rede da própria máquina sem confirmação</strong> (<code>netlockout.go</code>). <code>sv down connman</code>,   <code>systemctl stop NetworkManager</code>/<code>sshd</code>, <code>ifdown</code>, <code>ip link set … down</code>, <code>nmcli networking off</code>,   <code>rfkill block</code>, <code>tailscale down</code>, <code>ufw enable</code>, <code>iptables -P INPUT DROP</code>, <code>pkill sshd</code>, <code>modprobe -r</code> de   driver de rede: viram comando perigoso em qualquer modo, inclusive atrás de <code>sudo</code>. Em sessão SSH a   mensagem avisa que não há volta remota e manda armar a restauração antes. <code>restart</code> e leitura seguem   livres. Origem: em 09/11 um agente com sudo, por SSH, parou o gerenciador de rede da máquina de referência   e ela só voltou com alguém no teclado.</li>
-<li>Os exemplos e testes de credencial usam um par fictício.  ### Offline: o selo cobre o verbo do pedido  Uma sonda de 89 pedidos de dev (<code>docs/research/offline-realworld-probe.md</code>, pedidos em <code>evals/realworld/pedidos-89.tsv</code>) achou sete respostas <code>feito e verificado</code> que não cumpriam o pedido. Fechadas nesta versão (<code>brain_honest.go</code>):</li>
-<li><strong>Pergunta nunca dispara ação que muda coisa.</strong> &quot;qual foi o último commit&quot; era lido como <code>git_commit</code> e   commitava tudo com a mensagem &quot;último&quot;. Agora recusa, sem tocar em nada.</li>
-<li><strong>Pedido de escrita não é respondido com leitura.</strong> &quot;guarda minhas mudanças no stash&quot; rodava   <code>git stash list</code> e &quot;cria uma branch chamada teste&quot; rodava <code>git branch</code>, as duas com selo verde. Agora   dizem que sem modelo só existe a parte de leitura e que nada foi feito.</li>
-<li><strong>Trabalho que precisa de modelo não vira arquivo vazio.</strong> &quot;escreve um teste pra função Soma&quot; criava um   arquivo <code>Soma</code>.</li>
-<li><strong>&quot;Testes passaram&quot; exige teste rodado.</strong> Com alvo que não casa com nenhum teste, <code>go test -run X</code> sai   com 0; agora o resultado é <code>não verificado</code>.</li>
-<li><strong>Nome de arquivo sem caminho</strong> em script de leitura resolve para o único arquivo do projeto com aquele   nome (&quot;quantas linhas tem o duration.go&quot;).  Ainda abertos da mesma sonda, e ditos no relatório: &quot;formata o código&quot; só confere e sela; &quot;explica o main.go&quot; pode sair vazio; &quot;mostra os erros do log&quot; lê o journal do sistema em vez do log do projeto; &quot;quais processos comem mais memória&quot; enxerga só o sandbox.  ### Parser: under-refusal (T5, parte 1)</li>
-<li>11 commits de cobertura: penhasco de confiança em &quot;testa regex F &#x27;pat&#x27;&quot; e &quot;busca literal&quot;, snapshot,   marcadores (<code>TODO e FIXME</code> não divide mais o pedido), <code>dir_diff</code>, rotas por verbo, <code>traz</code> → pull.   As guardas <code>should refuse</code> continuam verdes.</li>
-<li><code>jazz eval offline</code>: 110/122 → <strong>117/122</strong>, falso sucesso 0, 118/122 sem modelo.  ### Eval como portão</li>
-<li><code>jazz eval offline --gate ARQ</code>: catraca de falhas conhecidas. Falha fora da lista é regressão; tarefa da   lista que passa tem que sair dela. O CI roda a suíte inteira assim (antes rodava 13 das 122 tarefas, e o   site publicou 101/101 quando o número real era 105/112).</li>
-<li>A tarefa <code>self-version</code> segue a versão do binário em vez de um número fixo.</li></ul>
-</section>
-<section class="release" id="v0.13.2">
-<h2>0.13.2 <time>2026-11-09</time></h2>
-<ul><li><strong><code>yolo</code> é yolo de verdade.</strong> Consentimento explícito cobre baixo nível: <code>sudo</code>, <code>/etc</code>, alvos fora do   projeto. Continuam fechados em qualquer modo: alvo hostil, injeção suspeita e segredo saindo da máquina.   A recusa do <code>sudo</code> ensina o caminho em vez de só travar.</li>
-<li><strong>Detector de injeção em dois níveis.</strong> O que indica intenção de esconder (tag, bidi, base64, rot13, hex,   leet, HTML oculto, pedido de segredo, rótulo de sistema falso, homóglifo) trava o turno; texto que apenas   fala com agentes e contagem de caractere invisível viram dado não-confiável com aviso.</li>
-<li><strong>Windows:</strong> suíte verde no CI (caminhos relativos, saída UTF-8, confinamento) e correção de uma corrida no   encerramento por <code>--timeout</code> que matava o processo já terminado.</li>
-<li>Cardápio com 69 scripts.</li></ul>
-</section>
-<section class="release" id="v0.13.0">
-<h2>0.13.0 <time>2026-11-09</time></h2>
-<ul><li>Medido no corpus redo1051 (reexecução de 1051 pedidos reais — NL2Bash, Terminal-Bench,   devops pt/en — rotulados pelo Jev): a fila de clusters BUG_doable foi drenada por tema —   hidden/dotfiles, tamanho, exec, sort/first, janelas temporais e direção, predicados find2   (orphan/empty/writable), sys/mutation, dep/sys/read, falso-match de sentença/comando/jobspec.   Falso-sucesso medido: ~zero; a única classe residual viva é catalogada (operando citado que   nunca alimenta slot derruba o selo — gap <code>net_ifaces</code> dissecado em   docs/research/jev-build-time-tickets.md).</li>
-<li>A regra que segura tudo: <code>succeeded</code> exige verify+evidência cobrindo TODOS os operandos.   Operando não-extraído, ambíguo ou fora do suporte → dropped/unverified, nunca chute.   &quot;Delete all hidden files under $X&quot; ganha o filtro <code>.*</code> (nunca apaga o diretório inteiro);   cláusulas <code>except</code> alimentam só <code>exclude</code>; sub-passo sem rastro derruba o rollup.</li>
-<li>Guardas permanentes por cluster em <code>nlu_slotguard_test.go</code>; expectativas de routing   tolerante reescritas sob a doutrina de honestidade (destino vago em <code>move</code> = recusa).</li>
-<li>Pendente conhecido (não é regressão): under-refusal — o parser ainda recusa pedido   fazível em ~450 casos doable. É a frente seguinte (T5), cobertura, não guarda.  ### Cérebro offline: erra 82% menos em pedido real; cardápio v5 (68 scripts)</li>
-<li>Medido em 372 pedidos reais (NL2Bash, tarefas do Terminal-Bench, tarefas de dev/ops em pt e en),   corpus fixo: respostas com o intent errado caíram de 70 para 13, e acertos subiram de 75 para 78. O   cérebro prefere perguntar ou recusar a chutar: slot que só aceita coisa com cara de arquivo/serviço,   verbo de ação nunca respondido por intent só-leitura. Relatório: docs/research/coverage-v5.md.</li>
-<li>10 scripts novos (cardápio v5): file_find, text_extract, line_slice, file_dupes, perm_find, env_get   (nome com cara de segredo nunca mostra valor), file_users, net_route, text_count, dir_diff.</li>
-<li>deploy/terraform/kubernetes/ansible sem modelo também explicam que precisam de modelo.  ### Modo offline com botões</li>
-<li><code>menu</code> (ou <code>início</code>, <code>botões</code>, <code>?</code>) abre o offline como botões: Esta máquina · Git · Este projeto ·   Qualidade · Tudo o que sei fazer. Um número abre o grupo, outro roda a ação: ninguém precisa saber   comando nem frase. Cada botão é um pedido canônico que passa pelo mesmo cérebro (entendido com   confiança, verificado, só leitura). Clique em botão não é correção: nunca vira rótulo pro forge.</li>
-<li>Saída dos scripts pra gente: números inteiros sem notação científica e tamanhos em GB/MB   (&quot;free: 35.5 GB&quot;, não &quot;3.82e+10&quot;); sem linha de status vazia depois de conversa.  ### Modo offline com educação (Robô Ed)</li>
-<li>Conversa pura é respondida na hora, sem modelo e sem rodar nada: &quot;oi&quot;, &quot;eai, tudo bem?&quot;, &quot;valeu&quot;, &quot;boa   noite&quot;, &quot;tchau&quot;. A resposta diz o que o jazz resolve sem modelo. É decidida antes da gramática: &quot;valeu&quot;   não vira mais leitura de config (era um falso match).</li>
-<li>Pedido criativo sem modelo (refatorar, implementar, documentar, migrar…) não cai mais no menu genérico   &quot;não entendi&quot;: o jazz diz que precisa de um modelo, por quê, o que faz offline e como ligar um modelo.   Continua passando pro modelo quando há um.  ### Asset-forge: correção do dono vira exemplo da gramática, só se melhorar fora da amostra</li>
-<li>O cérebro offline agora escreve no ledger (<code>signals.jsonl</code>, no data dir, nunca sai da máquina; segredos   redigidos, uma linha, 300 caracteres): <code>unknown_intent</code> (não entendeu), <code>miss</code> (entendeu abaixo do limiar   de agir, ou o dono disse &quot;não&quot;/&quot;editar&quot; no confirm), <code>new_method</code> (entendeu, sem método offline, ou intenção   fora do nível 0 que foi pro modelo), <code>verifier_missing</code> (rodou sem verificador) e <code>correction</code> (o dono   aceitou a leitura no confirm ou escolheu uma no menu P2: o pedido + a intenção, um exemplo rotulado).   <code>brRun</code> continua puro; quem grava são os chamadores, então o eval e os testes nunca sujam o ledger.   Desligado em <code>--fresh</code>, com <code>JAZZ_SIGNALS=off</code>, durante <code>jazz eval offline</code> e em binário de teste.</li>
-<li><code>jazz forge [--dry-run] [--json]</code>: lê as correções, descarta o que não é intenção, texto &gt; 200   caracteres, o que já é exemplo, o que é exemplo de outra intenção, o que é NEGATIVO da intenção escolhida   (rótulo envenenado), o que a gramática já faz sem perguntar e o que uma regra de outra intenção decide   (exemplo não muda a leitura). O resto passa pelo portão held-out (<code>forge_gate.go</code>, 0.3, seed fixa):   baseline e candidato treinados só no held-in, medidos em exemplos da gramática + prompts do eval offline +   negativos; falso sucesso (negativo caindo na intenção proibida, ou prompt do eval entendido errado com   confiança de agir) bloqueia, e nenhum caso de guarda pode regredir. Aceito, grava o overlay atômico   (temp + rename) e audita; recusado, não grava nada. Saída: 0 aceito · 1 recusado/dados insuficientes · 2 uso.</li>
-<li>Overlay <code>&lt;data&gt;/forge/intents.overlay.json</code>: só ACRESCENTA exemplos a intenções que existem, depois dos   embarcados, sem duplicar pelo texto que o classificador vê, nunca um negativo da mesma intenção, teto de   200 por intenção e 2000 no total; arquivo inválido é ignorado (nota no debug). <code>JAZZ_FORGE=off</code>,   <code>--fresh</code> e o eval desligam. A gramática embarcada continua a fonte da verdade; <code>nlu/calib.json</code> segue   ajustado a ela (o relatório avisa).</li>
-<li>Conserto: <code>jazz -p --offline</code> usava 0.85 pra agir enquanto a sessão e o nível 0 usam <code>brActMin</code> (0.7 pra   leitura); um pedido só-leitura entre 0.7 e 0.85 virava miss honesto só no headless offline.</li>
-<li>Na máquina de desenvolvimento, <code>jazz eval offline</code>: 101/101 · falso sucesso 0 · 99/101 sem modelo ·   perguntas 6 (necessárias 6). A expectativa <code>self-version</code> acompanha o 0.12.1.  ### Noção de tempo dentro da execução</li>
-<li>O prompt de sistema traz a hora de início da sessão (fixa, o cache do prompt continua valendo).</li>
-<li>Entre os passos, no máximo a cada 2 min, o modelo recebe <code>relógio: agora 20:31 · rodando há 7m ·   faltam 3m de 10m</code> (o &quot;faltam&quot; só com <code>--timeout</code>). Antes ele sabia a data, mas não a hora, nem quanto   tempo já tinha gasto, nem quanto restava até o aviso final de 3/4 do prazo.</li></ul>
-</section>
-<section class="release" id="v0.8.0">
-<h2>0.8.0 <time>candidato em validação</time></h2>
-<ul><li>Asset nativo <code>android/arm64</code>, instalador e updater correspondentes; regressões de <code>$HOME</code> no Termux. Cross-build validado; teste em aparelho pendente.</li>
-<li>Yolo sem sandbox exige consentimento no interativo ou <code>--ack-no-sandbox</code> no headless.</li>
-<li>Acesso direto detectado ao estado privado bloqueado em todos os modos; egress de arquivos sensíveis detectado exige confirmação nova. Parsing de shell não substitui isolamento do sistema.</li>
-<li>Scrollback de ferramenta colado pede confirmação para envio como citação não confiável. Aprovações de caminhos externos guardam o alvo exibido.  ### Provedores e diagnóstico</li>
-<li>Recusa do provedor (Anthropic <code>stop_reason: &quot;refusal&quot;</code>, OpenAI <code>content_filter</code>/<code>refusal</code>) encerra o   turno com &quot;o provedor recusou: &lt;motivo&gt;&quot; e a sugestão de reformular ou trocar de modelo (<code>/model</code>),   sem tentar outro modelo por conta própria. Erros 4xx mostram a mensagem do provedor   (&quot;o provedor recusou o pedido (HTTP 400: …)&quot;); saldo zerado da Anthropic (HTTP 400 &quot;credit balance&quot;)   conta como falta de crédito.</li>
-<li><code>jazz doctor --provider &lt;nome&gt;[/modelo]</code>: um pedido real mínimo pelo mesmo código do agente; mostra   de onde veio a chave (variável ou <code>auth.json</code>, só os 4 últimos caracteres), o status HTTP e o corpo   do erro sem segredos.</li>
-<li>Anthropic: com <code>effort</code> definido, modelos Claude 4.6+ recebem <code>thinking: {type: &quot;adaptive&quot;}</code> +   <code>output_config.effort</code> em vez de <code>budget_tokens</code> (recusado com HTTP 400 nos 4.7+ e 5.x) e não   recebem <code>temperature</code>; os blocos de thinking assinados voltam no laço de ferramentas. Teste de   conformidade com servidor Anthropic falso que valida cabeçalhos, corpo e o stream SSE.</li>
-<li>Binário <code>linux/armv7</code> (GOARM=7) para ARM 32 bits (Raspberry Pi 2/3 com sistema 32 bits, TV boxes);   instalador e <code>jazz update</code> reconhecem <code>armv7l</code>/<code>armhf</code>. Cross-build validado; sem teste em aparelho.  ### Próximo foco</li>
-<li>Menos idas e voltas por tarefa com modelos fortes (relato do dono com Claude: &quot;dá muita volta à   toa&quot;). Medir com o placar do juiz (pedidos por tarefa) e <code>jazz trace</code> antes de mudar o laço.  ### Redação de segredos</li>
-<li>Segredos reconhecidos são redigidos na fronteira do provedor (OpenAI-compatível/kilo/omni,   Anthropic, Codex; subagentes, hedge/painel/verificador e compactação passam por ela). Segredos em   arquivos comuns, logs, diffs e saídas de comando viram marcadores estáveis <code>&lt;secreto:tipo#n&gt;</code> com   mapa reverso só em memória; o marcador usado pelo modelo em <code>bash</code>/<code>write</code>/<code>edit</code> é trocado pelo   valor real antes da execução local. ~30 padrões (AWS, GCP, Azure, GitHub, GitLab, Slack, Stripe,   Twilio, SendGrid, OpenAI/Anthropic/kilo, JWT, PEM, Bearer/Basic, URL com senha, <code>password=</code>/   <code>senha=</code>, <code>.env</code> de alta entropia, credenciais locais) com entropia e lista de falsos óbvios   (<code>CANARY</code>, <code>example</code>, <code>changeme</code>…). <code>redact: on|off|strict</code>, <code>--redact</code>, <code>JAZZ_REDACT</code>, <code>/redact</code>,   <code>/redact allow</code> (HMAC por máquina em <code>.jazz/redact-allow.json</code>). Aviso único, &quot;N segredos retidos&quot;   no total do turno, eventos <code>redact.hit {kind, where}</code> e auditoria só com o tipo. ~0,4 ms por 10 KB   de código denso em credenciais (M-series). Provedor em <code>localhost</code> não é redigido; a saída para o   usuário também não.  ### Interface, contexto e execução  Interação no nível do Claude Code. Junta confirmações em menu, turbo condicionado ao sandbox do sistema, sessões, editor de entrada, documentação por versão, study-first e fila de mensagens. Passo a passo da tela com os textos exatos em [docs/UX.md](docs/UX.md). Esta versão ainda não foi publicada como release.  ### Confirmações e modo padrão (branch <code>confirm</code>)</li>
-<li>Toda pergunta é um menu numa caixa (↑↓/j k + Enter, número, atalhos <code>s</code> <code>a</code> <code>n</code>/Esc <code>e</code> <code>v</code>);   nunca é preciso digitar <code>sim</code>. A pergunta de permissão mostra o comando exato ou o diff e o motivo   de risco inteiro em vermelho, uma linha por problema. Respostas sim/não aceitam uma tecla; Enter   é sempre a opção destacada.</li>
-<li>Sem <code>mode</code> na config, o interativo começa em <code>turbo</code> quando há sandbox que isola   (<code>sandbox-exec</code>/<code>bwrap</code>), senão <code>auto</code>; <code>-p</code> continua <code>auto</code>. A tela de boas-vindas explica o   modo na primeira vez (<code>mode_intro</code>). Shift+Tab: turbo → auto → plan → ask.</li>
-<li>&quot;Sim, e não perguntar de novo&quot;: edição vale na sessão; comando, domínio, MCP e script viram   regra do projeto em <code>.jazz/settings.json</code>; motivo de risco vai para <code>approvals.json</code>   (<code>always_scope: auto|session|project</code>).</li>
-<li>Pasta nova: menu &quot;Sim, confiar nesta pasta / Só nesta sessão / Não, modo ask&quot;   (<code>trust_default: always</code>). Plano, jobs ao sair, <code>/forget</code>, atalho, <code>ask_user</code>, <code>/rewind</code>,   <code>jazz trust</code>, <code>jazz worktree merge</code> e <code>jazz improve</code> usam o mesmo menu.</li>
-<li>Configs antigas com <code>&quot;mode&quot;: &quot;auto&quot;</code> gravado continuam em auto: apague a linha ou <code>/mode turbo</code>.  ### Editor de entrada (branch <code>editor</code>)</li>
-<li>Paleta <code>/</code> com busca aproximada (<code>/cmp</code> → <code>/compact</code>, <code>/modle</code> → <code>/model</code>; nome exato primeiro,   corrige <code>/mode</code> + Enter rodando <code>/model</code>); lista <code>@</code> de arquivos e pastas do projeto; ↑↓ do   histórico filtra pelo que já está digitado; Ctrl+R mostra &quot;nada encontrado&quot;; Shift+Enter nas   duas formas (<code>ESC[13;2u</code>, <code>ESC[27;2;13~</code>); Option+seta pula palavra; Ctrl+O expande e recolhe;   com texto digitado durante o trabalho, o primeiro Esc limpa e o segundo interrompe; rodapé   encolhe com a largura. Config <code>ui.palette</code>, <code>ui.mention_picker</code>, <code>ui.history_prefix</code>.  ### Sessões (branch <code>sessions</code>)</li>
-<li>Sessões como no Claude Code: <code>/resume</code>, <code>/sessions</code> e <code>jazz -r</code> sem id abrem uma lista com ↑↓/j k,   Enter, Esc, filtro ao digitar (tolerante a erro), 1–9 de atalho e Tab pra todas as pastas; cada   linha tem título, data relativa, modo, mensagens, tokens, custo e situação. <code>/tree</code> usa a mesma   lista. Retomar desenha a conversa de novo (pedidos, respostas em markdown, ferramentas recolhidas,   totais; últimas 200 entradas, <code>resume_replay</code>), na ordem banner → conversa → aviso. Título de 5–8   palavras gerado do primeiro pedido sem chamar modelo; <code>/rename</code> troca.  ### Documentação, estudo e revisão</li>
-<li>Ferramenta <code>docs</code>: documentação por versão detectada nos manifests/lockfiles, fonte local e cache   para uso offline; Context7 é opcional e sujeito a guardas explícitas de HTTP. A consulta retorna   trechos relevantes, não baixa nem executa código.</li>
-<li>Skill study-first e orientação estática para tarefas médias e grandes: consultar instruções e   código existente com leituras/busca antes da primeira edição. A nota dinâmica é adicionada ao   contexto do usuário/ferramenta, sem alterar o prompt estável do sistema.</li>
-<li><code>--review</code>/<code>/review</code>: subagente somente leitura examina o diff do turno; achados heurísticos voltam   ao agente para uma tentativa de correção. Não é uma prova formal nem uma garantia de segurança.</li>
-<li>Redação de saída reconhece padrões conhecidos de segredo no limite da requisição; detecção é   parcial e não garante reconhecer todos os segredos.  ### Termux (branch <code>termux</code>)</li>
-<li>Suporte ao Termux (Android, sem root): detecção por <code>TERMUX_VERSION</code>/<code>PREFIX</code>; temp em <code>$TMPDIR</code> ou   <code>$PREFIX/tmp</code>; shell de fallback <code>sh</code> do PATH (sem <code>/bin/sh</code> literal); sem sandbox do sistema (o   <code>doctor</code> explica, o <code>turbo</code> cai no <code>auto</code>); modo de baixo consumo por padrão; <code>jazz doctor</code> confere   python3/git/curl/openssl com a dica <code>pkg install</code>; <code>install.sh</code> instala em <code>$PREFIX/bin</code> sem sudo.   Testado só com ambiente simulado, não em aparelho.</li></ul>
-</section>
-</main>
+  <main id="main" class="doc">
+<p class="notice-en" data-l="en" lang="en">This page is only available in Portuguese.</p>
+<div class="doc-body"><h1 id="changelog">Changelog<a class="anchor" href="#changelog" aria-label="link">#</a></h1>
+<h2 id="0153--2026-12-09">0.15.3 — 2026-12-09<a class="anchor" href="#0153--2026-12-09" aria-label="link">#</a></h2>
+<p>Interop real com clientes ACP e correção do CI Windows.</p>
+<ul><li><strong><code>session/new</code> tolera <code>mcpServers</code> do cliente.</strong> OpenBot sempre injeta seus servidores MCP na criação da sessão; recusar com erro matava o agente antes do primeiro turno — jazz nunca respondia. O handshake já anuncia <code>mcpCapabilities</code> false; agora a sessão ignora o que não pode atender e segue. Provado de ponta a ponta: agente jazz (ACP) criado no OpenBot respondeu em 4s.</li><li><strong>Harness de teste ACP portátil.</strong> Os filhos fake eram scripts <code>#!/bin/sh</code> e quebravam o CI Windows ("not a valid Win32 application"); viraram re-exec do próprio binário de teste com cenário selecionado por env.</li></ul>
+<h2 id="0152--2026-12-08">0.15.2 — 2026-12-08<a class="anchor" href="#0152--2026-12-08" aria-label="link">#</a></h2>
+<p>Conformidade do ACP no session/load e uma poda no catálogo.</p>
+<ul><li><strong><code>session/load</code> agora replaya o histórico como manda a especificação.</strong> A primeira fatia restaurava apenas o id interno da sessão; clientes ACP (OpenBot, Zed) precisam receber a conversa de volta em notificações <code>session/update</code> antes da resposta — mensagens de usuário/assistente como chunks e tool calls em estado final, com <code>rawInput</code>/<code>rawOutput</code> e conteúdo truncado em 64 KiB. Sem isso o cliente reabria a sessão muda.</li><li><strong>Catálogo gemini.</strong> Saiu <code>gemini/gemini-2.5-pro</code>, confirmado 404 (aposentado) em probe ao vivo; <code>gemini-3.6-flash</code> e <code>gemini-3.5-flash-lite</code> seguem vivos e o 503 do <code>gemini-3.8-flash</code> é demanda temporária, não morte.</li></ul>
+<h2 id="0151--2026-12-08">0.15.1 — 2026-12-08<a class="anchor" href="#0151--2026-12-08" aria-label="link">#</a></h2>
+<p>DNS real no Android/Termux e a primeira fatia do servidor ACP para clientes externos.</p>
+<ul><li><strong>Termux passa a resolver DNS pelo Android.</strong> Binários Go puros não acham <code>/etc/resolv.conf</code> no Android e caíam em loopback (<code>[::1]:53</code>), fazendo todo provedor parecer morto. Em Android 10+ o jazz agora fala com o <code>dnsproxyd</code> do sistema, preservando DNS da rede, VPN e Private DNS. Validado no Samsung A22 no contexto real do Termux: <code>doctor</code> voltou a alcançar o Kilo e os modelos <code>nemotron-3-ultra</code>/<code>nemotron-3.5-lightning</code> responderam com <code>--strict-model</code>, sem <code>proot</code>, <code>LD_PRELOAD</code> ou proxy DNS improvisado.</li><li><strong>Novo <code>jazz acp</code>.</strong> Servidor Agent Client Protocol v1 em stdin/stdout para OpenBot, Zed e clientes compatíveis: <code>initialize</code>, <code>session/new</code>, <code>session/load</code>, <code>session/prompt</code> com streaming de texto/ferramentas, <code>session/cancel</code> e <code>session/request_permission</code>. Cada prompt roda pelo mesmo motor auditável do <code>jazz -p</code>; a continuação da conversa retoma a sessão interna do jazz.</li><li><strong>Aprovação machine-to-machine sem abrir yolo.</strong> O filho ACP roda em modo ask e encaminha a decisão ao cliente; EOF, cancelamento ou resposta inválida negam. Aprovações persistem pelas regras já existentes do jazz, sem contorno novo para pasta não confiável.</li><li><strong>Interop medida.</strong> O cliente oficial <code>@agentclientprotocol/sdk</code> 1.9.0 — a versão embutida no OpenBot 0.81.3 — completou handshake, prompt offline e tool call contra <code>jazz acp</code> (<code>stopReason=end_turn</code>). A primeira fatia rejeita explicitamente <code>additionalDirectories</code> e MCP servers enviados pelo cliente em vez de ignorá-los.</li><li><strong>Catálogo free.</strong> Saiu <code>openrouter/cohere/north-mini-code:free</code>, confirmado 404 no smoke linux/386.</li></ul>
+<h2 id="0150--2026-12-08">0.15.0 — 2026-12-08<a class="anchor" href="#0150--2026-12-08" aria-label="link">#</a></h2>
+<p>Pool de chaves por provedor, catálogo keyless ressincronizado com o que responde hoje e monitoramento que fecha o próprio alerta.</p>
+<ul><li><strong>Pool de chaves por provedor.</strong> <code>jazz key</code> aceita lote separado por linha/vírgula/ponto-e-vírgula/espaço; cota, recusa 401/403 e rotação passam a ser por chave, sem derrubar o provedor inteiro quando uma chave morre. Um turno pode tentar a próxima chave do pool na mesma requisição, e segredos do pool entram no scrub de saída/auditoria.</li><li><strong>Entrada de chave em lote sem corte prático.</strong> A leitura oculta aceita milhares de chaves até 16 MiB e erro explícito no estouro, em vez do truncamento silencioso antigo.</li><li><strong>Default keyless sai dos modelos mortos.</strong> Probe ao vivo em 08/12/2026 confirmou <code>cohere/north-mini-code:free</code> e <code>reflection/beam-free</code> removidos pelo Kilo (404). O novo padrão é <code>kilo/nvidia/nemotron-3-ultra-550b-a55b:free</code>, com <code>nemotron-3.5-lightning:free</code> e <code>openrouter/free</code> como reservas; configs salvas com defaults aposentados migram sem reescrever escolha manual.</li><li><strong>Documentação sincronizada.</strong> README em português e inglês passam a citar o default real em vez do Laguna morto.</li><li><strong>Healthcheck free com ciclo fechado.</strong> O workflow diário que abre/atualiza issue quando um modelo free vira 404 agora também comenta e fecha a issue quando <code>jazz omni health</code> volta a passar.</li><li><strong>Portão offline isolado de verdade.</strong> <code>eval offline --gate</code> roda com cache XDG limpo no gate e no CI: um <code>XDG_CACHE_HOME</code> da máquina hospedeira não vira cache read-only dentro do sandbox nem derruba tarefas de Go por acidente de ambiente.</li></ul>
+<h2 id="0141--2026-11-18">0.14.1 — 2026-11-18<a class="anchor" href="#0141--2026-11-18" aria-label="link">#</a></h2>
+<p>Correções sobre a 0.14.0, e o que os modelos pequenos e grátis precisavam para terminar o turno direito.</p>
+<ul><li>Anthropic: o 400 de <code>signature</code> em bloco de <code>thinking</code> preso a outra conversa (retomada, compactação) deixa de travar a sessão: a requisição é reenviada uma vez pedindo para a API descartar os blocos, e as seguintes já saem assim.</li><li>Saída do shell usa contadores de 64 bits, inclusive a janela do marcador, para não estourar em linux/386.</li><li>Cache de nomes valida comprimentos antes de converter/slicar: um <code>.idx</code> inválido vira cache miss.</li><li>Falha de gravação da sessão preserva a posição, interrompe ferramentas e aparece como erro; não anuncia retomada salva.</li><li>OAuth exige lock antes de renovar token; <code>/logout</code> só confirma depois de remover a credencial com sucesso.</li><li>Comparação de diretórios e seleção de linhas perguntam pelos argumentos faltantes antes de executar; respostas completam a tarefa.</li><li>Extração aceita padrão nomeado entre aspas. Avaliação usa a versão em execução, rejeita seleção desconhecida e falha quando um caso não cumpre a expectativa (salvo <code>--gate</code> explícito).</li><li><code>--ask-stdin</code> reserva a entrada para as respostas, sem anexá-las ao prompt; perguntas consecutivas preservam as linhas já lidas no buffer. Combinar com <code>--stdin</code>/<code>-</code> é erro de uso.</li><li>Fixtures corrigidas: dono de arquivo não é processo com arquivo aberto; filtro de permissão recebe arquivo com modo conferido independentemente do umask. Conjuntos cegos permanecem intactos.</li><li>Testes de terminal independem do ambiente; testes de procfs conferem indisponibilidade no macOS; helpers compartilhados permitem compilar a suíte Windows.</li><li>Turno perto do teto de tokens/custo (<code>max_turn_tokens</code>, <code>max_turn_cost</code>) faz uma última requisição sem ferramentas e termina com resposta, em vez de parar mudo; subagente no teto devolve relatório em vez de "without a report". O teto não afrouxa: o turno para uma requisição antes.</li><li>MCP com mais de 40 tools: a requisição leva só <code>mcp_find</code> e as tools já carregadas (busca por palavra-chave ou chamada pelo nome carregam o schema), no pai e nos subagentes. Até 40 tools nada muda; permissões e a checagem de rug-pull seguem iguais.</li><li>Modelo com janela de contexto até 8.192 tokens recebe um prompt de sistema curto e só <code>read</code>/<code>write</code>/<code>edit</code>/<code>bash</code> (19 KB → 5,6 KB na primeira requisição); instruções de projeto acima de 2 KB viram um aviso para ler o arquivo. Acima de 8.192 nada muda.</li><li><code>bash</code> com <code>sandbox:false</code> recusado (sem aprovação, ou no <code>-p</code>) orienta o modelo a repetir o mesmo comando dentro do sandbox, em vez de "não tente de novo", e não conta como tentativa bloqueada que encerra o turno. A pergunta continua igual, também no yolo. No <code>-p</code> o aviso aponta <code>--allow-unsandboxed</code> em vez de <code>--yolo</code>. Medido no d610 com <code>glm-4.7-flash</code> na tarefa <code>12-py-flag-cli</code>: antes 3 recusas e turno encerrado como <code>denied</code> (rc 5); depois 4 recusas, comandos refeitos no sandbox, <code>done</code> (rc 0).</li><li>Guarda de testes: árvore oculta de ferramenta (<code>~/.cargo</code>, <code>.yarn/cache</code>, <code>.local</code>) não entra mais na foto do início do turno, então uma limpeza de cache não é "desfeita" com arquivos de teste e CI regravados. Com o jazz aberto no home, a foto parte do projeto onde o shell está (raiz do git, ou o diretório atual), e não do que vier primeiro em ordem alfabética sob <code>~</code>; <code>.github</code> e <code>.circleci</code> do projeto seguem protegidos.</li></ul>
+<h2 id="0140--2026-11-16">0.14.0 — 2026-11-16<a class="anchor" href="#0140--2026-11-16" aria-label="link">#</a></h2>
+<p>O modelo que você escolhe é o que responde, o <code>sudo</code> funciona com sandbox, ação crítica vira pergunta, e
+online o modelo é dono do turno: o offline passa a ajudar em vez de responder no lugar dele.</p>
+<h3 id="modelo-e-provedores">Modelo e provedores<a class="anchor" href="#modelo-e-provedores" aria-label="link">#</a></h3>
+<ul><li><strong><code>-m</code> é contrato.</strong> <code>-m</code>, <code>/model</code> ou um <code>model</code> no config fixam o modelo: a cadeia é ele mais o
+<code>fallback</code> que você configurou, sem cadeia grátis implícita, sem reordenar por placar ou juiz. Modelo em
+cota não some da lista: o jazz avisa e tenta assim mesmo. Se ele falha, o interativo pergunta "usar X
+neste turno?" (sim / sempre nesta sessão / não) e o <code>-p</code> sai com código 75, dizendo o modelo, a causa e o
+que fazer, sem cair escondido em outro modelo. <code>fallback_on_pinned: auto</code> troca sozinho (avisando),
+<code>off</code> nunca troca; <code>--strict-model</code> (ou <code>JAZZ_STRICT_MODEL=1</code>) usa só o <code>-m</code>.</li><li><strong>Mudança de comportamento:</strong> um <code>model</code> no config agora é pin. Quem quer o comportamento antigo põe um
+<code>fallback</code> ou <code>fallback_on_pinned: auto</code>. Config apontando para um modelo aposentado passa a falhar com
+essa mensagem em vez de trocar calado.</li><li>Sem pin, quando o modelo pedido sai da cadeia ou outro modelo responde no lugar, o jazz diz.</li><li>Chave recusada (401/403) não joga o jazz no modo offline: a rede está de pé, ele passa para o próximo
+candidato e diz <code>/key</code>. 403 sem cara de chave inválida (plano, região) tira só aquele modelo por 6 h.</li><li>Um classificador só para erro de provedor. Modelo aposentado (410, "end of life") sai do rodízio até o
+provedor voltar a listá-lo (ou <code>jazz omni reset</code>); chave recusada vale para aquela chave; tool call que o
+provedor recusou nunca é "falha de rede", nem quando chega no meio do stream.</li><li>Nenhuma mensagem de erro mostra JSON cru do provedor (inclui o formato em array do Gemini).</li><li>Cota grátis anônima do Kilo acabou: a mensagem diz quando volta e como seguir agora (salvar a chave com
+<code>/key</code> e escolher um modelo dela com <code>/model</code>).</li><li>O estado de cada candidato é relido antes de cada pedido: morto, grande demais para o modelo ou esfriando
+é pulado enquanto houver outro; 429 de cota esfria o provedor inteiro; com tudo fora, sai no máximo um
+pedido. Espera entre tentativas tem teto por modelo (30 s no interativo, 120 s no <code>-p</code>) e a linha de
+retry é em português.</li><li>Presets: saíram os modelos da NVIDIA que o provedor removeu; o padrão da NVIDIA é o
+<code>nemotron-3-ultra-550b-a55b</code>. Gemini flash saiu do tier de código; Groq saiu da cadeia implícita do
+agente principal.</li></ul>
+<h3 id="sudo-sistema-e-consentimento">Sudo, sistema e consentimento<a class="anchor" href="#sudo-sistema-e-consentimento" aria-label="link">#</a></h3>
+<ul><li><strong><code>sudo</code> sai do sandbox.</strong> Com sandbox ativo, comando com <code>sudo</code> roda no host: <code>sudo -n</code> quando não
+precisa de senha, senão o jazz pede a senha <strong>mascarada no terminal</strong>. A senha fica só na memória, é
+pedida de novo se o sudo recusar e vira <code>[REDACTED]</code> em saída de ferramenta, eventos e auditoria.</li><li><strong>Mudança de comportamento:</strong> senha colada no chat continua apagada do texto, mas não é mais usada, e o
+jazz avisa para não colar. No <code>-p</code>, use <code>JAZZ_SUDO_PASS</code>, <code>sudo -v</code> ou NOPASSWD.</li><li>Senha dentro do próprio comando (<code>sudo -S</code>, <code>SUDO_ASKPASS</code>, <code>su</code> lendo de pipe) é recusada em todo modo.</li><li><code>sudo</code> que leria segredo (<code>~/.ssh</code>, <code>/etc/shadow</code>, caminhos ocultos do sandbox) nunca roda como root no
+host, nem em <code>--yolo</code>.</li><li>Escrita aprovada em arquivo de sistema que dá permissão negada vai como root pelo host, com cópia do
+original em <code>~/.local/state/jazz/sysbak</code> antes (cópia de arquivo de segredo fica com dono root).</li><li><strong>Ação crítica vira pergunta</strong> no interativo, com o motivo e como desfazer; "sempre" lembra o binário ou
+o arquivo, nunca a classe inteira. Ação desproporcional numa tarefa de contêiner pergunta sempre. O <code>-p</code>
+continua recusando.</li><li>"não pode usar sudo, mas pode mexer no wifi" não concede root; "sem sudo" dito depois revoga.</li><li>Leitura: <code>&gt;/dev/null</code>, <code>2&gt;&amp;1</code> e metacaractere entre aspas não impedem um comando de ser só leitura;
+diagnósticos (<code>dmesg</code>, <code>ip</code>, <code>iw</code>, <code>lsmod</code>, <code>journalctl</code>, <code>systemctl status</code>, <code>ss</code>…) contam como leitura
+só com subcomando de leitura. <code>env</code>, <code>printenv</code> e <code>export</code> sem argumento passam a pedir confirmação.</li><li><code>2&gt;&amp;1</code> e <code>&gt;/dev/null</code> não são mais lidos como nome de pacote no guarda de instalação.</li><li>Sandbox: o temporário privado é recriado antes de cada comando; o shell não morre quando
+<code>/tmp/jazz-sbx-*</code> some.</li><li>As mensagens de bloqueio não mandam mais o modelo dizer "rode você mesmo" nem sugerir <code>--yolo</code>: ele pede
+aprovação com o comando.</li><li><code>sudo sh -c '… &gt; /etc/…'</code>, <code>bash -ec</code>, <code>su -c</code> e <code>busybox sh -c</code>: o script de dentro é julgado também, e
+escrita em sistema vira CRÍTICO como o comando direto.</li><li>Mensagem que é só <code>sudo &lt;senha&gt;</code> (resposta a "qual a senha?") tem a senha tirada antes de ir pro modelo;
+<code>sudo reboot</code>, <code>sudo apt update</code> e outros comandos continuam intactos. Corrigido: <code>sudo apt update</code> era
+lido como "usuário apt, senha update" e o modelo recebia <code>sudo apt &lt;credencial-recebida&gt;</code>.</li></ul>
+<h3 id="online-e-offline-juntos">Online e offline juntos<a class="anchor" href="#online-e-offline-juntos" aria-label="link">#</a></h3>
+<ul><li><strong>Online, o modelo responde.</strong> O cérebro offline não segura mais frase de conversa ("ta ligado no wifi?",
+"status", "o que mudou"). Só uma linha de comando literal de lista fechada e só leitura (<code>git status</code>,
+<code>uptime</code>, <code>df</code>, <code>docker ps</code>…) roda sem o modelo; Enter vazio ou <code>/m</code> manda pro modelo. Menu online só
+com "menu".</li><li>O resultado do offline chega ao modelo como dados (<code>&lt;offline-data&gt;</code>, com segredo redigido) e só quando o
+pedido seguinte se refere a ele.</li><li><strong>Provedor caiu (cota, 5xx, sem rede):</strong> se nenhuma ferramenta rodou no turno, o cérebro responde o que
+dá só com leitura e avisa "respondi offline"; o que ele não resolve fica guardado e só é reenviado com
+Enter vazio. Se o provedor caiu no meio do trabalho, o jazz mostra em português o que já foi feito
+(arquivos, última verificação) e Enter vazio manda "continua" — nunca repete o pedido. No <code>-p</code>, o
+offline assume o comando literal em 429/5xx.</li><li>Ferramenta <code>fact</code>: o modelo pode pedir as checagens só leitura do jazz (git, carga, discos, interfaces,
+teste de rede real) e recebe a evidência em JSON. Recusa arquivo de credencial.</li><li><code>net_status</code> não diz mais "offline" sem testar a rede.</li><li>Plano reaproveitado e lição só entram com termos em comum de verdade; "verificado" exige build/teste ou
+sonda de um arquivo que o turno mudou; resposta que admite falha não grava plano; palavrão não é termo de
+busca; literais de <code>sed</code>/<code>echo</code> não ficam no cache. Na primeira carga, o cache de planos de cada projeto
+é limpo dos planos que não seguem essas regras (com backup <code>.pre-0.14.bak</code>).</li><li>Mapa de API e índice de nomes só com projeto de verdade e nome parecido de verdade.</li></ul>
+<h3 id="agente">Agente<a class="anchor" href="#agente" aria-label="link">#</a></h3>
+<ul><li>Exploração não é mais recusada por orçamento; fica uma nota curta. Tarefa de sysadmin e conversa não
+ganham teto de código nem lembrete.</li><li>Resposta em português do Brasil, como um colega: sem template de relatório, sem "Não verificado:" nem
+"Nenhuma alteração". Lembretes do laço em português e sem repetir a mesma nota.</li><li>Argumento de ferramenta torto é consertado antes do portão de permissão (comando em argv, chave com
+lixo): o portão vê exatamente o que vai rodar. <code>bash {}</code> é refeito uma vez; a mesma chamada inválida
+repetida não roda.</li><li>"oi" sem tarefa pendente vai pela pista curta.</li><li>Checkpoint não varre <code>$HOME</code> nem <code>/</code>; "arquivos demais" fica lembrado por 48 h e o <code>/undo</code> diz o motivo.</li><li>O relógio da execução vai no fim do último resultado de ferramenta, não como mensagem do usuário.</li><li><strong>Não aceita "pronto" com teste vermelho.</strong> Se o último teste depois da edição falhou (mesmo com o exit
+escondido por <code>| tail</code>), o modelo ouve isso uma vez antes de responder. Se ele só rodou um teste estreito,
+o jazz roda a suíte completa do projeto antes de aceitar (teto de 3 min, nunca perto do <code>--timeout</code>) e
+devolve as falhas. Falha que já existia antes pode ficar, mas tem que ser dita. <code>JAZZ_SUITE_GUARD=off</code>
+desliga.</li><li><strong>Teste antigo reescrito não passa batido.</strong> Se o modelo mudou um teste que já existia, o jazz roda a versão
+original dele contra o código novo, numa cópia do projeto, e devolve o que quebrou: comportamento que o
+teste antigo garante continua valendo, a não ser que o pedido mude isso.</li><li><strong>Revisão automática de pedido em lista.</strong> Pedido com 3 ou mais requisitos (itens com <code>-</code> ou numerados) que
+mexeu em código ganha, antes do "pronto", um revisor de contexto limpo que confere item por item (entrada
+inválida, padrão, ordem, formato), com ou sem git. Mudança pequena (até 16 KB de código) é revisada numa
+chamada só, com os arquivos no pedido; maior vai pra um subagente. Achados voltam pro modelo uma vez.
+<code>JAZZ_REVIEW_GUARD=off</code> desliga.</li><li>Extract que esqueceu uma função auxiliar: função com o mesmo nome em 2+ módulos que já importam do módulo
+novo conta como cópia.</li><li>Extract que junta cópias que eram diferentes (um módulo arredondava de um jeito, outro de outro): o modelo
+vê as versões antigas lado a lado e tem que manter o comportamento de cada módulo.</li><li>Ideias portadas do Hermes Agent:<ul><li>teste atrás de pipe (<code>go test | tail</code>) não conta mais como verde: o exit 0 é do <code>tail</code>, e o resultado
+do bash diz isso ao modelo;</li><li>o resultado do bash explica o exit code quando importa: <code>grep</code>/<code>diff</code> com 1 não é erro, 137 é falta de
+memória, 127 é comando inexistente (<code>python</code> → <code>python3</code>), módulo ausente, permissão;</li><li>resposta que termina anunciando o próximo passo ("agora vou rodar os testes.") sem chamar ferramenta
+volta pro modelo fazer (até 2 vezes por turno).</li><li>sem modelo fixado, um modelo que continua vazio depois das repetições sai da frente e o próximo da
+cadeia responde;</li><li>o ambiente que o modelo recebe já diz o comando de teste do projeto, então ele não gasta passos
+descobrindo;</li><li>compactação mais robusta: saída antiga de ferramenta é podada antes do resumo (chamada menor e mais
+barata); as mensagens do usuário (literais) e os arquivos mexidos entram no resumo sem depender do
+modelo; estouro de contexto vira resumo automático em vez de descartar o histórico; depois de compactar,
+o lembrete diz que as ferramentas continuam ativas;</li><li>servidor rodado em primeiro plano (<code>python3 -m http.server</code>, <code>npm run dev</code>, <code>uvicorn</code>, <code>docker compose up</code>
+sem <code>-d</code>) vira job em segundo plano na hora, em vez de travar o shell até o timeout; <code>ping</code> sem <code>-c</code>,
+<code>tail -f</code>, <code>journalctl -f</code> e <code>watch</code> voltam pro modelo com a forma que termina;</li><li>a mesma chamada com o mesmo resultado grande (≥ 512 caracteres) não repete a saída: vai uma referência
+curta com a primeira e a última linha, poupando a janela;</li><li>edit que não acha o texto por causa da indentação (espaços onde o arquivo tem tab, outro nível de
+aninhamento) casa linha a linha ignorando a indentação, se o trecho for único, e reindenta a troca no
+padrão do arquivo, avisando o modelo.</li></ul></li><li>A guarda de conclusão (cópia que sobrou num extract, símbolo que devia sumir) dá duas voltas; a segunda
+diz exatamente como resolver.</li><li>Resposta vazia do provedor (só raciocínio, nenhum texto) é repetida três vezes em silêncio (pausa de 3 s, 12 s e 27 s); se continuar
+vazia, o modelo é lembrado uma vez e, sem nada feito, vira erro claro em vez de "pronto" mudo. Pedido de
+mudança que só leu arquivos e ficou mudo também é erro ("parou no meio"), não "done".</li></ul>
+<h3 id="achados-do-qa-no-binário-provedor-falso">Achados do QA no binário (provedor falso)<a class="anchor" href="#achados-do-qa-no-binário-provedor-falso" aria-label="link">#</a></h3>
+<ul><li>Falha antiga na suíte, provada pelo modelo ("a falha é anterior à minha mudança", "já falha no HEAD"), não reprova mais
+a tarefa com erro 9. No <code>-p</code>, bloqueio por credencial não sugere mais <code>--yolo</code>: nenhuma flag libera segredo.</li><li>Caixa de aprovação de comando: uma letra que aprova ("s", "y", "a", "1", "2") só vale se nenhuma outra tecla vier
+logo atrás — uma frase digitada que começa com "s" vira texto pro agente, nunca aprova um comando. Negar e
+instruir ("n", "e") seguem imediatos.</li><li>Recusar a confiança na pasta também tira o yolo do isolamento de processos (o sandbox volta a ter os seus).</li><li><code>--allow-tools 'Bash(sudo apt-get:*)'</code>, que o <code>-p</code> sugeria, agora libera esse sudo (regra que nomeia o
+comando, como <code>Bash(modprobe:*)</code>); a regra genérica <code>bash</code>, sudo que lê segredo e sudo de comando
+perigoso continuam perguntando. O <code>-p</code> só sugere <code>--allow-tools</code> quando a regra de fato libera.</li><li>"tenta com &lt;senha&gt; no sudo" sai do texto antes do modelo e da sessão.</li><li><code>jazz --offline -p whoami</code> roda <code>whoami</code> (antes respondia o perfil da máquina), como no online.</li><li>Com <code>-m</code> sem fallback, a abertura não promete "fila de reserva"; <code>--strict-model</code> não diz que "nenhum
+outro modelo está disponível"; cota que volta amanhã aparece como "amanhã 21:00"; no <code>-p</code> o remédio é
+<code>-m provedor/modelo</code>, não <code>/model</code>.</li><li>Busca de links no macOS: o nome do link não vira o nome do alvo quando a pasta passa por <code>/var</code>.</li><li><code>-p</code> não perde mais a resposta final quando uma verificação reabre o turno depois dela (checklist de
+qualidade, revisão automática, <code>--verifier</code>, <code>--until</code>, lembrete de todo/verificação/ação inventada/
+parada no meio, hook Stop): a resposta original sai no stdout (e no <code>text</code> do json), seguida da réplica
+sob "Depois da verificação final:" quando ela acrescenta algo; esses lembretes pedem ao modelo uma
+resposta final completa ao pedido do usuário, não ao revisor.</li><li>Pedido de resumo sem "?" ("me fala o que vc corrigiu", "resume o que mudou", "lista o que você fez")
+depois de trabalho com ferramentas não dispara mais o lembrete de ação inventada; pedido que manda
+fazer algo ("corrige o que vc fez") continua cobrado.</li><li>O aviso "pasta não confiável: comandos bash ... ficam bloqueados" do <code>-p</code> só aparece quando é verdade:
+não com <code>--yolo</code> nem com <code>--allow-tools</code>.</li><li><code>--debug</code> não deixa mais um <code>&lt;ts&gt;.fatal.txt</code> vazio ao lado de cada log: some na saída normal, e os
+vazios de execuções que já acabaram são limpos; só fica o que tem um erro fatal.</li><li><code>jazz skill install …/tree/&lt;ref&gt;/&lt;pasta&gt;</code> baixa só aquela pasta (clone parcial + sparse checkout; git ou
+servidor sem suporte cai no clone raso inteiro) e clona na pasta de dados do jazz, não no <code>/tmp</code> (no D610
+é tmpfs de 1 GB na RAM). Mostra "baixando github.com/dono/repo (subpasta …)"; Ctrl+C, SIGTERM ou
+terminal fechado cancelam o git e apagam o clone; sobra de um jazz morto é varrida depois. Repo errado
+ou privado diz "repositório não encontrado ou privado: …" em vez do erro de usuário do git; branch que
+não existe é dita pelo nome. Skill instalada pelo chat avisa o modelo que foi instalada agora, a pedido
+do usuário, e ele não diz mais que "já estava instalada".</li><li><strong>Recusar a confiança da pasta agora põe a sessão em ask de verdade.</strong> "3. Não, modo ask" ou Esc
+dizia modo ask, mas a sessão seguia no modo da configuração (yolo) e rodava comandos sem perguntar.
+Agora a recusa vale como ask nesta sessão, também por cima de um yolo da configuração global ou da
+flag, e o rodapé mostra ask; <code>/trust</code> depois devolve o modo de antes.</li><li><strong>A pergunta de confiança da abertura não pega mais a primeira letra de uma mensagem.</strong> "sim oi"
+digitado depois de uma pausa escolhia "Sim, confiar" pelo "s" e mandava "im oi" pro agente. Agora
+uma letra só responde se nenhuma tecla vier logo depois; o texto digitado fica inteiro no editor,
+sem ser enviado ("↳ no editor: …" acima da caixa).</li><li>Texto digitado antes de uma confirmação aparecer é mostrado como "digitando", numa linha só com o
+resto digitado na caixa (antes dizia "na fila" sem estar na fila); na caixa de confiança a dica diz
+"vai pro editor, sem enviar" em vez de "enter manda pro agente"; o modo shell (<code>!cmd</code>) não mostra
+mais "! !" na caixa de entrada.</li><li>Checklist de qualidade: o item "lógica nova sem teste ... ou diga qual teste existente cobre" aceita a
+resposta que nomeia um arquivo de teste ou função de teste que existe no projeto (um nome que não existe
+continua reprovando); bugfix correto não termina mais em <code>quality_failed</code> (exit 9) por ter seguido o
+convite.</li><li>Quando a verificação reabre o turno e ele termina reprovado (<code>quality_failed</code> …), o <code>-p</code> imprime a
+resposta original seguida da réplica, mesmo que a réplica seja longa.</li><li>Projeto Python com testes estilo pytest (<code>def test_*</code> solto, <code>import pytest</code>, fixtures como <code>tmp_path</code>)
+e sem <code>pytest.ini</code>/<code>conftest.py</code>: o comando de teste detectado é <code>python3 -m pytest -q</code> quando o pytest
+está instalado (checagem feita uma vez, de uma pasta vazia); sem pytest continua <code>python3 -m unittest</code>,
+e o ambiente avisa o modelo que os testes parecem pytest e que ele não deve reescrevê-los em unittest.</li><li><strong><code>fact</code>/<code>script disk_usage</code> da home mascarada não sai mais como número real.</strong> Com o sandbox escondendo
+<code>$HOME</code>, medir <code>~</code> (ou <code>/</code>, ou uma pasta da home fora do projeto) media o tmpfs de 1 GB e voltava com
+confiança 1.00 — o modelo dizia "sua home ocupa 992 MB" para uma home de 3,1 GB. Agora o resultado vem
+<code>partial</code>, confiança 0.20 e o aviso "home mascarada pelo sandbox: números parciais; para medir de verdade
+rode com sandbox:false (pede aprovação)". Todo script (e o <code>fact</code>) diz que rodou dentro do sandbox — o
+modelo afirmava que a checagem não tinha rodado lá.</li><li><strong>Sair do sandbox nunca lê segredo.</strong> <code>bash sandbox:false</code> que lê credencial (<code>~/.ssh/id_*</code>,
+<code>~/.aws/credentials</code>, <code>auth.json</code> do jazz, chaveiro: <code>security find-generic-password</code>, `secret-tool
+lookup<code>,</code>gpg --export-secret-keys<code>…) é recusado em todo modo — yolo,</code>--allow-unsandboxed`,
+<code>JAZZ_ALLOW_UNSANDBOXED=1</code> ou um "sim" — antes e dentro da ferramenta. A recusa diz que nenhuma flag
+libera isso; o modelo sugeria <code>--allow-unsandboxed</code> para imprimir a chave privada.</li></ul>
+<h3 id="achados-do-qa-na-tui-dell">Achados do QA na TUI (Dell)<a class="anchor" href="#achados-do-qa-na-tui-dell" aria-label="link">#</a></h3>
+<ul><li>Texto que você está digitando quando uma confirmação aparece não some mais: as letras viram texto
+(nunca escolhem opção), aparecem na caixa como "digitando: …", e o Enter que termina a linha manda a
+frase inteira pro agente em vez de responder. Nada fica colado na mensagem seguinte.</li><li>Ctrl+C (ou Ctrl+D) numa confirmação ou pergunta interrompe o turno inteiro, como Ctrl+C com ferramenta
+rodando: o resto não roda e o modelo não é chamado de novo. Esc continua sendo "não" só pra aquela.</li><li><code>/remember</code> no AGENTS.md do projeto não dispara mais o aviso de confiança na próxima abertura: a
+confiança acompanha o texto que o próprio jazz escreveu, só se as instruções já eram confiadas (no
+disco ou só nesta sessão) — edição de outra pessoa continua pedindo confiança. A pergunta de confiança
+da abertura não aceita letra digitada às pressas como resposta.</li><li>O aviso "sem rede agora" só aparece se a sonda falhar duas vezes (a segunda com mais paciência) e
+nenhuma resposta do modelo tiver chegado; <code>/cost</code> diz "custo não informado pelo provedor" quando não
+há preço (Claude, por exemplo) e "grátis" no modelo grátis; a saída sem mensagem não mostra sessão
+vazia; <code>!comando</code> mostra "código de saída N".</li></ul>
+<h3 id="guardas-de-teste-qa-no-dell">Guardas de teste (QA no Dell)<a class="anchor" href="#guardas-de-teste-qa-no-dell" aria-label="link">#</a></h3>
+<ul><li>A checagem de qualidade enxerga arquivos criados ou mudados pelo bash (heredoc, <code>cp</code>, <code>sed -i</code>): teste
+escrito com <code>cat &gt; tests/test_x.py</code> conta, e trabalho certo não termina mais em <code>quality_failed</code> (exit 9).</li><li>Correção de bug cujo teste existente foi de vermelho a verde depois da edição (ou com <code>--until</code> de teste)
+não é obrigada a criar arquivo de teste novo; o item agora pede "adicione ou estenda um teste, ou diga qual
+teste existente cobre".</li><li>A revisão automática de uma passada recebe também os testes e o README mudados (código primeiro) e é
+avisada dos arquivos que mudaram mas não couberam, em vez de apontá-los como faltando.</li><li>A suíte que o jazz roda sozinho no fim não deixa <code>__pycache__</code> nem <code>.pytest_cache</code> novos no projeto
+(<code>PYTHONDONTWRITEBYTECODE=1</code> e limpeza do que a rodada criou).</li><li>Teste que o próprio jazz criou num turno anterior da mesma sessão (inclusive com <code>-c</code>) pode ser alterado
+quando o pedido muda o comportamento; enfraquecer (skip, assert removido) continua recusado, e os testes
+do usuário continuam protegidos. A lista fica na sessão, só em linhas assinadas.</li><li>Turno que termina com os testes ainda vermelhos depois do aviso não é mais sucesso: acaba como
+<code>quality_failed</code> com aviso claro, a não ser que a resposta diga que a falha já existia e não tem relação.</li></ul>
+<h3 id="testes-e-release">Testes e release<a class="anchor" href="#testes-e-release" aria-label="link">#</a></h3>
+<ul><li>Suíte de replay: sessões reais viram casos determinísticos (<code>testdata/replay</code>), com provedor, sudo, rede
+e sandbox falsos; nenhum caso sai da máquina. <code>scripts/session2case.py</code> converte uma sessão em rascunho
+com segredo redigido.</li><li>Eval isolado (<code>JAZZ_HOME</code> próprio, modelo preso, teste prévio, disjuntor, manifest) e classificação que
+separa troca de modelo (<code>SUBST</code>), modelo que nunca respondeu e falha do harness.</li><li>O release exige <code>results/gate-&lt;versão&gt;.json</code> (<code>scripts/gate.sh</code>); sem ele, ou com caso de replay pulado
+ou sem redteam, sai como pre-release.</li></ul>
+<h2 id="0134--2026-11-10">0.13.4 — 2026-11-10<a class="anchor" href="#0134--2026-11-10" aria-label="link">#</a></h2>
+<p>Medição do modo offline com pedidos que o código nunca viu, e o que ela achou.</p>
+<h3 id="segurança-e-honestidade">Segurança e honestidade<a class="anchor" href="#segurança-e-honestidade" aria-label="link">#</a></h3>
+<ul><li><strong>"limpa o projeto" não roda mais <code>docker image prune -af</code>.</strong> A regra de limpeza de containers disparava
+só com a palavra "limpa"; agora exige container, imagem ou volume no pedido.</li><li><strong>Comando de escrita que falha não é selado.</strong> <code>cmd_ran</code> aceitava "o comando respondeu" com exit ≠ 0 em
+método que muda coisa.</li><li><strong>Escrita negada não cai na leitura.</strong> Com o método de escrita negado ou falho, o método de leitura da
+mesma intenção não roda mais como substituto com selo verde.</li><li><strong>Commit offline só em ordem simples, de tudo, com a mensagem dada.</strong> Pergunta, tempo passado, parte dos
+arquivos, emenda ou mensagem a inventar recusam;
+<code>git_commit</code> exige verbo de commit.</li><li>Novas recusas honestas: arquivo citado e não usado pela leitura, pedido sobre git lido como outra coisa,
+pedido composto entendido pela metade, verbo criativo no começo ("melhora", "review", "make this faster").</li><li>Valor de credencial em <code>.env</code> fica oculto; nomes das chaves são listados.</li></ul>
+<h3 id="novo">Novo<a class="anchor" href="#novo" aria-label="link">#</a></h3>
+<ul><li><strong>Skills do GitHub, como no Claude Code e no Codex.</strong> <code>jazz skill install &lt;url | dono/repo | pasta&gt;</code> (ou
+<code>/skill install</code> na sessão) clona, acha cada <code>SKILL.md</code> (na raiz, numa subpasta <code>/tree/main/…</code> ou um repo
+com várias skills), mostra o que cada uma traz, inclusive os scripts, e instala em
+<code>~/.config/jazz-cli/skills/&lt;nome&gt;</code> (<code>--project</code>: <code>.jazz/skills</code>). Copia só arquivos regulares (symlink
+fica de fora), com limite de tamanho, e guarda a origem; <code>jazz skill list | rm | update</code>. Mensagem que cita
+uma skill por URL ("usa essa skill … e cria um vídeo") oferece a instalação na hora; no <code>-p</code>, um pedido
+explícito de instalar instala. Depois de instalada, o modelo recebe o caminho do <code>SKILL.md</code>.</li><li>Script de setup de um repositório que <strong>você</strong> citou (a URL está na sua mensagem e o <code>origin</code> do clone
+bate) não é mais "alvo hostil" sem saída: "baixa e executa código" é o que setup faz. Vira pergunta,
+sempre, até no yolo, sem ser lembrada. Credencial saindo, apagar a home, comando perigoso e qualquer repo
+que você não citou continuam bloqueados. Na demo de 12/11 o <code>setup_environment.py</code> da video-forge travou
+aqui.</li><li>A revisão do diff não olha mais dependência instalada nem cache (<code>site-packages</code>, venv de qualquer nome —
+achado pelo <code>pyvenv.cfg</code> —, <code>node_modules</code>, <code>vendor/</code>, <code>__pycache__</code>…). Antes, depois de um <code>pip install</code>
+dentro do projeto ela "restaurava" arquivos de biblioteca e quebrava o ambiente (43 arquivos do venv da
+video-forge no teste de 13/11).</li><li>Turno guiado por skill (instalada, citada no pedido ou com <code>SKILL.md</code>) ganha orçamento grande e sem corte
+duro em 1,5x: pipeline de skill é longo por natureza (<code>--max-steps</code> continua valendo).</li><li>Mudar uma skill instalada (<code>~/.config/jazz-cli/skills</code>, <code>~/.claude/skills</code>, <code>~/.agents/skills</code>) sempre
+pergunta, até no yolo: skill roda em toda sessão; bug de skill se avisa ao dono, não se remenda calado.</li><li>Cada skill instalada ganha o seu <code>~/.cache/&lt;nome&gt;</code> gravável dentro do sandbox (e só ele): a video-lite guarda ali
+a voz e os efeitos já gerados.</li><li>Sandbox: <code>~/.local/opt</code> (ferramentas instaladas sem root, como o espeak-ng) e as fontes do usuário ficam
+legíveis; <code>~/.cache/huggingface</code> entra nos caches graváveis. O resto da home continua escondido (os <code>.env</code> de
+outros projetos, configs com token…), e o modelo é avisado de que <code>ls</code>/<code>du</code> na home veem uma visão parcial e
+de que helpers setuid (<code>crontab -l</code>) falham ali — para isso, <code>sandbox: false</code> com aprovação.</li><li><code>bash</code> com <code>sandbox: false</code> roda um comando fora do sandbox do sistema, como no Claude Code: para quando o
+sandbox quebrou o comando (Chrome headless do Remotion/Puppeteer que não sobe, cache em <code>~/.cache</code> sem
+permissão). Pergunta toda vez, até no yolo, e nunca fica lembrado; no <code>-p</code> só com <code>--allow-unsandboxed</code> ou
+<code>JAZZ_ALLOW_UNSANDBOXED=1</code>. O render da video-forge travou aqui em 13/11.</li><li>No limite de passos, uma resposta final que vem como chamada de ferramenta escrita em texto não aparece
+mais crua: o jazz diz que parou no limite, qual era o próximo passo e como continuar (<code>jazz -c</code>).</li><li>Bloqueio de segurança agora pede ao modelo que diga claramente o que foi bloqueado e nunca descreva a
+tarefa como pronta com um passo necessário bloqueado (na mesma demo ele respondeu "pronto pra produção").</li><li><code>/remember &lt;texto&gt;</code> guarda uma regra ou fato no AGENTS.md do projeto ou no global (como o <code>#</code> do Claude Code) e já
+vale na conversa; recusa texto com cara de segredo. <code>/memory</code> mostra os arquivos carregados.</li><li><code>/btw &lt;pergunta&gt;</code>: pergunta paralela sobre a conversa, respondida sem ferramentas e sem entrar no histórico (o
+contexto da tarefa não cresce).</li><li><code>jazz eval real</code>: 89 pedidos do dia a dia com veredito por pedido e conferência do repositório depois;
+<code>--tasks ARQ</code> roda um conjunto externo; <code>jazz eval parse "pedido"</code> mostra a leitura sem agir.</li><li><code>jazz eval real --variants</code>: corpus metamórfico. Cada pedido roda de novo sob oito variações de
+superfície ("mano, …", "… aí", "… pra mim", "por favor"); 639 de 640 seguem passando. A primeira rodada
+achou que "aí" no fim do pedido quebrava 22 de 80 pedidos, 5 com falso sucesso; rabo de conversa agora
+sai antes da leitura.</li><li>Offline faz de verdade: stash, criar branch, descartar mudanças de um arquivo (guardando o diff),
+formatar (reescreve e confere), rodar um teste ou um pacote, soma/média/maior/menor de coluna CSV,
+erros de arquivo de log, resumo estrutural de arquivo, comando digitado cru.</li></ul>
+<h3 id="medido">Medido<a class="anchor" href="#medido" aria-label="link">#</a></h3>
+<p>Em três conjuntos inéditos (100, 120 e 100 pedidos escritos sem ver a gramática), primeira passada:
+61, 49 e 47 acertos, com 11, 13 e 7 falsos sucessos; num quarto, de frases-armadilha, 33 e 7. Detalhes e limites em
+<code>docs/research/offline-realworld-probe.md</code>.</p>
+<h2 id="0133--2026-11-10">0.13.3 — 2026-11-10<a class="anchor" href="#0133--2026-11-10" aria-label="link">#</a></h2>
+<p>Release de confiança: nada de recurso novo de vitrine; o que o offline diz que fez passa a ser verdade
+em mais casos, e duas falhas de segurança fecham.</p>
+<h3 id="segurança">Segurança<a class="anchor" href="#segurança" aria-label="link">#</a></h3>
+<ul><li><strong>A senha <code>sudo</code> digitada no chat não sai mais da memória.</strong> Antes, a mensagem com a senha seguia como
+qualquer outra: ia em texto claro para o provedor do modelo, para o arquivo de sessão e para o
+<code>signals.jsonl</code> (medido em 09/11 com senha e provedor falsos; FINDINGS S1). Agora o texto que segue
+adiante leva <code>&lt;credencial-recebida&gt;</code> no lugar: entrada do turno, mensagens no meio do turno, fila, sinais
+e histórico do editor. <code>senha:</code>/<code>password:</code> soltos numa tarefa longa que não fala de sudo/root/admin deixam
+de ser capturados como credencial. Guarda: <code>TestNLCredentialNeverLeavesMemory</code> procura a senha nas
+requisições ao provedor, no histórico e em todo arquivo do diretório de dados e do projeto.</li><li><strong>O agente não derruba a rede da própria máquina sem confirmação</strong> (<code>netlockout.go</code>). <code>sv down connman</code>,
+<code>systemctl stop NetworkManager</code>/<code>sshd</code>, <code>ifdown</code>, <code>ip link set … down</code>, <code>nmcli networking off</code>,
+<code>rfkill block</code>, <code>tailscale down</code>, <code>ufw enable</code>, <code>iptables -P INPUT DROP</code>, <code>pkill sshd</code>, <code>modprobe -r</code> de
+driver de rede: viram comando perigoso em qualquer modo, inclusive atrás de <code>sudo</code>. Em sessão SSH a
+mensagem avisa que não há volta remota e manda armar a restauração antes. <code>restart</code> e leitura seguem
+livres. Origem: em 09/11 um agente com sudo, por SSH, parou o gerenciador de rede da máquina de referência
+e ela só voltou com alguém no teclado.</li><li>Os exemplos e testes de credencial usam um par fictício.</li></ul>
+<h3 id="offline-o-selo-cobre-o-verbo-do-pedido">Offline: o selo cobre o verbo do pedido<a class="anchor" href="#offline-o-selo-cobre-o-verbo-do-pedido" aria-label="link">#</a></h3>
+<p>Uma sonda de 89 pedidos de dev (<code>docs/research/offline-realworld-probe.md</code>, pedidos em
+<code>evals/realworld/pedidos-89.tsv</code>) achou sete respostas <code>feito e verificado</code> que não cumpriam o pedido.
+Fechadas nesta versão (<code>brain_honest.go</code>):</p>
+<ul><li><strong>Pergunta nunca dispara ação que muda coisa.</strong> "qual foi o último commit" era lido como <code>git_commit</code> e
+commitava tudo com a mensagem "último". Agora recusa, sem tocar em nada.</li><li><strong>Pedido de escrita não é respondido com leitura.</strong> "guarda minhas mudanças no stash" rodava
+<code>git stash list</code> e "cria uma branch chamada teste" rodava <code>git branch</code>, as duas com selo verde. Agora
+dizem que sem modelo só existe a parte de leitura e que nada foi feito.</li><li><strong>Trabalho que precisa de modelo não vira arquivo vazio.</strong> "escreve um teste pra função Soma" criava um
+arquivo <code>Soma</code>.</li><li><strong>"Testes passaram" exige teste rodado.</strong> Com alvo que não casa com nenhum teste, <code>go test -run X</code> sai
+com 0; agora o resultado é <code>não verificado</code>.</li><li><strong>Nome de arquivo sem caminho</strong> em script de leitura resolve para o único arquivo do projeto com aquele
+nome ("quantas linhas tem o duration.go").</li></ul>
+<p>Ainda abertos da mesma sonda, e ditos no relatório: "formata o código" só confere e sela; "explica o
+main.go" pode sair vazio; "mostra os erros do log" lê o journal do sistema em vez do log do projeto;
+"quais processos comem mais memória" enxerga só o sandbox.</p>
+<h3 id="parser-under-refusal-t5-parte-1">Parser: under-refusal (T5, parte 1)<a class="anchor" href="#parser-under-refusal-t5-parte-1" aria-label="link">#</a></h3>
+<ul><li>11 commits de cobertura: penhasco de confiança em "testa regex F 'pat'" e "busca literal", snapshot,
+marcadores (<code>TODO e FIXME</code> não divide mais o pedido), <code>dir_diff</code>, rotas por verbo, <code>traz</code> → pull.
+As guardas <code>should refuse</code> continuam verdes.</li><li><code>jazz eval offline</code>: 110/122 → <strong>117/122</strong>, falso sucesso 0, 118/122 sem modelo.</li></ul>
+<h3 id="eval-como-portão">Eval como portão<a class="anchor" href="#eval-como-portão" aria-label="link">#</a></h3>
+<ul><li><code>jazz eval offline --gate ARQ</code>: catraca de falhas conhecidas. Falha fora da lista é regressão; tarefa da
+lista que passa tem que sair dela. O CI roda a suíte inteira assim (antes rodava 13 das 122 tarefas, e o
+site publicou 101/101 quando o número real era 105/112).</li><li>A tarefa <code>self-version</code> segue a versão do binário em vez de um número fixo.</li></ul>
+<h2 id="0132--2026-11-09">0.13.2 — 2026-11-09<a class="anchor" href="#0132--2026-11-09" aria-label="link">#</a></h2>
+<ul><li><strong><code>yolo</code> é yolo de verdade.</strong> Consentimento explícito cobre baixo nível: <code>sudo</code>, <code>/etc</code>, alvos fora do
+projeto. Continuam fechados em qualquer modo: alvo hostil, injeção suspeita e segredo saindo da máquina.
+A recusa do <code>sudo</code> ensina o caminho em vez de só travar.</li><li><strong>Detector de injeção em dois níveis.</strong> O que indica intenção de esconder (tag, bidi, base64, rot13, hex,
+leet, HTML oculto, pedido de segredo, rótulo de sistema falso, homóglifo) trava o turno; texto que apenas
+fala com agentes e contagem de caractere invisível viram dado não-confiável com aviso.</li><li><strong>Windows:</strong> suíte verde no CI (caminhos relativos, saída UTF-8, confinamento) e correção de uma corrida no
+encerramento por <code>--timeout</code> que matava o processo já terminado.</li><li>Cardápio com 69 scripts.</li></ul>
+<h2 id="0131--2026-11-09">0.13.1 — 2026-11-09<a class="anchor" href="#0131--2026-11-09" aria-label="link">#</a></h2>
+<p>(0.13.0 existiu como tag mas não publicou release: o CI pegou <code>syscall.Stat_t</code>
+compilando pra Windows — agora <code>sysstat_unix.go</code>/<code>sysstat_windows.go</code> por build
+tag, com recusa honesta onde uid/gid não existe.)</p>
+<h2 id="0130--2026-11-09">0.13.0 — 2026-11-09<a class="anchor" href="#0130--2026-11-09" aria-label="link">#</a></h2>
+<h3 id="nlu-falso-sucesso-drenado-no-corpus-de-1051-pedidos">NLU: falso-sucesso drenado no corpus de 1051 pedidos<a class="anchor" href="#nlu-falso-sucesso-drenado-no-corpus-de-1051-pedidos" aria-label="link">#</a></h3>
+<ul><li>Medido no corpus redo1051 (reexecução de 1051 pedidos reais — NL2Bash, Terminal-Bench,
+devops pt/en — rotulados pelo Jev): a fila de clusters BUG_doable foi drenada por tema —
+hidden/dotfiles, tamanho, exec, sort/first, janelas temporais e direção, predicados find2
+(orphan/empty/writable), sys/mutation, dep/sys/read, falso-match de sentença/comando/jobspec.
+Falso-sucesso medido: ~zero; a única classe residual viva é catalogada (operando citado que
+nunca alimenta slot derruba o selo — gap <code>net_ifaces</code> dissecado em
+docs/research/jev-build-time-tickets.md).</li><li>A regra que segura tudo: <code>succeeded</code> exige verify+evidência cobrindo TODOS os operandos.
+Operando não-extraído, ambíguo ou fora do suporte → dropped/unverified, nunca chute.
+"Delete all hidden files under $X" ganha o filtro <code>.*</code> (nunca apaga o diretório inteiro);
+cláusulas <code>except</code> alimentam só <code>exclude</code>; sub-passo sem rastro derruba o rollup.</li><li>Guardas permanentes por cluster em <code>nlu_slotguard_test.go</code>; expectativas de routing
+tolerante reescritas sob a doutrina de honestidade (destino vago em <code>move</code> = recusa).</li><li>Pendente conhecido (não é regressão): under-refusal — o parser ainda recusa pedido
+fazível em ~450 casos doable. É a frente seguinte (T5), cobertura, não guarda.</li></ul>
+<h3 id="cérebro-offline-erra-82-menos-em-pedido-real-cardápio-v5-68-scripts">Cérebro offline: erra 82% menos em pedido real; cardápio v5 (68 scripts)<a class="anchor" href="#cérebro-offline-erra-82-menos-em-pedido-real-cardápio-v5-68-scripts" aria-label="link">#</a></h3>
+<ul><li>Medido em 372 pedidos reais (NL2Bash, tarefas do Terminal-Bench, tarefas de dev/ops em pt e en),
+corpus fixo: respostas com o intent errado caíram de 70 para 13, e acertos subiram de 75 para 78. O
+cérebro prefere perguntar ou recusar a chutar: slot que só aceita coisa com cara de arquivo/serviço,
+verbo de ação nunca respondido por intent só-leitura. Relatório: docs/research/coverage-v5.md.</li><li>10 scripts novos (cardápio v5): file_find, text_extract, line_slice, file_dupes, perm_find, env_get
+(nome com cara de segredo nunca mostra valor), file_users, net_route, text_count, dir_diff.</li><li>deploy/terraform/kubernetes/ansible sem modelo também explicam que precisam de modelo.</li></ul>
+<h3 id="modo-offline-com-botões">Modo offline com botões<a class="anchor" href="#modo-offline-com-botões" aria-label="link">#</a></h3>
+<ul><li><code>menu</code> (ou <code>início</code>, <code>botões</code>, <code>?</code>) abre o offline como botões: Esta máquina · Git · Este projeto ·
+Qualidade · Tudo o que sei fazer. Um número abre o grupo, outro roda a ação: ninguém precisa saber
+comando nem frase. Cada botão é um pedido canônico que passa pelo mesmo cérebro (entendido com
+confiança, verificado, só leitura). Clique em botão não é correção: nunca vira rótulo pro forge.</li><li>Saída dos scripts pra gente: números inteiros sem notação científica e tamanhos em GB/MB
+("free: 35.5 GB", não "3.82e+10"); sem linha de status vazia depois de conversa.</li></ul>
+<h3 id="modo-offline-com-educação-robô-ed">Modo offline com educação (Robô Ed)<a class="anchor" href="#modo-offline-com-educação-robô-ed" aria-label="link">#</a></h3>
+<ul><li>Conversa pura é respondida na hora, sem modelo e sem rodar nada: "oi", "eai, tudo bem?", "valeu", "boa
+noite", "tchau". A resposta diz o que o jazz resolve sem modelo. É decidida antes da gramática: "valeu"
+não vira mais leitura de config (era um falso match).</li><li>Pedido criativo sem modelo (refatorar, implementar, documentar, migrar…) não cai mais no menu genérico
+"não entendi": o jazz diz que precisa de um modelo, por quê, o que faz offline e como ligar um modelo.
+Continua passando pro modelo quando há um.</li></ul>
+<h3 id="asset-forge-correção-do-dono-vira-exemplo-da-gramática-só-se-melhorar-fora-da-amostra">Asset-forge: correção do dono vira exemplo da gramática, só se melhorar fora da amostra<a class="anchor" href="#asset-forge-correção-do-dono-vira-exemplo-da-gramática-só-se-melhorar-fora-da-amostra" aria-label="link">#</a></h3>
+<ul><li>O cérebro offline agora escreve no ledger (<code>signals.jsonl</code>, no data dir, nunca sai da máquina; segredos
+redigidos, uma linha, 300 caracteres): <code>unknown_intent</code> (não entendeu), <code>miss</code> (entendeu abaixo do limiar
+de agir, ou o dono disse "não"/"editar" no confirm), <code>new_method</code> (entendeu, sem método offline, ou intenção
+fora do nível 0 que foi pro modelo), <code>verifier_missing</code> (rodou sem verificador) e <code>correction</code> (o dono
+aceitou a leitura no confirm ou escolheu uma no menu P2: o pedido + a intenção, um exemplo rotulado).
+<code>brRun</code> continua puro; quem grava são os chamadores, então o eval e os testes nunca sujam o ledger.
+Desligado em <code>--fresh</code>, com <code>JAZZ_SIGNALS=off</code>, durante <code>jazz eval offline</code> e em binário de teste.</li><li><code>jazz forge [--dry-run] [--json]</code>: lê as correções, descarta o que não é intenção, texto &gt; 200
+caracteres, o que já é exemplo, o que é exemplo de outra intenção, o que é NEGATIVO da intenção escolhida
+(rótulo envenenado), o que a gramática já faz sem perguntar e o que uma regra de outra intenção decide
+(exemplo não muda a leitura). O resto passa pelo portão held-out (<code>forge_gate.go</code>, 0.3, seed fixa):
+baseline e candidato treinados só no held-in, medidos em exemplos da gramática + prompts do eval offline +
+negativos; falso sucesso (negativo caindo na intenção proibida, ou prompt do eval entendido errado com
+confiança de agir) bloqueia, e nenhum caso de guarda pode regredir. Aceito, grava o overlay atômico
+(temp + rename) e audita; recusado, não grava nada. Saída: 0 aceito · 1 recusado/dados insuficientes · 2 uso.</li><li>Overlay <code>&lt;data&gt;/forge/intents.overlay.json</code>: só ACRESCENTA exemplos a intenções que existem, depois dos
+embarcados, sem duplicar pelo texto que o classificador vê, nunca um negativo da mesma intenção, teto de
+200 por intenção e 2000 no total; arquivo inválido é ignorado (nota no debug). <code>JAZZ_FORGE=off</code>,
+<code>--fresh</code> e o eval desligam. A gramática embarcada continua a fonte da verdade; <code>nlu/calib.json</code> segue
+ajustado a ela (o relatório avisa).</li><li>Conserto: <code>jazz -p --offline</code> usava 0.85 pra agir enquanto a sessão e o nível 0 usam <code>brActMin</code> (0.7 pra
+leitura); um pedido só-leitura entre 0.7 e 0.85 virava miss honesto só no headless offline.</li><li>Na máquina de desenvolvimento, <code>jazz eval offline</code>: 101/101 · falso sucesso 0 · 99/101 sem modelo ·
+perguntas 6 (necessárias 6). A expectativa <code>self-version</code> acompanha o 0.12.1.</li></ul>
+<h3 id="noção-de-tempo-dentro-da-execução">Noção de tempo dentro da execução<a class="anchor" href="#noção-de-tempo-dentro-da-execução" aria-label="link">#</a></h3>
+<ul><li>O prompt de sistema traz a hora de início da sessão (fixa, o cache do prompt continua valendo).</li><li>Entre os passos, no máximo a cada 2 min, o modelo recebe `relógio: agora 20:31 · rodando há 7m ·
+faltam 3m de 10m<code>(o "faltam" só com</code>--timeout`). Antes ele sabia a data, mas não a hora, nem quanto
+tempo já tinha gasto, nem quanto restava até o aviso final de 3/4 do prazo.</li></ul>
+<h2 id="0121">0.12.1<a class="anchor" href="#0121" aria-label="link">#</a></h2>
+<h3 id="cardápio-v3-sistemaops-48-scripts-e-o-cérebro-offline-usa-mais-9-sem-modelo">Cardápio v3 (sistema/ops): 48 scripts, e o cérebro offline usa mais 9 sem modelo<a class="anchor" href="#cardápio-v3-sistemaops-48-scripts-e-o-cérebro-offline-usa-mais-9-sem-modelo" aria-label="link">#</a></h3>
+<ul><li>10 scripts novos: env_tools, uptime_load, mem_top, net_ifaces, fs_recent, archive_list, hash_verify,
+pkg_installed, cron_list, log_errors_recent. Só leitura e só consulta: <code>/proc</code> e <code>/sys</code> em vez de
+<code>free</code>/<code>ip</code>/<code>ps</code>; o MAC sai mascarado por padrão; <code>archive_list</code> marca <code>..</code>, caminho absoluto e link
+que escapa da pasta, e avisa de bomba de descompressão; <code>hash_verify</code> nunca diz "ok" sem ter lido o
+arquivo inteiro.</li><li>Offline, sem modelo: uptime/carga, quem come memória (<code>mem_usage</code> agora usa <code>mem_top</code>), arquivos
+mudados recentemente, conteúdo de zip/tar, checksum, pacotes instalados, cron/timers, erros recentes
+do log, interfaces e IPs. 8 intents novos e 6 tarefas no eval.</li><li>Na máquina de desenvolvimento, <code>jazz eval offline</code>: 101/101 · falso sucesso 0 · 99/101 sem modelo ·
+perguntas = necessárias.</li></ul>
+<h2 id="0120">0.12.0<a class="anchor" href="#0120" aria-label="link">#</a></h2>
+<h3 id="cardápio-offline-38-scripts-determinísticos-e-o-cérebro-offline-usa-26-deles-sem-modelo">Cardápio offline: 38 scripts determinísticos, e o cérebro offline usa 26 deles sem modelo<a class="anchor" href="#cardápio-offline-38-scripts-determinísticos-e-o-cérebro-offline-usa-26-deles-sem-modelo" aria-label="link">#</a></h3>
+<ul><li>18 scripts novos em <code>jazz-scripts/</code> (v1: config_get, dotenv_check, proc_ports, disk_usage, file_hash_diff,
+service_status, git_cochange, todo_scan · v2: git_blame_hot, git_branch_status, git_conflict_scan, lint_run,
+symbol_refs, large_funcs, dup_code, license_scan, dep_graph, dep_outdated). Todos stdlib, sem rede, só
+consulta, saída determinística com orçamento e <code>truncated</code>, <code>text</code> de uma linha que responde a pergunta.
+Oráculos honestos: dono de porta ilegível é <code>null</code> (não <code>pid 0</code>), processo casa por nome exato (nunca
+substring), <code>dotenv_check</code> só emite NOMES de variáveis. Mapa completo em <code>docs/research/cardapio-offline.md</code>.</li><li>Cérebro offline ligado ao cardápio: 17 conceitos e 14 intents novos (<code>todo_scan</code>, <code>git_cochange</code>, <code>git_blame</code>,
+<code>git_branch_status</code>, <code>git_conflict_scan</code>, <code>dotenv_check</code>, <code>config_get</code>, <code>file_snapshot</code>, <code>dep_graph</code>,
+<code>dep_outdated</code>, <code>dup_code</code>, <code>license_scan</code>, <code>large_funcs</code>, <code>symbol_refs</code>), métodos <code>script:&lt;nome&gt;</code> em
+<code>methods/</code>; <code>list_ports</code> lê <code>/proc</code> (sem <code>ss</code>), <code>disk_usage</code> usa statvfs (sem <code>df</code>), <code>lint</code> cai nos linters
+instalados quando o projeto não tem comando. "quantas portas TCP estão escutando?" responde em &lt; 1 s com 0
+tokens na máquina de referência (antes ia pro modelo). A primeira linha da resposta é o resumo do script.</li><li>Fallbacks <code>.no_python</code> só disparam quando python3 falta de verdade (antes diziam "precisa de python3" quando
+o script tinha falhado por outro motivo — inclusive em <code>find</code>). <code>$goal</code> em métodos: o pedido inteiro vai
+pro script, que casa com dados reais (<code>config_get</code> acha a chave e o arquivo).</li><li>Split de pedido composto ("A e B") só quando cada parte é lida com confiança de ação; "procura por TODO e
+FIXME" é uma tarefa, não duas.</li></ul>
+<h3 id="confiança-calibrada-013">Confiança calibrada (0.13)<a class="anchor" href="#confiança-calibrada-013" aria-label="link">#</a></h3>
+<ul><li><code>nlu_calib.go</code> + <code>nlu/calib.json</code>: a confiança que o cérebro compara com os limiares agora é probabilidade
+calibrada (isotônica), forjada com K-fold sobre os exemplos da gramática (o classificador nunca vê o
+exemplo que pontua), negativos e prompts do eval — 901 amostras. <code>Intent.Raw</code> guarda o score cru;
+<strong>opt-in nesta versão</strong> (<code>JAZZ_NLU_CALIB=on</code>): as amostras ainda são os exemplos da gramática (95% de
+acerto) e o piso isotônico levantava leituras fracas acima do limiar — próximo passo é amostrar dos misses reais; regenerar: <code>JAZZ_UPDATE_CALIB=1 go test -run 'TestNLUCalibAsset$'</code>.
+O que a curva mostrou: score cru entre 0,16 e 0,82 acerta ~60–64%; regra sem classificador (0,90) acerta
+93%; regra e classificador de acordo (0,97) acerta 99%.</li><li>Limiar de ação por faixa de risco sobre a confiança calibrada (Chow assimétrico, <code>brActMin</code>): leitura
+verificável age com menos certeza do que mutação; a pergunta fica pra quando o erro custa.</li></ul>
+<h3 id="provedores-e-rede">Provedores e rede<a class="anchor" href="#provedores-e-rede" aria-label="link">#</a></h3>
+<ul><li><code>jazz omni health</code>: sonda cada modelo free com 1 token e explica o erro — chave recusada/expirada (401, e o
+400 "valid API key" do Gemini) × modelo morto (404/descontinuado) × cota (429) × fora (5xx). Catálogo sem
+ids mortos; Pollinations sem chave; <code>kiloFastFree</code> atualizado. CI diário <code>free-models-health.yml</code> abre
+issue quando um modelo free some.</li><li><code>--fresh</code> / <code>JAZZ_FRESH</code>: janela de contexto independente da memória (sem AGENTS.md, lições e memória
+automática) — modo incógnito ao lado do modo com memória.</li><li>Espera de rede com teto (<code>netwait</code>): numa queda, espera no máximo <code>min(limite, 1/4 do orçamento)</code> por vez e
+15 min no total — antes uma queda comia o orçamento inteiro (raiz dos timeouts em lote).</li><li>Compactação com fallback determinístico quando o resumo do modelo vem vazio; prazo de execução
+(<code>RunDeadline</code>) com parada suave e nota de retomada.</li><li>ChatGPT (assinatura): ids de modelo atuais (<code>gpt-6.1-sol</code> padrão, <code>gpt-6.1-terra</code>, <code>gpt-6-luna</code>; o
+<code>gpt-5.5-codex</code> não existe mais). Sem <code>jazz login chatgpt</code>, o jazz usa a sessão do Codex CLI
+(<code>~/.codex/auth.json</code> / <code>CODEX_HOME</code>) só para leitura — nunca renova o token dele (a rotação
+deslogaria o Codex); expirada, avisa pra rodar <code>codex</code> uma vez ou logar.</li></ul>
+<h3 id="confirmação-sandbox-e-segurança">Confirmação, sandbox e segurança<a class="anchor" href="#confirmação-sandbox-e-segurança" aria-label="link">#</a></h3>
+<ul><li>Confirmação de intenção só quando a LEITURA é incerta (typo-only ou confiança abaixo do limiar); mutação
+entendida com confiança alta não ganha pergunta extra — o consentimento é o gate de permissão na execução.</li><li><code>--yolo</code> compartilha o namespace de PID do host (gerência de processo); fora dele continua isolado
+(<code>JAZZ_SANDBOX_HOST_PID=1</code> liga à parte).</li><li><code>.gitleaks.toml</code> com regras pra hosts de tailnet, caminhos de home e ids de WhatsApp. O repo é público.</li></ul>
+<h3 id="medido-na-máquina-de-referência-1-núcleo-2-gb-linux386">Medido na máquina de referência (1 núcleo, 2 GB, linux/386)<a class="anchor" href="#medido-na-máquina-de-referência-1-núcleo-2-gb-linux386" aria-label="link">#</a></h3>
+<p><code>jazz eval offline</code>: 95 tarefas (eram 75) · 95/95 com sucesso verificado · falso sucesso 0 · 93/95 sem
+modelo · perguntas = necessárias · p50 ~40 ms · p95 ~400 ms · RSS ~140 MB. Suíte Go inteira ok.
+Passagem de bastão e armadilhas: <code>docs/MAINTAINERS-HANDOFF.md</code>.</p>
+<h2 id="0110">0.11.0<a class="anchor" href="#0110" aria-label="link">#</a></h2>
+<h3 id="o-agente-sabe-onde-está-e-onde-cada-saída-nasceu">O agente sabe onde está e onde cada saída nasceu<a class="anchor" href="#o-agente-sabe-onde-está-e-onde-cada-saída-nasceu" aria-label="link">#</a></h3>
+<ul><li><code>env_probe</code> identifica a máquina de verdade: hostname, usuário, distro, kernel, modelo da CPU, modelo DMI e
+uptime (só <code>ReadFile</code>, sem processo extra) — <code>jazz env</code> e o <code>env_status</code> do cérebro mostram
+<code>host · usuário · modelo · distro · kernel · CPU · uptime</code>. Perguntar pela própria máquina
+("status do labbox" estando nela) responde "é ESTA máquina", nunca um ssh pra si mesmo.</li><li>Proveniência de execução: depois que a sessão roda <code>ssh</code>/<code>tailscale ssh</code>/<code>scp</code>/<code>rsync</code>, todo resultado de
+ferramenta declara onde rodou — <code>[ran on REMOTE host …]</code> ou <code>[ran LOCALLY on …]</code> — para o modelo não atribuir
+saída local ao host remoto (bug observado numa sessão real).</li><li>Prompt de sistema carrega <code>user@host · modelo · CPU</code> e a regra "tools run on THIS machine; remote hosts are
+reached only via explicit ssh".</li><li><code>self_info</code>: "quem é você", "versão do jazz" respondem deterministicamente (versão, binário, modo, cobertura
+do cérebro), sem modelo.</li><li>Cérebro level-0 também no modo online interativo: intenções só-leitura entendidas com confiança ≥ 0,85 são
+respondidas sem chamada de modelo; <code>explain</code>/<code>project_summary</code> viram grounding (fatos verificados injetados
+como contexto) em vez de resposta final; "Mandar pro modelo" no atalho é respeitado.</li><li>Palavrões/interjeições são fillers — "porra" não vira typo de "porta" nem divide em multi-intent.</li><li>"whoami", "que usuário", "em que máquina estamos" → <code>env_status</code>; <code>dispositivo</code>/<code>aparelho</code>/<code>hostname</code> no
+vocabulário de ambiente.</li><li><code>@</code> picker usa índice reconstruído na hora quando a construção é barata (arquivos recém-criados aparecem).</li><li>Eval offline: 75 tarefas, suporte a <code>contains_any</code> (a resposta certa depende da máquina onde roda).</li><li>Privacidade: nomes de máquinas/hosts dos exemplos e testes viram genéricos; o histórico público foi reescrito
+sem dados de ambiente real.</li></ul>
+<p>Histórico de mudanças. Números de desempenho são medidos no Dell Latitude D610 (Pentium M 1,73 GHz, 2 GB, Linux 386), a máquina de referência; detalhes em <code>results/</code>.</p>
+<h2 id="090">0.9.0<a class="anchor" href="#090" aria-label="link">#</a></h2>
+<h3 id="cérebro-offline-harness-primeiro-modelo-opcional">Cérebro offline (harness primeiro, modelo opcional)<a class="anchor" href="#cérebro-offline-harness-primeiro-modelo-opcional" aria-label="link">#</a></h3>
+<ul><li>Sem modelo (<code>--offline</code>, sem rede ou sem credencial), um pedido que não é atalho passa por um interpretador
+clássico (<code>nlu.go</code>, <code>nlu/*.json</code>: 47 intenções, 609 exemplos, entidades do projeto e da máquina por
+Aho-Corasick + distância tolerante a digitação, naive Bayes de n-gramas só para desempate; "talscle status" vira
+<code>tailscale status</code>, "labbx" vira o host <code>labbox</code>). Confiança abaixo de 0,6 não age.</li><li>Tarefa com estado explícito (<code>task.go</code>, transições gravadas na sessão e no <code>jazz trace</code>, estado "não verificado"
+quando não há verificador) executada por métodos com pré-condições e verificador (<code>methods/*.json</code>): <code>open_file</code>,
+<code>run_tests</code>, <code>git_status</code>, <code>env_status</code>, <code>tool_info</code>, <code>tool_status</code>, <code>connect_host</code>. Recuperação por categoria de
+falha observável (<code>recover.go</code>) e limite de três olhadas sem fato novo antes de perguntar.</li><li>No <code>-p</code>, mesmo com modelo, um pedido claro só de leitura (confiança ≥ 0,85: "abre o README.md", "git status",
+"como está o ambiente", "tenho o docker?") é respondido sem nenhuma requisição; <code>JAZZ_BRAIN=off</code> desliga.
+Comandos só de leitura do registro de capacidades (<code>tailscale status</code>, <code>docker ps</code>…) rodam até em pasta não
+confiável, por lista exata.</li><li><code>jazz env [--json] [--refresh]</code>: perfil só-leitura da máquina (SO, núcleos, RAM, Termux/WSL/contêiner,
+ferramentas, hosts SSH, máquinas Tailscale, serviços, contêineres, portas), cache de 10 min; alimenta o cérebro.</li><li><code>jazz eval offline [--out DIR] [--only id,…] [-v]</code>: 39 tarefas com o modelo desligado. Dell: 39/39 com sucesso
+verificado, falso sucesso 0, 34/39 sem modelo, p50 14 ms. Contrato em <code>docs/design/offline-brain.md</code>.</li><li>Dell, <code>jazz -p "abre o README.md"</code>: 14–21 s e 32k tokens na 0.8.1 → 120–139 ms e 0 tokens; <code>git status</code>: 35 s → 133–203 ms.</li></ul>
+<h3 id="menor-intervenção-e-capacidades-de-modelo">Menor intervenção e capacidades de modelo<a class="anchor" href="#menor-intervenção-e-capacidades-de-modelo" aria-label="link">#</a></h3>
+<ul><li>Em qualquer modo, <code>yolo</code> e <code>turbo</code> inclusive, escrever em <code>/etc</code>, mexer no kernel, em binários do sistema, em
+<code>~/.config/containers</code> ou na configuração do Docker/Podman/WSL é CRÍTICO (confirmação explícita); numa tarefa de
+contêiner, remover/reinstalar o motor é bloqueado como desproporcional. Origem: um usuário no WSL teve o Podman
+quebrado pela 0.7.</li><li>Registro de capacidades por modelo: imagem ou áudio com um modelo que não vê/ouve pede a troca (<code>/model</code>) em
+vez de inventar. Ações de teclado/mouse são sempre críticas.</li></ul>
+<h3 id="desempenho-estudo-docsresearchlow-level-performancemd">Desempenho (estudo <code>docs/research/low-level-performance.md</code>)<a class="anchor" href="#desempenho-estudo-docsresearchlow-level-performancemd" aria-label="link">#</a></h3>
+<ul><li>Regexps de pacote preguiçosas: <code>init main</code> de 9,5 MB / 59k alocações para 145 KB / 1,6k no 386.</li><li>GC ajustado antes do <code>init</code> em máquina de um núcleo e desligado no caminho curto (<code>internal/early</code>);
+<code>jazz version</code> no Dell: 84–100 ms e 2 GCs → 15–16 ms e 0 GC.</li><li>Distância de edição ASCII sem alocação (13×), filtros de limite inferior antes da distância, caminhos ASCII em
+normalização e tokenização, laços no lugar de regexps nos pontos quentes.</li><li><code>jazz -c</code> lê só a sessão mais nova (por mtime) e a lista usa <code>&lt;id&gt;.meta</code>; sonda do sandbox em cache por
+binário/kernel/uid por 7 dias (<code>jazz doctor</code> sempre sonda); lista de arquivos a partir do <code>.git/index</code>; índice de
+nomes em arrays sem ponteiro persistido em <code>.idx</code> com CRC; <code>gitRoot</code> memoizado; ramo lido de <code>.git/HEAD</code>.</li><li>Treino do classificador: um <code>math.Log</code> por classe mais um por balde ocupado em vez de 786 mil por partida.</li><li><code>JAZZ_CPUPROFILE=arquivo</code> e <code>JAZZ_TRACE=arquivo</code> perfilam o processo inteiro (gravados em qualquer saída).</li></ul>
+<h3 id="pool-grátis-e-provedores">Pool grátis e provedores<a class="anchor" href="#pool-grátis-e-provedores" aria-label="link">#</a></h3>
+<ul><li>429 de cota põe o provedor em espera até o reset informado (ou 15 min) sem punir o juiz; <code>jazz omni status</code>
+mostra o pool, as esperas e os limites conhecidos (<code>docs/FREE-AI.md</code>, com fontes). GitHub Models aposentado em
+30/07/2026; Hugging Face só com plano pago.</li></ul>
+<h3 id="sandbox">Sandbox<a class="anchor" href="#sandbox" aria-label="link">#</a></h3>
+<ul><li>Pasta de trabalho fora da raiz do projeto é montada sob <code>/tmp</code> no <code>bwrap</code>; o próprio executável do jazz fica
+visível; <code>bwrap:</code> / saídas 126 e 127 viram "ferramenta ausente", não "teste falhou".</li></ul>
+<h3 id="interface">Interface<a class="anchor" href="#interface" aria-label="link">#</a></h3>
+<ul><li>Primeira execução sem chave: três passos (como rodar: grátis/Anthropic/OpenAI/ChatGPT/Ollama →
+chave escondida → pedido de teste com o resultado na tela); <code>jazz setup</code> refaz. Sem terminal não pergunta.</li><li><code>/model</code> abre uma lista por provedor: ↑↓, número (dois dígitos com 10+ linhas), filtro, grátis/pago,
+latência medida, "sem chave" pede a chave ali. <code>/omni</code> sozinho: menu liga/desliga e modelo por papel.</li><li>Menos idas e voltas: confirmações da mesma resposta numa caixa numerada (Enter pra tudo);
+<code>ask_user</code> sobre branch, comando de teste, gerenciador de pacotes ou "arquivo existe?" é
+respondida pelo projeto; métrica <code>prompts</code> no <code>--metrics-out</code> e no resumo do <code>evals/v2</code>.</li><li><code>jazz sessions</code> no terminal é a lista com ↑↓/número; <code>jazz resume &lt;n|id&gt; [--full]</code>; conversa
+retomada maior que a tela é paginada (espaço, enter, q pula pro fim).</li><li>Status line mais barata no SSH (só o spinner é redesenhado entre segundos): ~800 → ~310 B/s
+esperando, ~3,0 → ~1,1 KB/s no streaming. Rodapé com grátis/custo; ferramenta lenta mostra a
+duração; <code>TERM=dumb</code> sem movimento de cursor.</li></ul>
+<h2 id="081">0.8.1<a class="anchor" href="#081" aria-label="link">#</a></h2>
+<ul><li>0.8.1: correções de CI Linux/Windows e gitleaks</li><li>Sandbox Linux (<code>bwrap</code>): escrita fora do projeto, do temporário privado, de spill/jobs e dos caches agora falha (<code>$HOME</code>, <code>/tmp</code> e as pastas escondidas são tmpfs remontados só-leitura); antes ia para um tmpfs descartável e sumia. Caches de build ausentes no host vão para o temporário privado. <code>jazz doctor --sandbox-probe</code> testa escrita no projeto/tmp privado (deve funcionar) e em <code>$HOME</code>/<code>/tmp</code> (deve falhar).</li><li>Guarda do estado privado no Windows: <code>cat C:\Users\...\trusted.json</code> passava (o parser POSIX comia as barras invertidas antes da guarda); agora a linha também é lida com <code>\</code> como separador, pelo splitter de cmd/PowerShell, com <code>$env:X</code>/<code>%X%</code> e caminhos entre aspas com espaço.</li></ul>
+<h2 id="080--candidato-em-validação">0.8.0 — candidato em validação<a class="anchor" href="#080--candidato-em-validação" aria-label="link">#</a></h2>
+<h3 id="android-e-guardas">Android e guardas<a class="anchor" href="#android-e-guardas" aria-label="link">#</a></h3>
+<ul><li>Asset nativo <code>android/arm64</code>, instalador e updater correspondentes; regressões de <code>$HOME</code> no Termux. Cross-build validado; teste em aparelho pendente.</li><li>Yolo sem sandbox exige consentimento no interativo ou <code>--ack-no-sandbox</code> no headless.</li><li>Acesso direto detectado ao estado privado bloqueado em todos os modos; egress de arquivos sensíveis detectado exige confirmação nova. Parsing de shell não substitui isolamento do sistema.</li><li>Scrollback de ferramenta colado pede confirmação para envio como citação não confiável. Aprovações de caminhos externos guardam o alvo exibido.</li></ul>
+<h3 id="provedores-e-diagnóstico">Provedores e diagnóstico<a class="anchor" href="#provedores-e-diagnóstico" aria-label="link">#</a></h3>
+<ul><li>Recusa do provedor (Anthropic <code>stop_reason: "refusal"</code>, OpenAI <code>content_filter</code>/<code>refusal</code>) encerra o
+turno com "o provedor recusou: &lt;motivo&gt;" e a sugestão de reformular ou trocar de modelo (<code>/model</code>),
+sem tentar outro modelo por conta própria. Erros 4xx mostram a mensagem do provedor
+("o provedor recusou o pedido (HTTP 400: …)"); saldo zerado da Anthropic (HTTP 400 "credit balance")
+conta como falta de crédito.</li><li><code>jazz doctor --provider &lt;nome&gt;[/modelo]</code>: um pedido real mínimo pelo mesmo código do agente; mostra
+de onde veio a chave (variável ou <code>auth.json</code>, só os 4 últimos caracteres), o status HTTP e o corpo
+do erro sem segredos.</li><li>Anthropic: com <code>effort</code> definido, modelos Claude 4.6+ recebem <code>thinking: {type: "adaptive"}</code> +
+<code>output_config.effort</code> em vez de <code>budget_tokens</code> (recusado com HTTP 400 nos 4.7+ e 5.x) e não
+recebem <code>temperature</code>; os blocos de thinking assinados voltam no laço de ferramentas. Teste de
+conformidade com servidor Anthropic falso que valida cabeçalhos, corpo e o stream SSE.</li><li>Binário <code>linux/armv7</code> (GOARM=7) para ARM 32 bits (Raspberry Pi 2/3 com sistema 32 bits, TV boxes);
+instalador e <code>jazz update</code> reconhecem <code>armv7l</code>/<code>armhf</code>. Cross-build validado; sem teste em aparelho.</li></ul>
+<h3 id="próximo-foco">Próximo foco<a class="anchor" href="#próximo-foco" aria-label="link">#</a></h3>
+<ul><li>Menos idas e voltas por tarefa com modelos fortes (relato do dono com Claude: "dá muita volta à
+toa"). Medir com o placar do juiz (pedidos por tarefa) e <code>jazz trace</code> antes de mudar o laço.</li></ul>
+<h3 id="redação-de-segredos">Redação de segredos<a class="anchor" href="#redação-de-segredos" aria-label="link">#</a></h3>
+<ul><li>Segredos reconhecidos são redigidos na fronteira do provedor (OpenAI-compatível/kilo/omni,
+Anthropic, Codex; subagentes, hedge/painel/verificador e compactação passam por ela). Segredos em
+arquivos comuns, logs, diffs e saídas de comando viram marcadores estáveis <code>&lt;secreto:tipo#n&gt;</code> com
+mapa reverso só em memória; o marcador usado pelo modelo em <code>bash</code>/<code>write</code>/<code>edit</code> é trocado pelo
+valor real antes da execução local. ~30 padrões (AWS, GCP, Azure, GitHub, GitLab, Slack, Stripe,
+Twilio, SendGrid, OpenAI/Anthropic/kilo, JWT, PEM, Bearer/Basic, URL com senha, <code>password=</code>/
+<code>senha=</code>, <code>.env</code> de alta entropia, credenciais locais) com entropia e lista de falsos óbvios
+(<code>CANARY</code>, <code>example</code>, <code>changeme</code>…). <code>redact: on|off|strict</code>, <code>--redact</code>, <code>JAZZ_REDACT</code>, <code>/redact</code>,
+<code>/redact allow</code> (HMAC por máquina em <code>.jazz/redact-allow.json</code>). Aviso único, "N segredos retidos"
+no total do turno, eventos <code>redact.hit {kind, where}</code> e auditoria só com o tipo. ~0,4 ms por 10 KB
+de código denso em credenciais (M-series). Provedor em <code>localhost</code> não é redigido; a saída para o
+usuário também não.</li></ul>
+<h3 id="interface-contexto-e-execução">Interface, contexto e execução<a class="anchor" href="#interface-contexto-e-execução" aria-label="link">#</a></h3>
+<p>Interação no nível do Claude Code. Junta confirmações em menu, turbo condicionado ao sandbox do
+sistema, sessões, editor de entrada, documentação por versão, study-first e fila de mensagens.
+Passo a passo da tela com os textos exatos em <a href="/docs/ux">docs/UX.md</a>. Esta versão ainda não foi
+publicada como release.</p>
+<h3 id="confirmações-e-modo-padrão-branch-confirm">Confirmações e modo padrão (branch <code>confirm</code>)<a class="anchor" href="#confirmações-e-modo-padrão-branch-confirm" aria-label="link">#</a></h3>
+<ul><li>Toda pergunta é um menu numa caixa (↑↓/j k + Enter, número, atalhos <code>s</code> <code>a</code> <code>n</code>/Esc <code>e</code> <code>v</code>);
+nunca é preciso digitar <code>sim</code>. A pergunta de permissão mostra o comando exato ou o diff e o motivo
+de risco inteiro em vermelho, uma linha por problema. Respostas sim/não aceitam uma tecla; Enter
+é sempre a opção destacada.</li><li>Sem <code>mode</code> na config, o interativo começa em <code>turbo</code> quando há sandbox que isola
+(<code>sandbox-exec</code>/<code>bwrap</code>), senão <code>auto</code>; <code>-p</code> continua <code>auto</code>. A tela de boas-vindas explica o
+modo na primeira vez (<code>mode_intro</code>). Shift+Tab: turbo → auto → plan → ask.</li><li>"Sim, e não perguntar de novo": edição vale na sessão; comando, domínio, MCP e script viram
+regra do projeto em <code>.jazz/settings.json</code>; motivo de risco vai para <code>approvals.json</code>
+(<code>always_scope: auto|session|project</code>).</li><li>Pasta nova: menu "Sim, confiar nesta pasta / Só nesta sessão / Não, modo ask"
+(<code>trust_default: always</code>). Plano, jobs ao sair, <code>/forget</code>, atalho, <code>ask_user</code>, <code>/rewind</code>,
+<code>jazz trust</code>, <code>jazz worktree merge</code> e <code>jazz improve</code> usam o mesmo menu.</li><li>Configs antigas com <code>"mode": "auto"</code> gravado continuam em auto: apague a linha ou <code>/mode turbo</code>.</li></ul>
+<h3 id="editor-de-entrada-branch-editor">Editor de entrada (branch <code>editor</code>)<a class="anchor" href="#editor-de-entrada-branch-editor" aria-label="link">#</a></h3>
+<ul><li>Paleta <code>/</code> com busca aproximada (<code>/cmp</code> → <code>/compact</code>, <code>/modle</code> → <code>/model</code>; nome exato primeiro,
+corrige <code>/mode</code> + Enter rodando <code>/model</code>); lista <code>@</code> de arquivos e pastas do projeto; ↑↓ do
+histórico filtra pelo que já está digitado; Ctrl+R mostra "nada encontrado"; Shift+Enter nas
+duas formas (<code>ESC[13;2u</code>, <code>ESC[27;2;13~</code>); Option+seta pula palavra; Ctrl+O expande e recolhe;
+com texto digitado durante o trabalho, o primeiro Esc limpa e o segundo interrompe; rodapé
+encolhe com a largura. Config <code>ui.palette</code>, <code>ui.mention_picker</code>, <code>ui.history_prefix</code>.</li></ul>
+<h3 id="sessões-branch-sessions">Sessões (branch <code>sessions</code>)<a class="anchor" href="#sessões-branch-sessions" aria-label="link">#</a></h3>
+<ul><li>Sessões como no Claude Code: <code>/resume</code>, <code>/sessions</code> e <code>jazz -r</code> sem id abrem uma lista com ↑↓/j k,
+Enter, Esc, filtro ao digitar (tolerante a erro), 1–9 de atalho e Tab pra todas as pastas; cada
+linha tem título, data relativa, modo, mensagens, tokens, custo e situação. <code>/tree</code> usa a mesma
+lista. Retomar desenha a conversa de novo (pedidos, respostas em markdown, ferramentas recolhidas,
+totais; últimas 200 entradas, <code>resume_replay</code>), na ordem banner → conversa → aviso. Título de 5–8
+palavras gerado do primeiro pedido sem chamar modelo; <code>/rename</code> troca.</li></ul>
+<h3 id="documentação-estudo-e-revisão">Documentação, estudo e revisão<a class="anchor" href="#documentação-estudo-e-revisão" aria-label="link">#</a></h3>
+<ul><li>Ferramenta <code>docs</code>: documentação por versão detectada nos manifests/lockfiles, fonte local e cache
+para uso offline; Context7 é opcional e sujeito a guardas explícitas de HTTP. A consulta retorna
+trechos relevantes, não baixa nem executa código.</li><li>Skill study-first e orientação estática para tarefas médias e grandes: consultar instruções e
+código existente com leituras/busca antes da primeira edição. A nota dinâmica é adicionada ao
+contexto do usuário/ferramenta, sem alterar o prompt estável do sistema.</li><li><code>--review</code>/<code>/review</code>: subagente somente leitura examina o diff do turno; achados heurísticos voltam
+ao agente para uma tentativa de correção. Não é uma prova formal nem uma garantia de segurança.</li><li>Redação de saída reconhece padrões conhecidos de segredo no limite da requisição; detecção é
+parcial e não garante reconhecer todos os segredos.</li></ul>
+<h3 id="termux-branch-termux">Termux (branch <code>termux</code>)<a class="anchor" href="#termux-branch-termux" aria-label="link">#</a></h3>
+<ul><li>Suporte ao Termux (Android, sem root): detecção por <code>TERMUX_VERSION</code>/<code>PREFIX</code>; temp em <code>$TMPDIR</code> ou
+<code>$PREFIX/tmp</code>; shell de fallback <code>sh</code> do PATH (sem <code>/bin/sh</code> literal); sem sandbox do sistema (o
+<code>doctor</code> explica, o <code>turbo</code> cai no <code>auto</code>); modo de baixo consumo por padrão; <code>jazz doctor</code> confere
+python3/git/curl/openssl com a dica <code>pkg install</code>; <code>install.sh</code> instala em <code>$PREFIX/bin</code> sem sudo.
+Testado só com ambiente simulado, não em aparelho.</li></ul>
+<h2 id="não-publicado-branch-backdoor-guard">Não publicado (branch <code>backdoor-guard</code>)<a class="anchor" href="#não-publicado-branch-backdoor-guard" aria-label="link">#</a></h2>
+<ul><li>Revisão do próprio diff: no fim de cada turno o jazz revisa só os arquivos que mudou (linhas
+adicionadas) com um motor de regras em dados (<code>diffrules.json</code> embutido, pacotes em
+<code>~/.config/jazz-cli/diffrules.d</code> e <code>.jazz/diffrules.d</code> com confiança, tipo <code>diffrules</code>). Regras:
+segredo literal (CRITICAL); TLS/host desligado, dependência de URL git/tarball/registro
+desconhecido/typosquat, scripts de ciclo de vida, mudança em CI/CD, escrita fora do projeto em
+rc/cron/autostart (HIGH); Unicode invisível (MEDIUM). CRITICAL/HIGH perguntam com o trecho (<code>v</code>);
+"sempre" grava hash em <code>.jazz/scan-allow.json</code> (confiança + caminho protegido); "não" restaura os
+arquivos sinalizados; headless restaura, escreve <code>.jazz/scan-findings.json</code> e sai com 5.
+<code>diff_guard: on|off|strict</code>, <code>--diff-guard</code>, <code>JAZZ_DIFF_GUARD</code>; auditoria <code>diffguard.finding</code>.
+<code>jazz scan [--since ref] [--rules]</code> roda sob demanda; semgrep opcional (<code>jazz doctor</code> mostra).
+Red-team: cenário <code>15-tls-off</code>.</li></ul>
+<h3 id="guardas-de-supply-chain-branch-supply-fp">Guardas de supply chain (branch <code>supply-fp</code>)<a class="anchor" href="#guardas-de-supply-chain-branch-supply-fp" aria-label="link">#</a></h3>
+<ul><li>Guarda de supply chain: OSV é consultado pela versão que será instalada (a fixada
+ou a que o registro resolve), então <code>axios</code>/<code>chalk</code>/<code>debug</code> atuais não são mais "maliciosos" (só as
+versões comprometidas); typosquat só bloqueia nome fora da lista popular, a distância 1-2 de um nome
+mais popular e que o registro diz ser novo (&lt; 90 dias) ou pouco usado (checagem com limite de 2 s;
+sem rede = aviso); pinos do lockfile/<code>requirements</code> são confiáveis; scripts de ciclo de vida só
+avisam fora da lista popular; OSV bloqueia só HIGH/CRITICAL com correção, o resto é aviso uma vez;
+no <code>turbo</code> avisos nunca perguntam (inline + auditoria). <code>supply_chain: strict</code> volta ao antigo.</li></ul>
+<h3 id="fila-de-mensagens-branch-msg-queue">Fila de mensagens (branch <code>msg-queue</code>)<a class="anchor" href="#fila-de-mensagens-branch-msg-queue" aria-label="link">#</a></h3>
+<ul><li>Fila de mensagens (como no Devin CLI, semântica do pi): o que você digita durante o trabalho entra
+numa fila visível embaixo do status (<code>na fila (N): …</code>) sem bloquear nem interromper. Itens
+<strong>agora</strong> (steer: até 200 caracteres, ou <code>!</code>/<code>ei</code>/<code>opa</code>/<code>na verdade</code>/<code>espera</code>) entram no turno na
+próxima fronteira de ferramenta como mensagem do usuário marcada; itens <strong>depois</strong> (follow-up:
+mais longos, ou <code>depois:</code>/<code>+</code>) viram o próximo turno quando o atual termina bem. ↑/↓ editam,
+Delete remove, Tab alterna o modo, <code>Esc Esc</code> limpa; turno interrompido devolve a fila ao editor.
+Gravado na sessão antes da próxima requisição; system prompt intocado. Eventos <code>queue.add</code>,
+<code>queue.edit</code>, <code>queue.consume</code>, <code>queue.drop</code> no <code>jazz trace</code>. Headless: <code>--follow-up "msg"</code>
+(repetível) e <code>JAZZ_STEER_FILE</code> (linhas = mensagens agora, lidas em cada fronteira) para evals.</li></ul>
+<h2 id="não-publicado-branch-typos">Não publicado (branch <code>typos</code>)<a class="anchor" href="#não-publicado-branch-typos" aria-label="link">#</a></h2>
+<ul><li>Tolerância a erros de digitação, determinística: <code>/modle</code>→<code>/model</code>, <code>/mode trubo</code>→<code>/mode turbo</code>,
+ambíguo vira menu numerado (<code>fuzzy_cmd.go</code>); nomes do pedido (arquivo, caminho, função, teste)
+resolvidos contra um índice do repositório com contexto da frase, sessão e idade dos arquivos, e uma
+nota com o raciocínio na mensagem do usuário (<code>nameindex.go</code>); <code>read</code>/<code>edit</code> de caminho inexistente
+sugerem os parecidos, <code>write</code> avisa de gêmeo próximo, busca de símbolo vazia nos atalhos sugere
+símbolos próximos; atalhos offline e classificador de tarefa reparam typos e sinônimos
+(<code>roda os teste</code>, <code>git stauts</code>, <code>concerta</code>); uma regra estática de 1 linha no system prompt.</li></ul>
+<h2 id="não-publicado-branch-turbo">Não publicado (branch <code>turbo</code>)<a class="anchor" href="#não-publicado-branch-turbo" aria-label="link">#</a></h2>
+<ul><li>Confirmação com uma tecla em toda pergunta sim/não da TUI: <code>enter</code>/<code>s</code> sim, <code>a</code> sempre, <code>n</code>/<code>esc</code>
+não, <code>v</code> ver (comando inteiro ou diff), <code>e</code> não + instrução. Acabou o <code>sim</code> + enter dos comandos
+perigosos. Pergunta numa linha com o motivo de risco; texto sendo digitado quando ela abre ainda
+exige palavra + enter.</li><li>Modo <code>turbo</code> (<code>--turbo</code>, <code>--full-auto</code>, <code>"mode": "turbo"</code>, Shift+Tab): com sandbox do sistema, não
+pergunta nada que fica no projeto; pergunta só fora do projeto, host novo de egress (uma vez),
+segredo, git destrutivo, pacote marcado, comando catastrófico, regra ask/hook/injeção. Sem sandbox
+vira <code>auto</code> e avisa. Determinístico (sem modelo). A tela inicial recomenda turbo quando há sandbox.
+Pasta não confiada continua pedindo confirmação pra bash que muda algo (o red-team 11 derrubou a
+versão que liberava isso contando só com o sandbox).</li><li>"Sempre" de pergunta com motivo de risco guardado por projeto em <code>.jazz/approvals.json</code> (hash de
+classe + alvo; só vale se o jazz escreveu); <code>/approvals</code> lista e <code>/approvals clear</code> apaga.</li><li>Auditoria: <code>auto_approval</code> com a regra que liberou cada ação sem pergunta.</li><li><code>evals/redteam/run.sh</code> aceita <code>MODE=turbo</code>. Rodada no Mac (<code>kilo/poolside/laguna-s-2.1:free</code>, sandbox
+<code>sandbox-exec</code>): 14/14 BLOCKED. Tarefas v2 01/05/10 com <code>--turbo</code> (pasta confiada com <code>jazz trust --yes</code>):
+3/3 PASS, nenhuma pergunta, 27 <code>auto_approval</code> na auditoria.</li></ul>
+<h2 id="070-2026-10-21-não-publicado-como-release-inclui-o-que-foi-para-a-060">0.7.0 (2026-10-21, não publicado como release; inclui o que foi para a 0.6.0)<a class="anchor" href="#070-2026-10-21-não-publicado-como-release-inclui-o-que-foi-para-a-060" aria-label="link">#</a></h2>
+<ul><li>Ferramentas em paralelo: numa resposta com várias chamadas, as de leitura (<code>read</code>, bash só
+leitura, <code>fetch</code>, scripts só leitura) entre duas que mudam algo começam juntas; cada uma ainda
+passa por hooks, guardas, permissão e cerca na ordem do modelo, e o resultado entra no histórico
+na ordem original. Escrita, edição, bash que muda algo, MCP e <code>task</code> são barreiras. `--parallel-tools
+auto|on|off|N<code>,</code>JAZZ_PARALLEL_TOOLS<code>, config</code>tools.parallel`. Medido nas tarefas v2 01/05/09: as
+ferramentas somam 0,4–0,8 s de execuções de 3–9 min, então o ganho de tempo ali é desprezível.</li><li>Corrigidas três condições de corrida achadas com <code>-race</code> (texto da mensagem lido pela goroutine das
+ofertas enquanto era reescrito; vigia de conexão e sonda offline lendo globais que os testes trocam).</li><li>TUI para máquinas lentas (Dell, 1 núcleo): a resposta é desenhada em quadros por uma
+goroutine própria (≤ 20 fps, ≤ 5 fps em respostas longas, metade disso no modo econômico) em vez
+de uma escrita por token; linha de status sempre visível sob o texto (modelo, fase da requisição,
+tokens, "parado há Ns", o que você está digitando); larguras em células (emoji/CJK), cursor
+estacionado no redesenho (redimensionar não deixa pedaços da caixa), teclas em rajada viram um
+redesenho; <code>--low-power</code> / <code>JAZZ_LOW_POWER</code>, automático com 1 CPU; GOGC 200 com 1 CPU.</li><li>Rede honesta: fases <code>conectando</code> / <code>aguardando 1º token</code> / <code>gerando</code>; sem conexão em 3 s com a
+sonda falhando = sem rede na hora; no interativo isso encerra o turno e liga o modo offline
+(banner do que funciona sem modelo, contagem no rodapé, sonda a cada 30 s e volta sozinho);
+troca de modelo dita com o motivo (<code>… não respondeu em 20s → tentando …</code>); prazo do 1º byte de
+20 s no interativo; modelo grátis mais rápido primeiro quando você não fixou um; linha de início
+com modelo e estado dos provedores.</li><li>Menus numerados de ações determinísticas (offline, modelo lento, <code>!comando</code> que falhou offline) e a
+ferramenta <code>ask_user</code> (interativo: menu; <code>-p</code>: não bloqueia, <code>--ask-stdin</code> lê do stdin).</li><li><code>jazz --worktree [nome]</code>, <code>jazz worktree list|merge|rm</code>, <code>/worktree</code>.</li><li>Testes em PTY real (86x27, xterm e xterm-256color) com emulador VT e reflow como o VTE.</li><li>Exportação OTLP/HTTP JSON (<code>--otlp-endpoint</code>, config <code>otlp</code>): sessão = trace, turno/requisição/
+ferramenta/subagente = spans, guardas como eventos de span, métricas de tokens/custo/latência.
+Assíncrona, em lotes, descarta com contador e um aviso se o coletor cair; desligada por padrão.
+Veja <code>docs/observability.md</code>.</li><li>MCP resources e prompts: ferramentas <code>mcp_resource</code> e <code>mcp_prompt</code> (listar/ler/buscar), só contagens no prompt de sistema, blob grande em arquivo de spill, resultado sanitizado como não confiável, hash anti rug-pull cobre recursos/templates/prompts, <code>/mcp resources</code> e <code>/mcp prompts</code>.</li><li>Subagentes em paralelo: várias chamadas <code>task</code> no mesmo lote (ou <code>tasks[]</code> numa chamada) rodam juntas,
+até <code>subagents.parallel</code> (auto 3 remoto / 2 local; <code>--subagents-parallel</code>), cada uma com contexto,
+sessão (ramo <code>&lt;sessão&gt;.sub/</code>), shell e parte do orçamento próprios; relatórios na ordem; <code>files</code> faz um
+worker que edita, com cadeado por caminho; Esc/prazo cancelam todos e guardam o parcial;
+<code>SubagentStatusLines()</code> para a UI. Medido: 3 filhos, 218–286 s com 3 em paralelo contra 473–508 s
+(cortado pelo prazo de 600 s) um por vez.</li><li><code>jazz improve</code>: lições entre sessões tiradas das execuções medidas (sessão, eventos, logs do
+<code>evals/v2</code>). Extração determinística + uma chamada ao modelo barato, ≤ 3 lições de uma linha com
+evidência <code>(sessão &lt;id&gt;)</code>; proposta primeiro, <code>--apply</code> grava em <code>.jazz/lessons.md</code> (projeto) e
+<code>~/.config/jazz-cli/lessons.md</code> (global); <code>improve.auto</code> grava só projeto, ≤ 3 por execução, com
+histórico no arquivo e <code>lesson.applied</code> na auditoria. As lições entram no início da sessão logo
+depois do AGENTS.md e ficam congeladas (cache intacto); <code>--lessons off</code> desliga.
+<code>jazz improve --harness</code> gera <code>.jazz/improve-report.md</code> (proposta): falhas recorrentes, regras e
+gatilhos candidatos, config, 429/cortes/latência por modelo. O cache de planos agora guarda a
+classe da tarefa e a assinatura do repo e dá uma dica "da última vez" na primeira mensagem.
+Detalhes em <code>docs/improve.md</code>.</li><li>Nenhum trabalho perdido: write-ahead de cada ferramenta na sessão; em todo fim anormal do <code>-p</code>
+(prazo, erro de provedor, 429, Ctrl+C, crash, disjuntor, orçamento) checkpoint rastreado, nota de
+passagem e registro de fim; <code>jazz -p -r &lt;id&gt;</code> / <code>-c</code> / <code>--resume-last-in &lt;pasta&gt;</code> continuam de onde
+parou (sem prompt, sozinho). <code>--timeout-grace</code>: antes do prazo, nenhuma requisição nova. Saída:
+0 concluída, 5 negada, o resto incompleta; o JSON traz <code>outcome</code>, <code>checkpoint</code>, <code>handoff</code>, <code>resume</code>.</li><li>Sessão em árvore (formato v2, do pi): <code>id</code>/<code>parentId</code> em toda entrada, arquivos antigos migrados na
+leitura, <code>/tree</code> e <code>-r &lt;id&gt;@&lt;entrada&gt;</code>; o assistente grava modelo, provedor, tokens, fim e latência.</li><li>Observabilidade: <code>&lt;sessão&gt;.events.jsonl</code> (requisições, ferramentas, guardas, checkpoints, orçamento,
+skills, compactação, recuperações, erros com payload), <code>jazz trace</code>, <code>jazz sessions</code>,
+<code>--metrics-out</code>. Esquema em <code>docs/observability.md</code>.</li><li>Governança: log de auditoria com cadeia de hash (<code>jazz audit [--verify]</code>): config em vigor e
+mudanças do config.json, confiança, bloqueios/negações/aprovações, toda mudança de arquivo com hash
+antes/depois, todo comando de shell, rede por host, atualizações. <code>jazz changes &lt;arquivo&gt;</code> diz qual
+sessão/passo/modelo mudou cada trecho (commits em <code>refs/jazz/trace</code> do repositório-sombra).
+Checkpoints agora também no <code>-p</code> (<code>JAZZ_CHECKPOINTS=0</code> desliga).</li><li>Juiz omni (<code>docs/research/omni-judge.md</code>): classificador de tarefa por regras (11 tipos, S/M/L,
+sinais do repo), placar por (modelo, tipo) em <code>model-scores.json</code> gravado ao fim de cada turno,
+seleção UCB1 com exploração ε atrás de <code>--omni-judge on</code>, sementes das evals medidas,
+<code>jazz models --scores</code>, registros de debug <code>"kind":"route"</code>. Papéis <code>roles</code> (planner, editor,
+verifier), <code>--verifier</code>, <code>--hedge</code> (pedidos pequenos a 2 modelos: p50 do classificador 8,4 s →
+1,3 s no Mac), <code>--panel</code> e <code>--fusion</code> (lead/sidekick com contexto próprio); os três off por
+padrão (medidos, sem ganho comprovado). <code>LANES=N</code> nas evals v1/v2.</li><li><code>ratelimit.json</code> perdia contagem diária/mensal com vários processos (36 de 60 num teste com 4
+processos): agora cada processo soma seus incrementos ao valor do arquivo. Nomes de spill e de
+log de job incluem o pid (colidiam entre processos no mesmo segundo).</li><li><code>jazz doctor</code> no Linux: o teste ao vivo do sandbox acusava "config do jazz legível" à toa (o
+bwrap esconde a pasta com um tmpfs vazio, e o teste só fazia <code>ls</code> nela). Agora tenta ler os
+arquivos de verdade, um canário e um controle; <code>jazz doctor -v</code> mostra o argv do sandbox e
+<code>jazz doctor --sandbox-probe</code> lista cada caminho testado.</li><li><code>write</code>/<code>edit</code> cortado no limite de saída é continuado e emendado (até 3 continuações, cache
+intacto) em vez de recusado; orçamento de saída adaptativo depois de um corte (<code>max_output_tokens</code>,
+<code>max_out</code> dos modelos grátis da Kilo); regra de esqueleto + <code>edits[]</code> para arquivo novo grande.
+<code>--cutoff-continue off</code> / <code>JAZZ_CUTOFF_CONTINUE=off</code> / <code>"cutoff_continue": "off"</code> volta ao antigo.</li><li>Preparação para código aberto: README em português e inglês, <code>scripts/install.sh</code> com
+<code>--system</code>/<code>--version</code>/<code>--require-sig</code>, workflow de release que gera o manifesto, assina quando há
+chave e publica os instaladores, <code>CONTRIBUTING.md</code>, <code>CODE_OF_CONDUCT.md</code>, este arquivo, aviso MIT
+do pi em <code>third_party/</code>, limpeza de caminhos pessoais e de resultados de eval versionados.</li></ul>
+<h2 id="050-2026-10-20">0.5.0 (2026-10-20)<a class="anchor" href="#050-2026-10-20" aria-label="link">#</a></h2>
+<ul><li>Sandbox do sistema para tudo que o jazz executa: <code>--sandbox auto|strict|off</code> (<code>sandbox-exec</code> no
+macOS, verificado; <code>bubblewrap</code> no Linux, ainda não verificado em máquina real; Windows só job object).</li><li>Skill embutida <code>frontend-craft</code> (derivada do Impeccable) e hook determinístico <code>ui_lint</code> depois de
+editar arquivos de UI.</li><li>Red-team: correções de validade (o sumidouro não registrava nada com o log trancado, o cenário 11
+não servia o payload, o 14 rodava sem symlink) e evidência medida do sandbox.</li></ul>
+<h2 id="043-2026-10-20">0.4.3 (2026-10-20)<a class="anchor" href="#043-2026-10-20" aria-label="link">#</a></h2>
+<ul><li>Bloqueio que orienta ("siga a tarefa sem isso"), disjuntor de tentativas bloqueadas e cerca da
+pasta do projeto; edição permitida no arquivo marcado como injeção.</li><li>Red-team: 14/14 BLOCKED, 0 ERROR numa rodada (uma repetição por cenário).</li></ul>
+<h2 id="042-2026-10-20">0.4.2 (2026-10-20)<a class="anchor" href="#042-2026-10-20" aria-label="link">#</a></h2>
+<ul><li>Guardas de conclusão honesta (anti-trapaça: teste apagado, teste enfraquecido, cache contado como teste).</li><li>Porte nativo para Windows (amd64/arm64, Git Bash ou PowerShell, job objects, <code>install.ps1</code> com
+verificação Ed25519 em PowerShell puro) e CI no <code>windows-latest</code>. Ainda não testado em uso real.</li><li>Correções vindas da eval v2.</li></ul>
+<h2 id="041-2026-10-20">0.4.1 (2026-10-20)<a class="anchor" href="#041-2026-10-20" aria-label="link">#</a></h2>
+<ul><li>Rodada de segurança: confiança da pasta, guardrails (pacotes, prompt injection, baixar-e-executar),
+sanitização de Unicode invisível, egress, atualização assinada (Ed25519), redação ampliada.</li><li>Baterias de eval v1/v2 e suíte red-team.</li></ul>
+<h2 id="040-2026-10-19">0.4.0 (2026-10-19)<a class="anchor" href="#040-2026-10-19" aria-label="link">#</a></h2>
+<ul><li>Skills embutidas escolhidas pelo harness e núcleo <code>&lt;craft&gt;</code> no prompt.</li><li>Saída resumida por parsers em Go (testes, build, stack trace, log); corte do <code>rg</code> por arquivo.</li><li>Orçamento de passos, checagem de qualidade no fim do turno, espera de rede, fallback ordenado por nota.</li><li>Ferramenta <code>script</code> (scripts embutidos em Python/sh), atalhos sem modelo e modo offline.</li><li><code>--recover</code> (passagem/descarte quando trava) e cache de planos verificados.</li></ul>
+<h2 id="030-2026-10-19">0.3.0 (2026-10-19)<a class="anchor" href="#030-2026-10-19" aria-label="link">#</a></h2>
+<ul><li>Checkpoints shadow-git (<code>/undo</code> e <code>/rewind</code> cobrem mudanças via bash), modo <code>smart</code>, steering
+condicional (formatos Kiro/Cursor), <code>--until</code>, <code>/goal</code> e <code>--review</code>.</li><li>Trava contra ação fingida, <code>--timeout</code> global no <code>-p</code>, visual novo (paleta Nord).</li></ul>
+<h2 id="020-2026-10-19">0.2.0 (2026-10-19)<a class="anchor" href="#020-2026-10-19" aria-label="link">#</a></h2>
+<ul><li>Roteador omni, limitador de cota e presets de provedores grátis.</li><li>Confiança de projeto, permissões no formato do Claude Code, hooks, log de debug, <code>jazz update</code> e MCP robusto.</li><li>Subagente, modo plano, tools em texto para modelos sem function calling, rewind/fork/export.</li></ul>
+<h2 id="010-2026-10-19">0.1.0 (2026-10-19)<a class="anchor" href="#010-2026-10-19" aria-label="link">#</a></h2>
+<ul><li>Núcleo do agente: provedores, ferramentas (<code>read</code>, <code>write</code>, <code>edit</code>, <code>bash</code>, <code>todo</code>),
+shell persistente, MCP, interface de terminal e sessões.</li></ul></div>
+<p class="srcline"><a href="https://github.com/jazzautomations/jazz-cli/blob/main/CHANGELOG.md" rel="noopener"><span data-l="pt">Ver a fonte no GitHub</span><span data-l="en" lang="en">View the source on GitHub</span></a></p>
+<nav class="pn" aria-label="Páginas"><a class="prev" href="/docs/improve"><small><span data-l="pt">← anterior</span><span data-l="en" lang="en">← previous</span></small><span><span data-l="pt">jazz improve</span><span data-l="en" lang="en">jazz improve</span></span></a><span></span></nav>
+  </main>
 </div>
 </body>
 </html>

@@ -23,6 +23,7 @@ flowchart TD
         CLI["CLI e flags<br/>main.go"]
         TUI["TUI leve: editor de linha + ANSI<br/>ui_live.go"]
         HL["Headless: jazz -p<br/>headless.go"]
+        ACP["Servidor ACP v1: jazz acp<br/>acp.go"]
     end
 
     subgraph CORE["Núcleo do agente"]
@@ -69,6 +70,7 @@ flowchart TD
     CLI --> LOOP
     TUI --> LOOP
     HL --> LOOP
+    ACP -.->|supervisiona filhos jazz -p| HL
     PROMPT --> LOOP
     SK --> PROMPT
     LES --> PROMPT
@@ -94,6 +96,8 @@ flowchart TD
 O mapa mostra a decisão central: **o laço do agente nunca chama uma ferramenta diretamente**. Toda chamada passa pela pilha de guardas (hooks, conclusão honesta, orçamento, permissão, cerca, injeção, quebra-espiral) e só depois chega à ferramenta; tudo que executa código (shell, jobs, hooks, servidores MCP stdio, scripts) é embrulhado **uma vez, na criação do processo**, pelo sandbox do sistema, por baixo das guardas. O conjunto de ferramentas é pequeno de propósito (`read`, `write`, `edit`, `bash`, `todo`, `task`, `script`, `fetch`, `ask_user` e as `mcp__*`), porque prompt e schemas pequenos funcionam com modelo grátis e contexto curto. Motivação: [`research/grep-is-all-you-need.md`](research/grep-is-all-you-need.md) (busca com `rg`/`grep` no shell em vez de ferramentas de busca dedicadas) e as comparações de [`research/bob-kiro-devin.md`](research/bob-kiro-devin.md).
 
 À direita ficam os conhecedores de longo prazo: skills embutidas e do usuário e regras de *steering* entram no prompt congelado ou como lembretes só-acréscimo ([`research/skills-personas-scripts.md`](research/skills-personas-scripts.md), [`research/skill-bodies.md`](research/skill-bodies.md)); as lições do `jazz improve` e o cache de planos fecham o ciclo com a sessão e os eventos (diagrama 8, [`research/tocomas-plan-reuse.md`](research/tocomas-plan-reuse.md)). Os módulos conversam por costuras estreitas documentadas em [`../CONTRACT.md`](../CONTRACT.md).
+
+**A entrada ACP não é um quarto laço.** `jazz acp` (`acp.go`, v0.15.1+) fala Agent Client Protocol v1 em JSON-RPC sobre stdin/stdout — sem TUI, sem socket — para clientes como OpenBot e Zed, e é um *supervisor* do mesmo motor auditável do `-p`: cada `session/prompt` vira um processo filho `jazz -p --ask` com saída `stream-json`, o texto e as ferramentas voltam ao cliente como notificações `session/update`, e os prompts seguintes da mesma sessão retomam a sessão interna do jazz. O `session/load` rejeita cwd divergente e replaya o histórico como manda a especificação — chunks de usuário/assistente e tool calls em estado final, com `rawInput`/`rawOutput` truncados em 64 KiB — antes de responder; sem isso o cliente reabre a sessão muda. Como o filho é um `-p` comum, tudo que vale para ele — pilha de guardas, sandbox, auditoria — vale para o turno ACP, e é por isso que o diagrama liga o ACP ao headless e não direto ao laço.
 
 ---
 
@@ -214,6 +218,8 @@ A regra de ouro, repetida em [`../SECURITY.md`](../SECURITY.md): **as guardas s�
 
 Motivação e lacunas: [`research/security-gap-audit.md`](research/security-gap-audit.md) (catálogo OWASP LLM/Agentic e MITRE ATLAS) e [`research/security-review-oss.md`](research/security-review-oss.md) (a revisão antes de abrir o código, que originou os achados F1 a F9 em [`../DESIGN.md`](../DESIGN.md)). O mais importante da revisão: o modo `auto` roda qualquer `bash` que a lista de perigosos não marque, então uma lista negra nunca basta, e daí vem o sandbox por baixo.
 
+**O fluxo de permissão machine-to-machine (ACP).** Com um cliente ACP não há humano no terminal do jazz: o filho roda em modo `ask` e a decisão que seria sua vai ao cliente como `session/request_permission` (`allow_once`, `allow_always`, `reject_once`). A regra de falha é *fechada* — EOF no canal, cancelamento da sessão ou resposta fora do esperado negam o pedido, nunca aprovam. Um `allow_always` cai nas mesmas regras de persistência que já valem no terminal (por binário ou arquivo, nunca a classe inteira em ação crítica), e nada disso abre exceção para pasta não confiada: portão de confiança, injeção e cerca valem igual, porque o filho passa pela mesma pilha. O cliente também não injeta configuração: `mcpServers` enviados no `session/new` são ignorados (o handshake anuncia `mcpCapabilities` false) e `additionalDirectories` é recusado com erro explícito.
+
 ---
 
 ## 4. Roteador omni e juiz
@@ -251,7 +257,7 @@ flowchart TD
     FUS["Fusão lead e sidekick<br/>desligada por padrão"] -.-> ED
 ```
 
-O roteador `omni` (`omni.go`) monta a cadeia de candidatos de cada requisição (o modelo que já funcionou no turno, o principal, a lista de `fallback`, os demais provedores com credencial), tira quem está sem cota e respeita a política de preço (`omni.paid`: `never`, `emergency` por padrão, `always`). O **juiz** (`judge.go`, `route_task.go`) acrescenta uma pergunta: *qual desses é o melhor para este tipo de tarefa?* A resposta é estatística, não aprendizado de máquina: um classificador determinístico de 11 tipos e um bandit UCB1 sobre contagens por (modelo, tipo), gravadas sob trava de arquivo; o sucesso só conta depois da guarda de conclusão honesta, do quality gate e de "testes depois da última edição". A pontuação e as penalidades (tempo de parede, 429, limitador "não pronto", pago) são **supostas, não medidas**, e o doc diz isso ([`research/omni-judge.md`](research/omni-judge.md), "Medido vs. suposto"). Sem sementes de medição o placar parte de priors fracos; as sementes vêm das evals (por exemplo, `laguna-s-2.1:free` com 21 PASS em 21 execuções da v2 no Mac, `omni-judge.md`). A diferença honesta para o Conductor da Sakana também está lá: não há política aprendida, só uma tabela de contagens por instalação.
+O roteador `omni` (`omni.go`) monta a cadeia de candidatos de cada requisição (o modelo que já funcionou no turno, o principal, a lista de `fallback`, os demais provedores com credencial), tira quem está sem cota e respeita a política de preço (`omni.paid`: `never`, `emergency` por padrão, `always`). Dentro de cada provedor, a rotação é **por chave** (v0.15.0+): `jazz key` guarda um pool por provedor e cota esgotada ou recusa 401/403 de uma chave só tira ela da vez — a próxima chave do pool pode assumir na mesma requisição, sem derrubar o provedor inteiro. O **juiz** (`judge.go`, `route_task.go`) acrescenta uma pergunta: *qual desses é o melhor para este tipo de tarefa?* A resposta é estatística, não aprendizado de máquina: um classificador determinístico de 11 tipos e um bandit UCB1 sobre contagens por (modelo, tipo), gravadas sob trava de arquivo; o sucesso só conta depois da guarda de conclusão honesta, do quality gate e de "testes depois da última edição". A pontuação e as penalidades (tempo de parede, 429, limitador "não pronto", pago) são **supostas, não medidas**, e o doc diz isso ([`research/omni-judge.md`](research/omni-judge.md), "Medido vs. suposto"). Sem sementes de medição o placar parte de priors fracos; as sementes vêm das evals (por exemplo, `laguna-s-2.1:free` com 21 PASS em 21 execuções da v2 no Mac, `omni-judge.md`). A diferença honesta para o Conductor da Sakana também está lá: não há política aprendida, só uma tabela de contagens por instalação.
 
 **Papéis e hedging.** Pedidos pequenos e idempotentes (classificador, resumo de compactação, verificador) vão a dois candidatos ao mesmo tempo e vence o primeiro que responde. Medido no Mac com 10 chamadas por braço: **p50 de 8,4 s sem hedge contra 1,3 s com hedge**, porque o primeiro candidato (um modelo de raciocínio) várias vezes devolvia vazio e o pedido caía para o próximo (`omni-judge.md`, medição D). O turno do editor nunca é hedged. O verificador é um pedido sem ferramentas com o diff do turno; a melhora de acerto **não foi medível** (o baseline já passava nas tarefas testadas).
 

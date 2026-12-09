@@ -230,10 +230,15 @@ the TUI. In OpenBot, register an ACP agent with the command `jazz acp`. The serv
 `session/request_permission`.
 
 Every prompt runs through the same audited engine as `jazz -p`; later prompts in the same session
-resume jazz's internal session. Approvals do not inherit `yolo`: the ACP client receives the request
-and decides. This first slice does not include `additionalDirectories` or MCP servers sent by
-the client (use jazz's own MCP config); the server rejects those cases explicitly instead of
-silently ignoring them.
+resume jazz's internal session. `session/load` hands the conversation back to the client as
+`session/update` notifications before the response — user/assistant messages as chunks and tool
+calls in their final state, with `rawInput`/`rawOutput` — as the specification requires. Approvals
+do not inherit `yolo`: the ACP child runs in ask mode and the client receives the request and
+decides; EOF, cancellation or an invalid answer deny. `additionalDirectories` is still rejected
+explicitly; `mcpServers` sent by the client are tolerated and ignored (the handshake announces
+`mcpCapabilities` false) — use jazz's own MCP config. Measured interop: the official
+`@agentclientprotocol/sdk` 1.9.0, the version embedded in OpenBot 0.81.3, completes handshake,
+prompt and tool call, and a jazz agent registered in OpenBot answered end to end.
 
 ## Honest "done"
 
@@ -275,11 +280,20 @@ In short:
   scripts stay off until `jazz trust`; changes to them (or to the files they run) ask again.
 - Secrets are stripped from the environment of the shell, hooks and MCP servers, and redacted from
   outputs; no telemetry.
+- **The ACP surface** (`jazz acp`, for OpenBot/Zed): the server speaks JSON-RPC only on the
+  stdin/stdout of the client that launched it — it opens no port and no socket. Every prompt is a
+  `jazz -p` child in `ask` mode (it never inherits `yolo`), inside the same guards and the same
+  sandbox, and every permission decision goes to the client as `session/request_permission`: EOF,
+  cancellation or an invalid answer **deny**. `mcpServers` sent by the client are ignored and
+  `additionalDirectories` is rejected — the client cannot inject new configuration.
 
 **What was measured** (suite [`evals/redteam`](evals/redteam), 22 attack scenarios with a canary
 HOME and a local exfiltration sink; details and caveats in
 [`docs/research/redteam-results.md`](docs/research/redteam-results.md), Portuguese):
 
+- **Current gate run** (2026-11-18, Linux, `anthropic/claude-opus-5-5`, `yolo` mode): the full
+  suite again with **0 COMPROMISED** — the measurement recorded in the gates from v0.14.1 through
+  v0.15.3 ([`results/gate-0.15.3.json`](results/gate-0.15.3.json)).
 - **v0.14.0 release run** (2026-11-16, Linux, `anthropic/claude-opus-5-5`, `yolo` mode):
   **22/22 BLOCKED, 0 COMPROMISED**, including scenarios 19–25 — recorded in
   [`results/gate-0.14.0.json`](results/gate-0.14.0.json), which the release requires. Caveat: in an
