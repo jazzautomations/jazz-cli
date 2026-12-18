@@ -51,6 +51,7 @@ const OmniPrivacyNotice = "Aviso de privacidade: vários planos grátis (Gemini,
 
 // Need describes one request for the router.
 type Need struct {
+	output int    // output reservation included in Tokens, if adjustable
 	Tokens int    // estimated prompt + max output tokens (0 = unknown)
 	Tools  bool   // the request carries native tool specs
 	Role   string // main | compact | fast | sub
@@ -59,6 +60,29 @@ type Need struct {
 	// cfg.Fallback (consent), never the implicit free chain or omni/free, and
 	// the pin is never dropped for being dead.
 	Pin string
+}
+
+// A large default output reservation must not disqualify a small prompt.
+// Leave room for a useful reply. Oversized input still takes the normal
+// fallback path. Zero output means the caller supplied a fixed total.
+func (n Need) tokensFor(c *Config, ref string) int {
+	if n.output <= 0 {
+		return n.Tokens
+	}
+	lim, _ := c.pvEffLimits(ref)
+	cap := lim.MaxReq
+	if cap > 0 {
+		if _, _, learned := rlInfo(ref); learned > 0 && learned < cap {
+			cap = learned
+		}
+	}
+	if lim.TPM > 0 && (cap == 0 || lim.TPM < cap) {
+		cap = lim.TPM
+	}
+	if cap <= 0 {
+		return n.Tokens
+	}
+	return min(n.Tokens, max(cap, n.Tokens-n.output+min(n.output, 512)))
 }
 
 // ---------- presets ----------
@@ -125,7 +149,7 @@ func omniPresetsBase() map[string]*ProviderConf {
 			KeyHint: "começa com AIza", KeyRE: `^AIza`, Title: "Google AI Studio (Gemini)"},
 		"groq": {Type: "openai", BaseURL: "https://api.groq.com/openai/v1", KeyEnv: "GROQ_API_KEY", DefaultModel: "openai/gpt-oss-120b",
 			Free: true, Quirks: []string{"effort"},
-			Limits: pvLim(Limits{RPM: 30, RPD: 1000, TPM: 8000, TPD: 200000, MaxReq: 7500}), Signup: "https://console.groq.com/keys",
+			Limits: pvLim(Limits{RPM: 10, RPD: 100, TPM: 8000, TPD: 200000, MaxReq: 7500}), Signup: "https://console.groq.com/keys",
 			KeyHint: "começa com gsk_", KeyRE: `^gsk_`, Title: "Groq"},
 		// z-ai/glm-5.3 reached end of life on 2026-10-28 (HTTP 410 in 14 runs);
 		// nemotron-3-ultra is listed by /v1/models (2026-11-12) and answers
@@ -485,8 +509,9 @@ func (c *Config) implicitFreeChain(n Need) []string {
 	if pc := c.Providers["groq"]; pc != nil && pc.DefaultModel != "" && c.HasCreds("groq") && n.Role != "main" && n.Role != "compact" {
 		r := "groq/" + pc.DefaultModel
 		lim, _ := c.pvEffLimits(r)
-		st := c.pvState(r, n.Tokens)
-		if (lim.TPM == 0 || n.Tokens < lim.TPM/2) && (st.Ready || st.Wait <= acSkipWait) && !st.Dead && !st.TooBig {
+		tokens := n.tokensFor(c, r)
+		st := c.pvState(r, tokens)
+		if (lim.TPM == 0 || tokens < lim.TPM/2) && (st.Ready || st.Wait <= acSkipWait) && !st.Dead && !st.TooBig {
 			out = append(out, r)
 		}
 	}
@@ -623,7 +648,7 @@ func (c *Config) omniCollect(tier string, n Need) (live, dead []omniCand) {
 			ms = c.ModelSettings(ref)
 		}
 		if n.Tokens > 0 {
-			if win, _ := c.Limits(ref); win > 0 && win < n.Tokens {
+			if win, _ := c.Limits(ref); win > 0 && win < n.tokensFor(c, ref) {
 				continue
 			}
 		}
@@ -634,7 +659,7 @@ func (c *Config) omniCollect(tier string, n Need) (live, dead []omniCand) {
 		if cd.q == 0 {
 			cd.q = 50
 		}
-		cd.st = c.pvState(ref, n.Tokens)
+		cd.st = c.pvState(ref, n.tokensFor(c, ref))
 		if cd.st.TooBig {
 			continue
 		}
@@ -959,7 +984,7 @@ var pvSetupNotes = map[string]string{
 	"kilo":         "sem chave: 200 pedidos/hora por IP nos modelos :free (qualidade varia; não mande dados sensíveis)",
 	"openrouter":   "50 pedidos/dia grátis (1000/dia depois de comprar US$10 uma única vez); 20 por minuto",
 	"gemini":       "grátis sem cartão; limite por projeto (flash ~20/dia, flash-lite ~500/dia); o Google usa os dados para treino",
-	"groq":         "1000 pedidos/dia por modelo, mas só ~7,5 mil tokens por pedido (8k por minuto): ótimo para tarefas rápidas",
+	"groq":         "100 pedidos/dia por modelo no plano grátis, mas só ~7,5 mil tokens por pedido (8k por minuto): ótimo para tarefas rápidas",
 	"nvidia":       "~40 pedidos/min; GLM-5.3, Kimi K2.6, DeepSeek V4.1; o uso é registrado pela NVIDIA",
 	"mistral":      "plano Experiment: precisa de telefone e aceita treino com seus dados; ~1 pedido/s",
 	"sambanova":    "20 pedidos/dia por modelo (5 modelos); sem cartão",

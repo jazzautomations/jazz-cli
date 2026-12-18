@@ -1307,6 +1307,7 @@ func (a *Agent) buildRequest(ref, mid string, o acChatOpt) ChatRequest {
 			req.Tools = a.swSpecs()
 		}
 	}
+	a.cfg.fitOutput(ref, &req)
 	return req
 }
 
@@ -1385,7 +1386,7 @@ func (a *Agent) acChain(ctx context.Context, model string, o acChatOpt) (*ChatRe
 	role := a.acRole(o)
 	pin := a.acPin(role)
 	maxOut := a.outCap(model, o)
-	need := Need{Tokens: a.estTokens() + maxOut, Tools: !a.textMode(model), Role: role, Prefer: model, Pin: pin}
+	need := Need{Tokens: a.estTokens() + maxOut, output: maxOut, Tools: !a.textMode(model), Role: role, Prefer: model, Pin: pin}
 	refs := []string{model, a.Model}
 	if role == "compact" && (a.cfg.Omni.Enabled || isOmniRef(a.Model)) {
 		refs = append(refs, "omni/long")
@@ -1455,7 +1456,8 @@ chain:
 			continue
 		}
 		// PROV-3: state read again per candidate, with the real size
-		st := a.cfg.pvState(ref, need.Tokens)
+		tokens := need.tokensFor(a.cfg, ref)
+		st := a.cfg.pvState(ref, tokens)
 		limOK, _ := lim.Allow(ref)
 		if ref == pin {
 			if st.Dead || st.TooBig {
@@ -1662,7 +1664,7 @@ chain:
 				// used. While another key of the provider is ready for ref, the
 				// same model goes again with it, instead of leaving the model
 				// (or ending the turn, when the user picked it).
-				if !gotText && a.cfg.poolNext(ref, pvClassify(err), need.Tokens, poolTries) {
+				if !gotText && a.cfg.poolNext(ref, pvClassify(err), pvEstTokens(req), poolTries) {
 					poolTries++
 					attempt-- // a rotation is not a retry with the same key
 					if !o.quiet {

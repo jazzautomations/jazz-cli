@@ -766,13 +766,17 @@ func (c *Config) APIKey(provider string) string {
 	case 1:
 		return keys[0]
 	}
-	return c.pickPoolKey(provider, "", keys)
+	return c.pickPoolKey(provider, "", keys, 0)
 }
 
 // APIKeyFor is APIKey scoped to a model ref: a pooled key is only chosen when
 // it is alive for that ref (its per-key budget bucket is not dead). Called by
 // the providers at request time, when the model is known.
 func (c *Config) APIKeyFor(ref string) string {
+	return c.keyForRequest(ref, 0)
+}
+
+func (c *Config) keyForRequest(ref string, tokens int) string {
 	prov, _ := SplitModel(ref)
 	keys := c.APIKeys(prov)
 	switch len(keys) {
@@ -781,7 +785,7 @@ func (c *Config) APIKeyFor(ref string) string {
 	case 1:
 		return keys[0]
 	}
-	return c.pickPoolKey(prov, ref, keys)
+	return c.pickPoolKey(prov, ref, keys, tokens)
 }
 
 // pvAltKeyEnv lists alternative env var names accepted for a key.

@@ -155,10 +155,17 @@ recusa versão mais velha ou diferente da anunciada e troca o binário em uso.
 jazz                      # modo interativo; na primeira vez (sem chave) abre 3 passos: como rodar, chave, teste
 jazz setup                # os mesmos 3 passos quando quiser (grátis, Anthropic, OpenAI, ChatGPT, Ollama)
 jazz doctor               # diagnóstico: provedores com credencial, shell, sandbox, terminal
+jazz doctor --provider groq  # testa o modelo padrão com a chave selecionada
+jazz doctor --pool groq      # testa cada chave com um pedido real
 jazz omni setup           # mostra seus provedores, liga o roteamento e sugere chaves grátis
 jazz login                # entra com a conta do ChatGPT (código de dispositivo, sem navegador)
 jazz key openrouter       # salva uma chave (lida escondida); vale pra qualquer provedor
 ```
+
+O diagnóstico do pool aceita também um modelo, como `jazz doctor --pool groq/openai/gpt-oss-20b`.
+Ele consome cota, numera as chaves na ordem salva e sai com código 1 se alguma falhar.
+Uma chave recusada fica fora da rotação até voltar a responder no teste ou ser substituída.
+Se `GROQ_API_KEY` estiver definida, ela tem prioridade e só essa chave é testada.
 
 - **Sem chave nenhuma** o jazz já funciona: o padrão é `kilo/nvidia/nemotron-3-ultra-550b-a55b:free`, com
   reserva automática em outros modelos grátis rápidos. São 200 pedidos/hora por IP nos modelos

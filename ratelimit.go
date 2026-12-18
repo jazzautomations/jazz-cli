@@ -174,7 +174,38 @@ func (rl *rateLimiter) saveLocked(urgent bool) {
 }
 
 // writeLocked merges with the file under an exclusive flock, then writes it.
-func (rl *rateLimiter) writeLocked() error {
+func (rl *rateLimiter) writeLocked() error { return rl.writeMergedLocked(nil) }
+
+// A successful probe revives only the tested credential. Apply after
+// merging disk state so the old refusal cannot return on the next save.
+func rlConfirmKey(prov, key string) {
+	if key == "" {
+		return
+	}
+	rl := omniRL
+	rl.mu.Lock()
+	defer rl.mu.Unlock()
+	rl.loadLocked()
+	fp := pvKeyPrint(key)
+	if !rl.rlKeyBad(rl.B[prov], fp) {
+		return
+	}
+	err := rl.writeMergedLocked(func() {
+		b := rl.B[prov]
+		if b.AuthBad == fp {
+			b.AuthBad = ""
+		}
+		delete(b.AuthBadS, fp)
+		if s := rl.B[prov+"@"+fp]; s != nil && s.DeadUntil > rlNow().Add(90*365*24*time.Hour).UnixMilli() {
+			s.DeadUntil = 0
+		}
+	})
+	if err != nil {
+		dbg("ratelimit", err.Error())
+	}
+}
+
+func (rl *rateLimiter) writeMergedLocked(afterMerge func()) error {
 	dir := filepath.Dir(rl.path)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return err
@@ -192,6 +223,9 @@ func (rl *rateLimiter) writeLocked() error {
 				rl.B[k] = t
 			}
 		}
+	}
+	if afterMerge != nil {
+		afterMerge()
 	}
 	now := rlNow().UnixMilli()
 	for k, b := range rl.B { // drop buckets with nothing left to remember
@@ -216,7 +250,7 @@ func (rl *rateLimiter) writeLocked() error {
 func rlEmpty(b *rlBucket, now int64) bool {
 	today := time.UnixMilli(now).UTC().Format("2006-01-02")
 	return len(b.Recent) == 0 && len(b.RecentTok) == 0 && b.CoolUntil <= now && b.DeadUntil <= now &&
-		b.AuthBad == "" && b.Gone == 0 && b.MaxReq == 0 && b.Life == 0 && b.MReq == 0 && b.LRPD == 0 &&
+		b.AuthBad == "" && len(b.AuthBadS) == 0 && b.Gone == 0 && b.MaxReq == 0 && b.Life == 0 && b.MReq == 0 && b.LRPD == 0 &&
 		(b.Req == 0 || b.Day < today) && b.Strikes == 0 && b.LastErr == "" && b.OKAt < now-7*24*3600_000
 }
 
@@ -256,8 +290,16 @@ func rlMerge(m, t *rlBucket) {
 	}
 	m.CoolUntil, m.DeadUntil = max(m.CoolUntil, t.CoolUntil), max(m.DeadUntil, t.DeadUntil)
 	m.MaxReq = max(m.MaxReq, t.MaxReq)
-	m.LRPD = max(m.LRPD, t.LRPD)
+	if t.HdrAt > m.HdrAt && t.LRPD > 0 || m.LRPD == 0 {
+		m.LRPD = t.LRPD
+	}
 	m.Gone = max(m.Gone, t.Gone) // never cleared by a merge: revival is read from the catalog (rlGoneRevived)
+	for fp, at := range t.AuthBadS {
+		if m.AuthBadS == nil {
+			m.AuthBadS = make(map[string]int64)
+		}
+		m.AuthBadS[fp] = max(m.AuthBadS[fp], at)
+	}
 	if m.AuthBad == "" {
 		m.AuthBad = t.AuthBad
 	}
@@ -410,7 +452,7 @@ func (rl *rateLimiter) rlKeyBad(pb *rlBucket, fp string) bool {
 // ref's per-key scope bucket. A key in cooldown is only used when nothing else
 // is ready; with every key bad or dead it falls back to keys[0] so the caller
 // gets a deterministic key (and the request a clear auth/quota error).
-func (c *Config) pickPoolKey(prov, ref string, keys []string) string {
+func (c *Config) pickPoolKey(prov, ref string, keys []string, tokens int) string {
 	rl := omniRL
 	rl.mu.Lock()
 	defer rl.mu.Unlock()
@@ -439,7 +481,7 @@ func (c *Config) pickPoolKey(prov, ref string, keys []string) string {
 			}
 		}
 		if ready && scope != "" {
-			st := rl.stateLocked(ref, prov, scope+"@"+fp, fp, lim, 0, now)
+			st := rl.stateLocked(ref, prov, scope+"@"+fp, fp, lim, tokens, now)
 			if st.Dead {
 				continue
 			}
@@ -536,7 +578,7 @@ func (c *Config) pvState(ref string, tokens int) rlState {
 	prov, _ := SplitModel(ref)
 	fp := ""
 	if pc := c.Providers[prov]; pc != nil && pc.Type != "codex" {
-		fp = pvKeyPrint(c.APIKeyFor(ref))
+		fp = pvKeyPrint(c.keyForRequest(ref, tokens))
 	}
 	key = c.rlPoolKey(prov, key, fp)
 	rl := omniRL
@@ -1165,11 +1207,16 @@ func (c *Config) rlObserve(ref, base string, h http.Header, fp string) {
 	}
 	switch {
 	case strings.Contains(base, "groq.com"):
+		if n, ok := get("x-ratelimit-limit-requests"); ok && n > 0 {
+			b := rl.bucketLocked(key)
+			b.LRPD = n
+			changed = true
+		}
 		if n, ok := get("x-ratelimit-remaining-requests"); ok {
-			setDay(ref, n, "x-ratelimit-reset-requests")
+			setDay(key, n, "x-ratelimit-reset-requests")
 		}
 		if n, ok := get("x-ratelimit-remaining-tokens"); ok && n < 500 {
-			cool(ref, "x-ratelimit-reset-tokens")
+			cool(key, "x-ratelimit-reset-tokens")
 		}
 	case strings.Contains(base, "sambanova"):
 		if n, ok := get("x-ratelimit-remaining-requests-day"); ok {
@@ -1218,6 +1265,8 @@ func (c *Config) rlSetDaily(ref string, used, limit int, fp string) {
 // rlBudget describes the remaining quota of ref in PT-BR ("37/50 hoje", "?" when unknown).
 func (c *Config) rlBudget(ref string) string {
 	lim, key := c.pvEffLimits(ref)
+	prov, _ := SplitModel(ref)
+	key = c.rlPoolKey(prov, key, pvKeyPrint(c.APIKeyFor(ref)))
 	now := rlNow()
 	rl := omniRL
 	rl.mu.Lock()

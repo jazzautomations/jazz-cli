@@ -140,7 +140,7 @@ func (a *Agent) acUsableAfter(rest []string, need Need, lim Limiter, avoid strin
 		if r == avoid {
 			continue
 		}
-		if ok, _ := lim.Allow(r); ok && !acCandDown(a.cfg.pvState(r, need.Tokens)) {
+		if ok, _ := lim.Allow(r); ok && !acCandDown(a.cfg.pvState(r, need.tokensFor(a.cfg, r))) {
 			return true
 		}
 	}
@@ -155,7 +155,7 @@ func acEarliest(rest []string, need Need, c *Config, avoid string) int {
 		if r == avoid {
 			continue
 		}
-		st := c.pvState(r, need.Tokens)
+		st := c.pvState(r, need.tokensFor(c, r))
 		wake := st.Wait
 		if st.Dead && wake <= 0 || st.TooBig {
 			wake = 1 << 61
@@ -218,7 +218,7 @@ func (a *Agent) acAnnounceDrop(model string, cands []string, need Need) {
 			return // reordered, still in the chain: the served notice covers it
 		}
 	}
-	st := a.cfg.pvState(model, need.Tokens)
+	st := a.cfg.pvState(model, need.tokensFor(a.cfg, model))
 	if !a.rtOnce("drop:" + model + ":" + st.Why) {
 		return
 	}
@@ -302,7 +302,7 @@ func (a *Agent) acPinAlternative(pin string) string {
 		if tried[r] || isOmniRef(r) {
 			continue
 		}
-		if !acCandDown(a.cfg.pvState(r, need.Tokens)) {
+		if !acCandDown(a.cfg.pvState(r, need.tokensFor(a.cfg, r))) {
 			return r
 		}
 	}

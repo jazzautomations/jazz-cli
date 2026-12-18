@@ -26,9 +26,9 @@ const pvFreeChecked = "2026-10-26"
 var pvFreeLimits = map[string]*FreeLimits{
 	"pollinations": {Checked: "2026-11-04", Source: "https://text.pollinations.ai/openai",
 		Note: "tier anônimo keyless (sem chave/signup): gpt-oss-20b via /openai; rate-limit por IP, instável sob carga"},
-	"groq": {RPM: 30, RPD: 1000, TPM: 8000, TPD: 200000, Checked: pvFreeChecked,
+	"groq": {RPM: 10, RPD: 100, TPM: 8000, TPD: 200000, Checked: "2026-12-18",
 		Source: "https://console.groq.com/docs/rate-limits",
-		Note:   "valores da tabela 'Developer plan' para gpt-oss-120b/20b e qwen3.8-27b; a aba do plano grátis não pôde ser lida (incerto)"},
+		Note:   "GPT-OSS 120B/20B e Qwen 3.8 27B. O cabeçalho da conta atualiza o limite diário."},
 	"cerebras": {RPM: 5, TPM: 30000, TPD: 1000000, Checked: pvFreeChecked,
 		Source: "https://inference-docs.cerebras.ai/support/rate-limits",
 		Note:   "Free Trial = US$5 de crédito que expira em 30 dias (não é cota recorrente); gpt-oss-120b e qwen-3.8-27b; RPD não publicado"},

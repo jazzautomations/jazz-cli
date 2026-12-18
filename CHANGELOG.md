@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.4-dev — em desenvolvimento
+
+- O Jazz ajusta a reserva de saída ao limite do modelo. Um pedido curto com 16 mil tokens de saída configurados volta a funcionar na Groq.
+- A seleção de chave considera o tamanho do pedido e o saldo de cada chave. A Groq informa a cota diária nos cabeçalhos da resposta.
+- `jazz doctor --pool groq` testa as chaves em ordem. Respostas vazias falham no diagnóstico. Uma chave que volta a funcionar recupera seu lugar sem apagar as cotas das outras.
+
 ## 0.15.3 — 2026-12-09
 
 Interop real com clientes ACP e correção do CI Windows.

@@ -134,6 +134,7 @@ running binary.
 ## First run
 
 ```sh
+jazz doctor --pool groq   # one real request per effective key, exits 1 on any failure
 jazz doctor               # diagnostics: providers with credentials, shell, sandbox, terminal
 jazz                      # interactive mode in the current folder
 jazz omni setup           # shows your providers, turns on routing, suggests free keys

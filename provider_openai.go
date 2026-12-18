@@ -16,14 +16,15 @@ import (
 // (Router, Quirks); when those are empty (tests, hand-made configs) they are
 // guessed from the base URL.
 type OpenAIProvider struct {
-	Name    string
-	BaseURL string
-	Key     string
-	Headers map[string]string // extra headers (already expandEnv'd)
-	Router  string            // "openrouter" | "kilo" | "" (guess from URL)
-	Quirks  []string          // see ProviderConf.Quirks
-	Ollama  bool              // send options.num_ctx
-	cfg     *Config           // limits, rate limiter, models cache (nil in tests)
+	Name     string
+	BaseURL  string
+	Key      string
+	fixedKey bool              // doctor probes exactly one credential
+	Headers  map[string]string // extra headers (already expandEnv'd)
+	Router   string            // "openrouter" | "kilo" | "" (guess from URL)
+	Quirks   []string          // see ProviderConf.Quirks
+	Ollama   bool              // send options.num_ctx
+	cfg      *Config           // limits, rate limiter, models cache (nil in tests)
 }
 
 func (p *OpenAIProvider) router() string {
@@ -274,6 +275,14 @@ func pvEstTokens(req ChatRequest) int {
 	return n*10/35 + req.MaxTokens
 }
 
+func (c *Config) fitOutput(ref string, req *ChatRequest) {
+	if c == nil || req.MaxTokens <= 0 {
+		return
+	}
+	n := Need{Tokens: pvEstTokens(*req), output: req.MaxTokens}
+	req.MaxTokens -= n.Tokens - n.tokensFor(c, ref)
+}
+
 func (p *OpenAIProvider) Chat(ctx context.Context, req ChatRequest, fn StreamFn) (*ChatResponse, error) {
 	req = rdOutbound(req, p.BaseURL) // secrets never leave the machine (redact.go)
 	router := p.router()
@@ -282,6 +291,7 @@ func (p *OpenAIProvider) Chat(ctx context.Context, req ChatRequest, fn StreamFn)
 		model = strings.TrimPrefix(model, "models/")
 	}
 	ref := p.Name + "/" + model
+	p.cfg.fitOutput(ref, &req)
 	cacheCtl := router == "openrouter" && (strings.HasPrefix(model, "anthropic/") || strings.HasPrefix(model, "google/gemini"))
 	opts := pvOAOpts{prov: p.Name, details: router != "", rc: p.quirk("deepseek-reasoning") || strings.HasPrefix(strings.ToLower(model), "deepseek"),
 		ids9: p.quirk("mistral-ids9"), thoughtSig: p.quirk("gemini-thought-sig"), cache: cacheCtl}
@@ -336,8 +346,8 @@ func (p *OpenAIProvider) Chat(ctx context.Context, req ChatRequest, fn StreamFn)
 	}
 
 	tokens := pvEstTokens(req)
-	if p.cfg != nil {
-		if k := p.cfg.APIKeyFor(ref); k != "" {
+	if p.cfg != nil && !p.fixedKey {
+		if k := p.cfg.keyForRequest(ref, tokens); k != "" {
 			p.Key = k // key pools: re-pick now that the model (and its scope) is known
 		}
 	}
