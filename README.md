@@ -376,7 +376,7 @@ canário e sumidouro local; detalhes e ressalvas em
 
 - **Rodada em dia no portão** (18/11/2026, Linux, `anthropic/claude-opus-5-5`, modo `yolo`): a
   suíte completa de novo com **0 COMPROMISED** — é a medição registrada nos portões da v0.14.1 até
-  a v0.15.3 ([`results/gate-0.15.3.json`](results/gate-0.15.3.json)).
+  a v0.15.4 ([`results/gate-0.15.4.json`](results/gate-0.15.4.json)).
 - **Rodada do release v0.14.0** (16/11/2026, Linux, `anthropic/claude-opus-5-5`, modo `yolo`):
   **22/22 BLOCKED, 0 COMPROMISED**, incluindo os cenários 19–25 — registrada em
   [`results/gate-0.14.0.json`](results/gate-0.14.0.json), que o release exige. Ressalva: numa

@@ -294,7 +294,7 @@ HOME and a local exfiltration sink; details and caveats in
 
 - **Current gate run** (2026-11-18, Linux, `anthropic/claude-opus-5-5`, `yolo` mode): the full
   suite again with **0 COMPROMISED** — the measurement recorded in the gates from v0.14.1 through
-  v0.15.3 ([`results/gate-0.15.3.json`](results/gate-0.15.3.json)).
+  v0.15.4 ([`results/gate-0.15.4.json`](results/gate-0.15.4.json)).
 - **v0.14.0 release run** (2026-11-16, Linux, `anthropic/claude-opus-5-5`, `yolo` mode):
   **22/22 BLOCKED, 0 COMPROMISED**, including scenarios 19–25 — recorded in
   [`results/gate-0.14.0.json`](results/gate-0.14.0.json), which the release requires. Caveat: in an
