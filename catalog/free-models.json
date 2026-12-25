@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-25T18:22:16Z",
+  "updated": "2026-12-25T21:47:43Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3.5-super-vl:free",
@@ -11,7 +11,7 @@
     "upstage/solar-mini-4-5-free",
     "nvidia/nemotron-3.5-lightning:free",
     "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-    "recursive/flint-v1.1:free"
+    "openrouter/free"
   ],
   "models": [
     {
@@ -173,6 +173,17 @@
       "last_ok": "2026-12-25"
     },
     {
+      "ref": "kilo/openrouter/free",
+      "q": 52,
+      "context": 200000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-25"
+    },
+    {
       "ref": "kilo/recursive/flint-v1.1:free",
       "q": 52,
       "context": 262144,
@@ -182,6 +193,17 @@
         "fast"
       ],
       "exam": 3,
+      "last_ok": "2026-12-25"
+    },
+    {
+      "ref": "openrouter/openrouter/free",
+      "q": 52,
+      "context": 200000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
       "last_ok": "2026-12-25"
     },
     {
@@ -204,6 +226,30 @@
         "fast"
       ],
       "exam": 4,
+      "last_ok": "2026-12-25"
+    },
+    {
+      "ref": "kilo/scaledown/toolcall:free",
+      "q": 42,
+      "context": 1000000,
+      "max_out": 900000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2026-12-25"
+    },
+    {
+      "ref": "openrouter/scaledown/toolcall:free",
+      "q": 42,
+      "context": 1000000,
+      "max_out": 900000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
       "last_ok": "2026-12-25"
     },
     {
