@@ -420,6 +420,10 @@ func (c *Config) applyDefaults() {
 	if z := c.Providers["zen"]; z != nil && strings.Contains(z.BaseURL, "opencode.ai") {
 		z.NoKey = false
 	}
+	if id, ok := strings.CutPrefix(c.Model, "kilo/"); ok && kiloRetired(id) {
+		// saved as the default of its time, not as a choice (cfgModelChosen)
+		c.Model = "kilo/" + kiloDefaultModel()
+	}
 	if c.Models == nil {
 		c.Models = map[string]*ModelConf{}
 	}
@@ -459,7 +463,7 @@ func pvFillProvider(u, d *ProviderConf) {
 	if u.KeyEnv == "" {
 		u.KeyEnv = d.KeyEnv
 	}
-	if u.DefaultModel == "" || (pvRetiredKiloDefaults[u.DefaultModel] && d.DefaultModel == kiloDefaultModel) {
+	if u.DefaultModel == "" || (kiloRetired(u.DefaultModel) && d.DefaultModel == kiloDefaultModel()) {
 		u.DefaultModel = d.DefaultModel // a retired keyless default stalls or 404s: migrate it
 	}
 	if u.Headers == nil && d.Headers != nil {
@@ -854,7 +858,7 @@ func (c *Config) PickDefaultModel() string {
 	if pc, ok := c.Providers["kilo"]; ok {
 		return "kilo/" + pc.DefaultModel
 	}
-	return "kilo/" + kiloDefaultModel
+	return "kilo/" + kiloDefaultModel()
 }
 
 func (c *Config) NewProvider(provider string) (Provider, error) {

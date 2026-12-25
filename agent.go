@@ -678,6 +678,10 @@ turnLoop:
 		if a.lastPrompt > 0 {
 			a.countedIdx = len(a.Msgs) + 1
 		}
+		if a.cfg.tightCap(turnModel) > 0 {
+			// the count is of a request cut to fit, not of the conversation
+			a.lastPrompt, a.countedIdx = 0, 0
+		}
 
 		calls := resp.ToolCalls
 		text := strings.TrimSpace(resp.Text) // bug 65: never store whitespace-only text
@@ -1307,6 +1311,7 @@ func (a *Agent) buildRequest(ref, mid string, o acChatOpt) ChatRequest {
 			req.Tools = a.swSpecs()
 		}
 	}
+	a.cfg.fitInput(ref, &req, o.boost)
 	a.cfg.fitOutput(ref, &req)
 	return req
 }
@@ -1386,7 +1391,7 @@ func (a *Agent) acChain(ctx context.Context, model string, o acChatOpt) (*ChatRe
 	role := a.acRole(o)
 	pin := a.acPin(role)
 	maxOut := a.outCap(model, o)
-	need := Need{Tokens: a.estTokens() + maxOut, output: maxOut, Tools: !a.textMode(model), Role: role, Prefer: model, Pin: pin}
+	need := Need{Tokens: a.estTokens() + maxOut, output: maxOut, size: a.fiSizer(o), Tools: !a.textMode(model), Role: role, Prefer: model, Pin: pin}
 	refs := []string{model, a.Model}
 	if role == "compact" && (a.cfg.Omni.Enabled || isOmniRef(a.Model)) {
 		refs = append(refs, "omni/long")
@@ -1528,6 +1533,7 @@ chain:
 		}
 		why = ""
 		triedText, netWaits := false, 0
+		poolPauses := 0      // waits for a pool key to be back
 		poolTries := 0       // key-pool rotations spent on this ref (ratelimit.go)
 		toolRetried := false // the one rejected-tool-call retry this ref gets
 		var repairNote string
@@ -1560,6 +1566,9 @@ chain:
 			}
 			tReq := time.Now()
 			sent = true
+			if n := a.cfg.tightCap(ref); n > 0 && !o.quiet && a.rtOnceSession("tight:"+ref) {
+				a.ui.Notice(fmt.Sprintf("%s aceita só %d tokens por pedido: uso prompt curto e corto o histórico enviado", uiShortModel(ref), n))
+			}
 			a.obReqStart(ref, ci, attempt, model, pin != "") // obs.go
 			resp, err := prov.Chat(cctx, req, fn)
 			a.obReqEnd(ref, ci, attempt, resp, err)
@@ -1664,11 +1673,26 @@ chain:
 				// used. While another key of the provider is ready for ref, the
 				// same model goes again with it, instead of leaving the model
 				// (or ending the turn, when the user picked it).
-				if !gotText && a.cfg.poolNext(ref, pvClassify(err), pvEstTokens(req), poolTries) {
+				if !gotText && !pvUpstreamBusy(err) && a.cfg.poolNext(ref, pvClassify(err), pvEstTokens(req), poolTries) {
 					poolTries++
 					attempt-- // a rotation is not a retry with the same key
 					if !o.quiet {
 						a.ui.Notice(pname + ": chave recusada ou no limite, usando a próxima do pool")
+					}
+					continue
+				}
+				if w := a.cfg.poolWait(ref, err, pvEstTokens(req)); !gotText && w > 0 && poolPauses < poolWaits &&
+					waited+w <= waitBudget && (w <= acSkipWait || ci+1 >= len(cands)) {
+					poolPauses++
+					waited += w
+					attempt--
+					if !o.quiet {
+						a.ui.Notice(fmt.Sprintf("%s: todas as chaves do pool no limite do minuto, a próxima volta em %s", pname, w.Round(time.Second)))
+					}
+					select {
+					case <-ctx.Done():
+						return nil, ref, ctx.Err()
+					case <-time.After(w):
 					}
 					continue
 				}

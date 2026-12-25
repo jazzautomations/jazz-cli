@@ -167,7 +167,7 @@ Ele consome cota, numera as chaves na ordem salva e sai com código 1 se alguma 
 Uma chave recusada fica fora da rotação até voltar a responder no teste ou ser substituída.
 Se `GROQ_API_KEY` estiver definida, ela tem prioridade e só essa chave é testada.
 
-- **Sem chave nenhuma** o jazz já funciona: o padrão é `kilo/nvidia/nemotron-3-ultra-550b-a55b:free`, com
+- **Sem chave nenhuma** o jazz já funciona: o padrão é o melhor modelo `:free` do Kilo naquele dia (testado a cada 6 h, veja `catalog/free-models.json`), com
   reserva automática em outros modelos grátis rápidos. São 200 pedidos/hora por IP nos modelos
   `:free`; a qualidade varia e **não é lugar pra dado sensível**.
 - **Provedores grátis e o roteador omni:** com chaves grátis de vários provedores (OpenRouter, Groq,

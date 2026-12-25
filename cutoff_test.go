@@ -319,7 +319,7 @@ func TestBoostedOut(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := d.BoostedOut("kilo/" + kiloDefaultModel); got <= 16000 {
+	if got := d.BoostedOut("kilo/" + kiloDefaultModel()); got <= 16000 {
 		t.Errorf("kilo default model must be raised after a cut, got %d", got)
 	}
 }

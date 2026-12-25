@@ -65,7 +65,7 @@ func TestConfigFirstByte(t *testing.T) {
 
 func TestKeylessDefaultAndImplicitChain(t *testing.T) {
 	c := pvTestCfg(t)
-	got := c.Candidates("kilo/" + kiloDefaultModel)
+	got := c.Candidates("kilo/" + kiloDefaultModel())
 	want := "kilo/nvidia/nemotron-3-ultra-550b-a55b:free,kilo/nvidia/nemotron-3.5-lightning:free," +
 		"kilo/openrouter/free"
 	if strings.Join(got, ",") != want {
@@ -86,7 +86,7 @@ func TestKeylessDefaultAndImplicitChain(t *testing.T) {
 	for _, dead := range []string{"kilo-auto/free", "cohere/north-mini-code:free", "poolside/laguna-s-2.1:free"} {
 		u := &ProviderConf{DefaultModel: dead}
 		pvFillProvider(u, omniPresets()["kilo"])
-		if u.DefaultModel != kiloDefaultModel {
+		if u.DefaultModel != kiloDefaultModel() {
 			t.Fatalf("%s not migrated: %s", dead, u.DefaultModel)
 		}
 	}

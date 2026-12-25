@@ -1,72 +1,91 @@
-# Caça automática de modelo free morto. Os ids free dos provedores mudam toda
-# semana (kilo removeu laguna/minimax/nemotron-super em 2026-11, todos 404), e o
-# catálogo em omni.go apodrece em silêncio. Este job roda `jazz omni health`
-# todo dia: os provedores keyless (kilo, pollinations) são sondados sempre, sem
-# segredo; os com chave só quando o secret existe. Se um modelo free responde
-# 404, o comando sai != 0, o job falha e abre/atualiza uma issue.
+# Mantém o catálogo de modelos grátis vivo sem ninguém editar código. Os ids
+# free mudam toda semana; em 25/12/2026 o padrão sem chave deu 404 em três
+# provedores no mesmo dia.
+#
+# A cada 6 h: `jazz omni sync` lista os modelos, aplica uma prova curta (chamar
+# a ferramenta certa, consertar um bug com edit, parar quando já tem a resposta)
+# e reescreve catalog/free-models.json. Se mudou, o bot commita na main. O jazz
+# instalado baixa esse arquivo uma vez por dia, sem precisar de release.
+#
+# kilo não precisa de chave e openrouter aproveita o resultado dele. nvidia e
+# groq só são testados se o secret existir. O que o sync não conserta sozinho
+# (gateway fora, provedor com chave que mudou) vira issue.
 name: free-models-health
 on:
   schedule:
-    - cron: "17 6 * * *"   # 06:17 UTC diário
+    - cron: "17 */6 * * *"
   workflow_dispatch: {}
 permissions:
-  contents: read
+  contents: write
   issues: write
+concurrency:
+  group: free-models-health
 jobs:
   health:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      JAZZ_NO_UPDATE_CHECK: "1"
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+      CO_API_KEY: ${{ secrets.CO_API_KEY }}
+      OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-go@v5
-        with:
-          go-version: "1.27"
-      - run: go build -o jazz .
-      - name: jazz omni health
-        id: health
-        env:
-          # keyless (kilo, pollinations) não precisam de nada; os demais só
-          # sondam se o secret existir no repo (Settings > Secrets > Actions).
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
-          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
-          CO_API_KEY: ${{ secrets.CO_API_KEY }}
-          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
-          OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
-          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
-          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
+        with: { go-version: "1.27" }
+      - run: go build -o /tmp/jazz .
+      - name: jazz omni sync
         run: |
           set -o pipefail
-          ./jazz omni health | tee health.txt
-      - name: abre issue se algum modelo free morreu
+          /tmp/jazz omni sync catalog/free-models.json | tee /tmp/sync.txt
+      - name: commita o catálogo se mudou
+        run: |
+          git diff --quiet -- catalog/free-models.json && exit 0
+          go test -count=1 -run 'FreeCatalog' .
+          { echo "catálogo: modelos grátis atualizados pela prova automática"; echo
+            sed '1,/^$/d' /tmp/sync.txt; } > /tmp/msg.txt
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -F /tmp/msg.txt -- catalog/free-models.json
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
+      - name: jazz omni health
+        run: |
+          set -o pipefail
+          go build -o /tmp/jazz .
+          /tmp/jazz omni health | tee /tmp/health.txt
+      - name: abre ou atualiza a issue quando precisa de gente
         if: failure()
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require('fs');
-            let body = 'Um ou mais modelos free do catálogo responderam 404 (id removido pelo provedor).\n\n```\n';
-            try { body += fs.readFileSync('health.txt','utf8'); } catch (e) { body += '(sem saída)'; }
-            body += '\n```\n\nAtualize `presetModels` e `kiloFastFree` em `omni.go`.';
-            const title = 'free-models-health: modelo free morto no catálogo';
-            const existing = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'free-models-health'});
-            if (existing.data.length) {
-              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.data[0].number, body});
+            const read = f => { try { return fs.readFileSync(f, 'utf8'); } catch (e) { return '(sem saída)'; } };
+            const body = 'A rotina não conseguiu consertar o catálogo sozinha.\n\n```\n' + read('/tmp/sync.txt') + '\n' + read('/tmp/health.txt') + '\n```\n\nkilo, openrouter, nvidia e groq: `catalog/free-models.json`. Os outros provedores: `presetModels` em `omni.go`.';
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
+            const open = await github.rest.issues.listForRepo({ ...repo, state: 'open', labels: 'free-models-health' });
+            if (open.data.length) {
+              await github.rest.issues.update({ ...repo, issue_number: open.data[0].number, body });
             } else {
-              await github.rest.issues.create({owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['free-models-health']});
+              await github.rest.issues.create({ ...repo, title: 'free-models-health: catálogo precisa de ajuste manual', body, labels: ['free-models-health'] });
             }
-      - name: fecha issue quando o catálogo volta a ficar saudável
+      - name: fecha a issue quando o catálogo volta a ficar saudável
         if: success()
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-            const existing = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'free-models-health'});
-            if (!existing.data.length) return;
-            let body = 'O healthcheck voltou a passar na main; fechando automaticamente.\n\n```\n';
-            try { body += fs.readFileSync('health.txt','utf8'); } catch (e) { body += '(sem saída)'; }
-            body += '\n```';
-            const n = existing.data[0].number;
-            await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: n, body});
-            await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: n, state: 'closed'});
+            const repo = { owner: context.repo.owner, repo: context.repo.repo };
+            const open = await github.rest.issues.listForRepo({ ...repo, state: 'open', labels: 'free-models-health' });
+            for (const i of open.data) {
+              await github.rest.issues.createComment({ ...repo, issue_number: i.number, body: 'O catálogo foi atualizado e todos os modelos com credencial responderam.' });
+              await github.rest.issues.update({ ...repo, issue_number: i.number, state: 'closed' });
+            }

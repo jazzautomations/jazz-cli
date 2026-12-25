@@ -5,8 +5,10 @@ package main
 // belongs to providers (omni.go); this file only reads and toggles cfg.Omni.
 
 import (
+	"context"
 	"fmt"
 	"io"
+	"os"
 	"strings"
 	"time"
 )
@@ -72,6 +74,23 @@ func pfOmniCommand(cfg *Config, model string, args []string) (string, error) {
 			return rep, fmt.Errorf("%d modelo(s) free morto(s) no catálogo", dead)
 		}
 		return rep, nil
+	case "sync": // maintainers and CI: rebuild the catalog file (freesync.go)
+		if len(args) < 2 {
+			return "", fmt.Errorf("uso: jazz omni sync <catalog/free-models.json>")
+		}
+		return "", fcSync(cfg, args[1], os.Stdout)
+	case "update", "atualizar":
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		changed, err := fcUpdate(ctx)
+		if err != nil {
+			return "", fmt.Errorf("não consegui baixar o catálogo de modelos grátis: %w", err)
+		}
+		s := "catálogo de modelos grátis já estava em dia"
+		if changed {
+			s = "catálogo de modelos grátis atualizado"
+		}
+		return s + " (" + fcGet().Updated[:10] + "); padrão sem chave: " + kiloDefaultModel() + "\n", nil
 	case "on", "ligar":
 		cfg.Omni.Enabled = true
 	case "off", "desligar":

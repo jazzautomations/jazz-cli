@@ -450,7 +450,7 @@ func (rl *rateLimiter) rlKeyBad(pb *rlBucket, fp string) bool {
 // pickPoolKey returns the first pool key still alive for prov — not refused,
 // not account-dead (prov@fp shadow) and, when ref is given, not dead on that
 // ref's per-key scope bucket. A key in cooldown is only used when nothing else
-// is ready; with every key bad or dead it falls back to keys[0] so the caller
+// is ready, and then the one that is back first; with every key bad or dead it falls back to keys[0] so the caller
 // gets a deterministic key (and the request a clear auth/quota error).
 func (c *Config) pickPoolKey(prov, ref string, keys []string, tokens int) string {
 	rl := omniRL
@@ -466,7 +466,9 @@ func (c *Config) pickPoolKey(prov, ref string, keys []string, tokens int) string
 	}
 	pb := rl.B[prov]
 	var cooled string
+	var cooledFor time.Duration
 	for _, k := range keys {
+		var back time.Duration
 		fp := pvKeyPrint(k)
 		if rl.rlKeyBad(pb, fp) {
 			continue
@@ -478,22 +480,24 @@ func (c *Config) pickPoolKey(prov, ref string, keys []string, tokens int) string
 			}
 			if kb.CoolUntil > ms {
 				ready = false
+				back = time.Duration(kb.CoolUntil-ms) * time.Millisecond
 			}
 		}
-		if ready && scope != "" {
+		if scope != "" {
 			st := rl.stateLocked(ref, prov, scope+"@"+fp, fp, lim, tokens, now)
 			if st.Dead {
 				continue
 			}
 			if !st.Ready {
 				ready = false
+				back = max(back, st.Wait)
 			}
 		}
 		if ready {
 			return k
 		}
-		if cooled == "" {
-			cooled = k
+		if cooled == "" || back < cooledFor {
+			cooled, cooledFor = k, back
 		}
 	}
 	if cooled != "" {
@@ -504,7 +508,31 @@ func (c *Config) pickPoolKey(prov, ref string, keys []string, tokens int) string
 
 // poolRateTries caps the rotations one request spends on plain 429s: a 429 may
 // be the upstream model being busy, not the key, and then every key gets it.
-const poolRateTries = 2
+const poolRateTries = 4
+
+// poolWaits caps the pauses one request makes for a key of the pool to be back.
+const poolWaits = 3
+
+// poolWait is how long until another key of ref's pool can take the request,
+// 0 when waiting does not help (no pool, every key dead, model busy upstream).
+// Without it one refused key ended the turn while the others were seconds
+// away from being ready (25/12/2026: 5 good keys, 1 invalid).
+func (c *Config) poolWait(ref string, err error, tokens int) time.Duration {
+	switch pvClassify(err) {
+	case "auth", "daily", "credit", "rate":
+	default:
+		return 0
+	}
+	prov, _ := SplitModel(ref)
+	if pvUpstreamBusy(err) || len(c.APIKeys(prov)) < 2 {
+		return 0
+	}
+	st := c.pvState(ref, tokens)
+	if st.Dead || st.TooBig || st.Ready {
+		return 0
+	}
+	return st.Wait + 200*time.Millisecond
+}
 
 // poolNext reports whether a request to ref that just failed with kind (the
 // limiter has recorded it) should go again with another key of the provider's
@@ -700,7 +728,16 @@ func (rl *rateLimiter) stateLocked(ref, prov, key, fp string, lim Limits, tokens
 				sum += int(v[1])
 			}
 			if sum+tokens > lim.TPM && len(b.RecentTok) > 0 {
-				w := time.Duration(b.RecentTok[0][0]+60_000-ms) * time.Millisecond
+				// wait until enough of the last minute has aged out, not just
+				// its oldest request
+				at := b.RecentTok[0][0]
+				for _, v := range b.RecentTok {
+					at = v[0]
+					if sum -= int(v[1]); sum+tokens <= lim.TPM {
+						break
+					}
+				}
+				w := time.Duration(at+60_000-ms) * time.Millisecond
 				if w > st.Wait {
 					st.Ready, st.Wait, st.Why = false, w, "limite de tokens por minuto"
 				}
@@ -828,6 +865,14 @@ func (c *Config) rlEnd(ref string, tokens int, u Usage, err error, fp string) {
 		if err == nil {
 			b.Tok += used
 			b.dTok += used
+			// the provider charges what was generated, not max_tokens
+			// (Groq, 25/12/2026: 3 requests reserving 3000 left 7226 of 8000)
+			for i := len(b.RecentTok) - 1; i >= 0; i-- {
+				if b.RecentTok[i][1] == int64(tokens) {
+					b.RecentTok[i][1] = int64(min(used, tokens))
+					break
+				}
+			}
 			if lim.Lifetime > 0 {
 				b.Life += used
 				b.dLife += used
@@ -840,6 +885,7 @@ func (c *Config) rlEnd(ref string, tokens int, u Usage, err error, fp string) {
 }
 
 var (
+	pvOutTPMRE = lazyRx(`(?i)output tokens per minute|\bOTPM\b`)
 	pvTooBigRE = lazyRx(`(?i)request too large|limit (\d+), requested (\d+)`)
 	pvLimitNRE = lazyRx(`(?i)limit:?\s*(\d+),?\s*requested:?\s*(\d+)`)
 	// pvEOLRE: a model the provider retired (NVIDIA answers HTTP 410 "reached
@@ -854,7 +900,7 @@ var (
 	// (Groq: "maximum number of items is 128").
 	pvTooManyToolsRE = lazyRx(`(?i)maximum number of items is (\d+)`)
 	pvGoneRE         = lazyRx(`(?i)model.{0,80}(not found|does not exist|decommission|not available|no longer|is not supported|invalid model)|no endpoints found(?: for| matching)`)
-	pvNoToolsRE      = lazyRx(`(?i)(tool|function.?call)[^.]{0,80}(not supported|unsupported|does not support|not available)|does not support (tools|function)|no endpoints found that support tool use`)
+	pvNoToolsRE      = lazyRx(`(?i)no endpoints found that can handle the requested parameters|(tool|function.?call)[^.]{0,80}(not supported|unsupported|does not support|not available)|does not support (tools|function)|no endpoints found that support tool use`)
 	// pvToolCallRE marks provider rejections of the model's own generated tool
 	// call (invented name, undecodable arguments): Groq's tool_use_failed and
 	// equivalent errors from OpenAI-compatible servers, often delivered as a
@@ -878,6 +924,14 @@ func pvToolCallName(err error) string {
 		return m[1]
 	}
 	return ""
+}
+
+// pvUpstreamBusy: a router's 429 for a model that is saturated at its host
+// (OpenRouter and Kilo: "<model> is temporarily rate-limited upstream").
+// Every key gets the same answer.
+func pvUpstreamBusy(err error) bool {
+	var ae *APIError
+	return errors.As(err, &ae) && ae.Status == 429 && strings.Contains(ae.Body, "rate-limited upstream")
 }
 
 // pvClassify names the error kind: rate, daily, toobig, credit, auth, freetier,
@@ -1003,10 +1057,22 @@ func (rl *rateLimiter) classifyLocked(c *Config, ref, prov, key, fp string, lim 
 	}
 	switch kind {
 	case "rate":
+		if pvUpstreamBusy(err) {
+			// one busy model behind a router says nothing about the key: the
+			// other models of the same key stay available
+			b := rl.bucketLocked(ref)
+			b.Strikes++
+			b.CoolUntil = max(b.CoolUntil, now.Add(max(ra, time.Duration(min(b.Strikes, 5))*30*time.Second)).UnixMilli())
+			note(b)
+			return false
+		}
 		b := rl.bucketLocked(key)
 		b.Strikes++
 		ladder := []time.Duration{20 * time.Second, 60 * time.Second, 180 * time.Second, 600 * time.Second}
 		cool := max(ra, ladder[min(b.Strikes-1, 3)])
+		if pooled && ra > 0 && b.Strikes <= 3 {
+			cool = ra + 500*time.Millisecond // the provider said when; a longer guess idles a pool key
+		}
 		b.CoolUntil = max(b.CoolUntil, now.Add(cool).UnixMilli())
 		if s := shadow(false); s != nil {
 			s.CoolUntil = max(s.CoolUntil, b.CoolUntil)
@@ -1057,6 +1123,14 @@ func (rl *rateLimiter) classifyLocked(c *Config, ref, prov, key, fp string, lim 
 		return true
 	case "toobig":
 		b := rl.bucketLocked(ref)
+		if ae != nil && pvOutTPMRE.MatchString(ae.Body) {
+			// Groq's output-per-minute cap (qwen3.8-27b: 1000): the number is
+			// about output only, learned as a request cap it would rule the
+			// model out for good
+			b.CoolUntil = max(b.CoolUntil, now.Add(time.Minute).UnixMilli())
+			note(b)
+			return true
+		}
 		n := 0
 		if ae != nil {
 			if m := pvLimitNRE.FindStringSubmatch(ae.Body); m != nil {
@@ -1124,6 +1198,7 @@ func (rl *rateLimiter) classifyLocked(c *Config, ref, prov, key, fp string, lim 
 		}
 		b.Gone = ms
 		note(b)
+		fcRefresh(time.Hour) // the published catalog may already have its successor
 		pvCacheInvalidate(prov)
 		return true
 	case "toomanytools":

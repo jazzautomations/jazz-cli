@@ -357,7 +357,8 @@ func main() {
 		fatal(err.Error())
 	}
 	pfNoteConfig(cfg)
-	x11Autodetect() // own X socket + SSH → real GUI opens (x11.go)
+	fcRefresh(fcTTL) // free-model catalog, once a day in the background (freecat.go)
+	x11Autodetect()  // own X socket + SSH → real GUI opens (x11.go)
 	if err := otlpConfigure(cfg, *otlpEndpoint); err != nil {
 		pfUsageErr(err.Error())
 	}
@@ -606,7 +607,7 @@ func main() {
 	cfg.StrictModel = *strictModel || os.Getenv("JAZZ_STRICT_MODEL") == "1"
 	if cfg.StrictModel && !cfg.Pinned {
 		why := ""
-		if cfg.Model == "kilo/"+kiloDefaultModel {
+		if cfg.Model == "kilo/"+kiloDefaultModel() {
 			why = "; o model da config (" + cfg.Model + ") é o padrão da instalação, não conta como escolha — passe -m ou mude o model na config"
 		}
 		pfUsageErr("--strict-model precisa de um modelo escolhido (-m provedor/modelo)" + why)

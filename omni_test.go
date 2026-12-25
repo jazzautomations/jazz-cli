@@ -590,7 +590,7 @@ func TestOmniWeightedStablePerTurn(t *testing.T) {
 func TestOmniAllDeadMessage(t *testing.T) {
 	c := pvTestCfg(t)
 	c.Omni.Exclude = []string{"openrouter", "vercel", "sambanova", "gemini"}
-	for _, m := range append([]string{kiloDefaultModel}, kiloFastFree...) {
+	for _, m := range append([]string{kiloDefaultModel()}, kiloFastFree()...) {
 		MarkExhausted("kilo/"+m, time.Now().Add(30*time.Minute))
 	}
 	msg := OmniExhaustedMessage(c, "omni/free")

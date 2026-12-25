@@ -51,11 +51,12 @@ const OmniPrivacyNotice = "Aviso de privacidade: vários planos grátis (Gemini,
 
 // Need describes one request for the router.
 type Need struct {
-	output int    // output reservation included in Tokens, if adjustable
-	Tokens int    // estimated prompt + max output tokens (0 = unknown)
-	Tools  bool   // the request carries native tool specs
-	Role   string // main | compact | fast | sub
-	Prefer string // sticky ref (last pick) for prompt-cache affinity
+	output int                  // output reservation included in Tokens, if adjustable
+	size   func(ref string) int // real request size for refs with a tight budget (fitinput.go); 0 = use Tokens
+	Tokens int                  // estimated prompt + max output tokens (0 = unknown)
+	Tools  bool                 // the request carries native tool specs
+	Role   string               // main | compact | fast | sub
+	Prefer string               // sticky ref (last pick) for prompt-cache affinity
 	// Pin: the model the user chose (router_pin.go). The chain is the pin +
 	// cfg.Fallback (consent), never the implicit free chain or omni/free, and
 	// the pin is never dropped for being dead.
@@ -66,19 +67,15 @@ type Need struct {
 // Leave room for a useful reply. Oversized input still takes the normal
 // fallback path. Zero output means the caller supplied a fixed total.
 func (n Need) tokensFor(c *Config, ref string) int {
+	if n.size != nil {
+		if s := n.size(ref); s > 0 {
+			return s
+		}
+	}
 	if n.output <= 0 {
 		return n.Tokens
 	}
-	lim, _ := c.pvEffLimits(ref)
-	cap := lim.MaxReq
-	if cap > 0 {
-		if _, _, learned := rlInfo(ref); learned > 0 && learned < cap {
-			cap = learned
-		}
-	}
-	if lim.TPM > 0 && (cap == 0 || lim.TPM < cap) {
-		cap = lim.TPM
-	}
+	cap := c.reqCap(ref)
 	if cap <= 0 {
 		return n.Tokens
 	}
@@ -93,34 +90,9 @@ func pvLim(l Limits) *Limits { return &l }
 // read from https://api.kilo.ai/api/gateway/models; MaxOut is the ceiling of the
 // output raise after a cutoff (cutoff.go).
 
-// kiloDefaultModel is the keyless default. Measured live on 2026-12-08:
-// cohere/north-mini-code:free and reflection/beam-free answer 404, while
-// nvidia/nemotron-3-ultra-550b-a55b:free answers and emits a native tool call.
-// openrouter/free and kilo-auto/free also emitted tool calls in the same probe,
-// but kilo-auto/free keeps its history of stalls and stays manual-only.
-const kiloDefaultModel = "nvidia/nemotron-3-ultra-550b-a55b:free"
-
 // pvOldKiloDefault was the keyless default before 2026-10; saved configs that
-// still carry it are migrated to kiloDefaultModel (it stays selectable with -m).
+// still carry it are migrated to the current one (it stays selectable with -m).
 const pvOldKiloDefault = "kilo-auto/free"
-
-// pvRetiredKiloDefaults are dead or demoted keyless defaults saved by older
-// releases. They migrate to the current default; naming one with -m still tries
-// it, so the user gets the provider's real 404 instead of a hidden rewrite.
-var pvRetiredKiloDefaults = map[string]bool{
-	pvOldKiloDefault:                  true,
-	"poolside/laguna-s-2.1:free":      true,
-	"cohere/north-mini-code:free":     true,
-	"minimax/minimax-m3.1-flash:free": true,
-}
-
-// kiloFastFree are the other free Kilo models that answer today; they follow
-// the default in the implicit chain. Live probe on 2026-12-08: lightning and
-// openrouter/free answered 200; openrouter/free also emitted a native tool call.
-var kiloFastFree = []string{
-	"nvidia/nemotron-3.5-lightning:free",
-	"openrouter/free",
-}
 
 // pvManualOnly refs are never picked automatically (omni tiers, implicit chain);
 // they still work when the user names them (-m, model, fallback, omni.tiers).
@@ -136,10 +108,10 @@ func omniPresetsBase() map[string]*ProviderConf {
 		// instável (rate-limit por IP, modelo pequeno).
 		"pollinations": {Type: "openai", BaseURL: "https://text.pollinations.ai/openai", DefaultModel: "openai-fast",
 			NoKey: true, Free: true, Train: true, Title: "Pollinations (keyless, GPT-OSS 20B)"},
-		"kilo": {Type: "openai", BaseURL: "https://api.kilo.ai/api/gateway", KeyEnv: "KILO_API_KEY", DefaultModel: kiloDefaultModel,
+		"kilo": {Type: "openai", BaseURL: "https://api.kilo.ai/api/gateway", KeyEnv: "KILO_API_KEY", DefaultModel: kiloDefaultModel(),
 			NoKey: true, Free: true, Train: true, Router: "kilo", FreeIDs: true, Probe: "chat1",
 			Limits: pvLim(Limits{RPH: 200, Scope: "key"}), Signup: "https://app.kilo.ai", Title: "Kilo Gateway"},
-		"openrouter": {Type: "openai", BaseURL: "https://openrouter.ai/api/v1", KeyEnv: "OPENROUTER_API_KEY", DefaultModel: "nvidia/nemotron-3-ultra-550b-a55b:free",
+		"openrouter": {Type: "openai", BaseURL: "https://openrouter.ai/api/v1", KeyEnv: "OPENROUTER_API_KEY", DefaultModel: fcGet().Defaults["openrouter"],
 			Free: true, Train: true, Router: "openrouter", FreeIDs: true,
 			Limits: pvLim(Limits{RPM: 20, RPD: 50, Scope: "key"}), Signup: "https://openrouter.ai/settings/keys",
 			KeyHint: "começa com sk-or-", KeyRE: `^sk-or-`, Title: "OpenRouter"},
@@ -151,10 +123,7 @@ func omniPresetsBase() map[string]*ProviderConf {
 			Free: true, Quirks: []string{"effort"},
 			Limits: pvLim(Limits{RPM: 10, RPD: 100, TPM: 8000, TPD: 200000, MaxReq: 7500}), Signup: "https://console.groq.com/keys",
 			KeyHint: "começa com gsk_", KeyRE: `^gsk_`, Title: "Groq"},
-		// z-ai/glm-5.3 reached end of life on 2026-10-28 (HTTP 410 in 14 runs);
-		// nemotron-3-ultra is listed by /v1/models (2026-11-12) and answers
-		// 98% over OpenRouter.
-		"nvidia": {Type: "openai", BaseURL: "https://integrate.api.nvidia.com/v1", KeyEnv: "NVIDIA_API_KEY", DefaultModel: "nvidia/nemotron-3-ultra-550b-a55b",
+		"nvidia": {Type: "openai", BaseURL: "https://integrate.api.nvidia.com/v1", KeyEnv: "NVIDIA_API_KEY", DefaultModel: fcGet().Defaults["nvidia"],
 			Free: true, Train: true, Probe: "chat1",
 			Limits: pvLim(Limits{RPM: 40, Scope: "key"}), Signup: "https://build.nvidia.com/settings/api-keys",
 			KeyHint: "começa com nvapi-", KeyRE: `^nvapi-`, Title: "NVIDIA API Catalog"},
@@ -165,8 +134,9 @@ func omniPresetsBase() map[string]*ProviderConf {
 			DefaultModel: "@cf/moonshotai/kimi-k2.5", Free: true, Account: true, AccountEnv: "CLOUDFLARE_ACCOUNT_ID",
 			Probe:  "https://api.cloudflare.com/client/v4/accounts/{ACCOUNT}/ai/models/search?per_page=1",
 			Limits: pvLim(Limits{Scope: "key"}), Signup: "https://dash.cloudflare.com/profile/api-tokens", Title: "Cloudflare Workers AI"},
-		"sambanova": {Type: "openai", BaseURL: "https://api.sambanova.ai/v1", KeyEnv: "SAMBANOVA_API_KEY", DefaultModel: "DeepSeek-V3.1",
-			Free: true, Probe: "chat1",
+		"sambanova": {Type: "openai", BaseURL: "https://api.sambanova.ai/v1", KeyEnv: "SAMBANOVA_API_KEY", DefaultModel: "gpt-oss-120b",
+			Card:   true, // HTTP 402 PAYMENT_METHOD_REQUIRED on every model since 2026-12
+			Probe:  "chat1",
 			Limits: pvLim(Limits{RPM: 20, RPD: 20, TPD: 200000}), Signup: "https://cloud.sambanova.ai/apis", Title: "SambaNova Cloud"},
 		"zai": {Type: "openai", BaseURL: "https://api.z.ai/api/paas/v4", KeyEnv: "ZAI_API_KEY", DefaultModel: "glm-4.7-flash",
 			Free: true, Limits: pvLim(Limits{Conc: 1, Scope: "key"}), Signup: "https://z.ai/manage-apikey/apikey-list", Title: "Z.ai (GLM Flash)"},
@@ -175,8 +145,9 @@ func omniPresetsBase() map[string]*ProviderConf {
 			Limits: pvLim(Limits{RPM: 20, Monthly: 1000, Scope: "key"}), Signup: "https://dashboard.cohere.com/api-keys", Title: "Cohere (trial)"},
 		"ollama-cloud": {Type: "openai", BaseURL: "https://ollama.com/v1", KeyEnv: "OLLAMA_API_KEY", DefaultModel: "glm-5.3-flash",
 			Free: true, Probe: "chat1", Limits: pvLim(Limits{Conc: 1, Scope: "key"}), Signup: "https://ollama.com/settings/keys", Title: "Ollama Cloud"},
-		"vercel": {Type: "openai", BaseURL: "https://ai-gateway.vercel.sh/v1", KeyEnv: "AI_GATEWAY_API_KEY", DefaultModel: "poolside/laguna-s-2.1-free",
-			Free: true, FreeIDs: true, Signup: "https://vercel.com/dashboard", Title: "Vercel AI Gateway"},
+		"vercel": {Type: "openai", BaseURL: "https://ai-gateway.vercel.sh/v1", KeyEnv: "AI_GATEWAY_API_KEY", DefaultModel: "nvidia/nemotron-3.5-lightning-free",
+			Card:   true, // HTTP 403 customer_verification_required without a card (2026-12)
+			Signup: "https://vercel.com/dashboard", Title: "Vercel AI Gateway"},
 		"codestral": {Type: "openai", BaseURL: "https://codestral.mistral.ai/v1", KeyEnv: "CODESTRAL_API_KEY", DefaultModel: "codestral-latest",
 			Free: true, Probe: "chat1", Limits: pvLim(Limits{RPM: 30, RPD: 2000, Scope: "key"}), Signup: "https://console.mistral.ai/codestral", Title: "Mistral Codestral"},
 		"cerebras": {Type: "openai", BaseURL: "https://api.cerebras.ai/v1", KeyEnv: "CEREBRAS_API_KEY", DefaultModel: "gpt-oss-120b",
@@ -206,26 +177,18 @@ var presetModels = []presetModel{
 	{"gemini/gemini-3.8-flash", ModelConf{Q: 84, Context: 1048576, Tiers: pvTiers("smart", "long"), Limits: pvLim(Limits{RPD: 20, Reset: "PT"})}},
 	{"gemini/gemini-3.6-flash", ModelConf{Q: 80, Context: 1048576, Tiers: pvTiers("smart", "long"), Limits: pvLim(Limits{RPD: 20, Reset: "PT"})}},
 	{"gemini/gemini-3.5-flash-lite", ModelConf{Q: 65, Context: 1048576, Tiers: pvTiers("fast", "long", "free"), Limits: pvLim(Limits{RPD: 500, Reset: "PT"})}},
-	// the NVIDIA route of the model that answers 98% via OpenRouter (122/124);
-	// listed by integrate.api.nvidia.com/v1/models on 2026-11-12
-	{"nvidia/nvidia/nemotron-3-ultra-550b-a55b", ModelConf{Q: 75, Context: 1000000, Tiers: pvTiers("smart", "coder", "long")}},
+	// kilo, openrouter and nvidia: catalog/free-models.json (freecat.go)
 	{"cloudflare/@cf/moonshotai/kimi-k2.5", ModelConf{Q: 80, Tiers: pvTiers("coder")}},
 	{"mistral/devstral-medium-latest", ModelConf{Q: 78, Tiers: pvTiers("coder")}},
-	{"openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", ModelConf{Q: 75, Context: 1000000, Tiers: pvTiers("smart", "coder", "free", "long")}},
-	{"openrouter/nvidia/nemotron-3.5-lightning:free", ModelConf{Q: 55, Tiers: pvTiers("fast", "free")}},
-	{"sambanova/DeepSeek-V3.1", ModelConf{Q: 74, Context: 131072, Tiers: pvTiers("coder", "free")}},
-	{"sambanova/gpt-oss-120b", ModelConf{Q: 66, Context: 131072, Tiers: pvTiers("fast", "free")}},
-	{"kilo/" + kiloDefaultModel, ModelConf{Q: 75, Context: 1000000, MaxOut: 65536, Tiers: pvTiers("coder", "free", "long")}},
-	{"kilo/openrouter/free", ModelConf{Q: 58, Context: 200000, Tiers: pvTiers("fast", "free")}},
-	{"kilo/nvidia/nemotron-3.5-lightning:free", ModelConf{Q: 55, Context: 1000000, MaxOut: 65536, Tiers: pvTiers("fast", "free")}},
-	{"kilo/" + pvOldKiloDefault, ModelConf{Q: 60, Context: 256000}}, // manual only: stalls often
+	{"sambanova/gpt-oss-120b", ModelConf{Q: 66, Context: 131072, Tiers: pvTiers("fast")}},
 	{"zai/glm-4.7-flash", ModelConf{Q: 70, Tiers: pvTiers("coder", "free")}},
-	{"groq/openai/gpt-oss-120b", ModelConf{Q: 66, Context: 131072, MaxReq: 7500, Tiers: pvTiers("fast")}},
-	{"groq/qwen/qwen3.8-27b", ModelConf{Q: 62, Context: 131072, MaxReq: 7500, MaxTokens: 16384, Tiers: pvTiers("fast")}},
-	{"groq/openai/gpt-oss-20b", ModelConf{Q: 52, Context: 131072, MaxReq: 7500, Tiers: pvTiers("fast")}},
+	// with the compact request (fitinput.go) gpt-oss works as a coding reserve;
+	// qwen's free plan allows 1000 output tokens per minute: short answers only
+	{"groq/openai/gpt-oss-120b", ModelConf{Q: 66, Context: 131072, MaxReq: 7500, Tiers: pvTiers("fast", "coder", "free")}},
+	{"groq/qwen/qwen3.8-27b", ModelConf{Q: 50, Context: 131072, MaxReq: 7500, MaxTokens: 900, Tiers: pvTiers("fast")}},
+	{"groq/openai/gpt-oss-20b", ModelConf{Q: 52, Context: 131072, MaxReq: 7500, Tiers: pvTiers("fast", "free")}},
 	{"ollama-cloud/glm-5.3-flash", ModelConf{Q: 74, Tiers: pvTiers("coder")}},
 	{"cohere/north-mini-code", ModelConf{Q: 70, Context: 256000, Tiers: pvTiers("coder")}},
-	{"vercel/poolside/laguna-s-2.1-free", ModelConf{Q: 60, Tiers: pvTiers("free")}},
 	{"codestral/codestral-latest", ModelConf{Q: 45, Tiers: pvTiers("fast")}},
 	{"cerebras/gpt-oss-120b", ModelConf{Q: 66, Context: 65536, MaxReq: 28000, Tiers: pvTiers("fast")}},
 	// paid / subscription: only in an emergency under the default policy
@@ -243,6 +206,7 @@ func presetModelMap() map[string]*ModelConf {
 		mc := p.mc
 		m[p.ref] = &mc
 	}
+	fcOverlay(m)
 	return m
 }
 
@@ -493,25 +457,26 @@ func (c *Config) pvIsFreeish(ref string) bool {
 }
 
 // implicitFreeChain (G4): kilo's keyless default and its fast free models, groq
-// when it has a key, reachable local servers. Groq is left out of the main
-// agent's chain (gpt-oss-120b: 177/577 ok there, PROV-4) and of any request
-// that is over half its tokens-per-minute or while it cools down.
+// when it has a key, reachable local servers. Groq was out of the main agent's
+// chain while the full request did not fit it (177/577 ok, PROV-4); with the
+// compact request (fitinput.go) it is the last hosted reserve. Other roles
+// skip it when the request is over half its tokens-per-minute.
 func (c *Config) implicitFreeChain(n Need) []string {
 	var out []string
 	if pc := c.Providers["kilo"]; pc != nil && pc.DefaultModel != "" && !c.omniExcluded("kilo") {
 		out = append(out, "kilo/"+pc.DefaultModel)
-		for _, m := range kiloFastFree {
+		for _, m := range kiloFastFree() {
 			if r := "kilo/" + m; m != pc.DefaultModel && !c.omniExcluded(r) {
 				out = append(out, r)
 			}
 		}
 	}
-	if pc := c.Providers["groq"]; pc != nil && pc.DefaultModel != "" && c.HasCreds("groq") && n.Role != "main" && n.Role != "compact" {
+	if pc := c.Providers["groq"]; pc != nil && pc.DefaultModel != "" && c.HasCreds("groq") && n.Role != "compact" {
 		r := "groq/" + pc.DefaultModel
 		lim, _ := c.pvEffLimits(r)
 		tokens := n.tokensFor(c, r)
 		st := c.pvState(r, tokens)
-		if (lim.TPM == 0 || tokens < lim.TPM/2) && (st.Ready || st.Wait <= acSkipWait) && !st.Dead && !st.TooBig {
+		if (n.Role == "main" || lim.TPM == 0 || tokens < lim.TPM/2) && (st.Ready || st.Wait <= acSkipWait) && !st.Dead && !st.TooBig {
 			out = append(out, r)
 		}
 	}
@@ -987,12 +952,12 @@ var pvSetupNotes = map[string]string{
 	"groq":         "100 pedidos/dia por modelo no plano grátis, mas só ~7,5 mil tokens por pedido (8k por minuto): ótimo para tarefas rápidas",
 	"nvidia":       "~40 pedidos/min; GLM-5.3, Kimi K2.6, DeepSeek V4.1; o uso é registrado pela NVIDIA",
 	"mistral":      "plano Experiment: precisa de telefone e aceita treino com seus dados; ~1 pedido/s",
-	"sambanova":    "20 pedidos/dia por modelo (5 modelos); sem cartão",
+	"sambanova":    "desde 12/2026 pede cartão cadastrado (HTTP 402 sem ele)",
 	"cloudflare":   "10 mil neurons/dia; precisa também do Account ID (CLOUDFLARE_ACCOUNT_ID)",
 	"zai":          "GLM-4.7-Flash grátis; 1 pedido por vez; use chave da API padrão (não a do Coding Plan)",
 	"cohere":       "chave trial: 1000 chamadas por mês, só para avaliação",
 	"ollama-cloud": "cota inicial pequena; 1 pedido por vez; não treina com seus dados",
-	"vercel":       "crédito mensal só para modelos -free; nunca compre créditos nessa conta ou o grátis acaba",
+	"vercel":       "desde 12/2026 pede cartão cadastrado até para os modelos -free (HTTP 403 sem ele)",
 	"codestral":    "focado em completar código; fraco como agente",
 	"cerebras":     "crédito único de US$5 depois de cadastrar cartão; expira em 30 dias",
 	"deepseek":     "pago e barato (uso de emergência): ~US$0,15/0,60 por milhão de tokens",

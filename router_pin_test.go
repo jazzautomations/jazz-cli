@@ -445,10 +445,11 @@ func TestDropAnnouncedOncePerTurn(t *testing.T) {
 	}
 }
 
-// PROV-4: groq/gpt-oss-120b (177/577 ok in the main loop) is not part of the
-// main agent's implicit chain; it stays for sub/fast while the request fits
-// half its tokens-per-minute.
-func TestImplicitChainGroqNotInMain(t *testing.T) {
+// PROV-4 kept groq/gpt-oss-120b out of the main agent's implicit chain (177/577
+// ok) because the full request did not fit its tokens-per-minute. The compact
+// request does (fitinput.go), so it is the last hosted reserve there. Sub/fast
+// use it while the request fits half its tokens-per-minute.
+func TestImplicitChainGroqLastInMain(t *testing.T) {
 	c := pvTestCfg(t)
 	t.Setenv("GROQ_API_KEY", "gsk_x")
 	has := func(got []string) bool {
@@ -459,8 +460,9 @@ func TestImplicitChainGroqNotInMain(t *testing.T) {
 		}
 		return false
 	}
-	if got := c.CandidatesFor(Need{Role: "main"}, "openrouter/foo:free"); has(got) {
-		t.Fatalf("main chain has groq: %v", got)
+	got := c.CandidatesFor(Need{Role: "main"}, "openrouter/foo:free")
+	if !has(got[len(got)-1:]) || has(got[:len(got)-1]) {
+		t.Fatalf("groq must be the last of the main chain: %v", got)
 	}
 	if got := c.CandidatesFor(Need{Role: "sub", Tokens: 2000}, "openrouter/foo:free"); !has(got) {
 		t.Fatalf("sub chain lost groq: %v", got)
