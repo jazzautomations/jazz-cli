@@ -14,11 +14,12 @@ import (
 // AnthropicProvider speaks the native Messages API with prompt caching and
 // extended thinking (G22).
 type AnthropicProvider struct {
-	Name    string
-	BaseURL string
-	Key     string
-	Headers map[string]string
-	cfg     *Config
+	Name     string
+	BaseURL  string
+	Key      string
+	fixedKey bool // doctor probes exactly one credential
+	Headers  map[string]string
+	cfg      *Config
 	// dropBind is armed the first time the API rejects a replayed thinking
 	// block as bound to a different conversation: the prefix change (resume,
 	// compaction, an edited earlier message) is permanent for the session, so
@@ -273,9 +274,10 @@ func (p *AnthropicProvider) Chat(ctx context.Context, req ChatRequest, fn Stream
 			body["tool_choice"] = map[string]any{"type": "none"}
 		}
 	}
+	tokens := pvEstTokens(req)
 	ref := p.Name + "/" + req.Model
-	if p.cfg != nil {
-		if k := p.cfg.APIKeyFor(ref); k != "" {
+	if p.cfg != nil && !p.fixedKey {
+		if k := p.cfg.keyForRequest(ref, tokens); k != "" {
 			p.Key = k // key pools: re-pick now that the model (and its scope) is known
 		}
 	}
@@ -286,7 +288,6 @@ func (p *AnthropicProvider) Chat(ctx context.Context, req ChatRequest, fn Stream
 	if p.dropBind.Load() {
 		pvAnthDropBinding(body, h)
 	}
-	tokens := pvEstTokens(req)
 	fp := pvKeyPrint(p.Key)
 	send := func() (*ChatResponse, error) {
 		p.cfg.rlBegin(ref, tokens, fp)

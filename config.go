@@ -420,6 +420,10 @@ func (c *Config) applyDefaults() {
 	if z := c.Providers["zen"]; z != nil && strings.Contains(z.BaseURL, "opencode.ai") {
 		z.NoKey = false
 	}
+	if id, ok := strings.CutPrefix(c.Model, "kilo/"); ok && kiloRetired(id) {
+		// saved as the default of its time, not as a choice (cfgModelChosen)
+		c.Model = "kilo/" + kiloDefaultModel()
+	}
 	if c.Models == nil {
 		c.Models = map[string]*ModelConf{}
 	}
@@ -459,7 +463,7 @@ func pvFillProvider(u, d *ProviderConf) {
 	if u.KeyEnv == "" {
 		u.KeyEnv = d.KeyEnv
 	}
-	if u.DefaultModel == "" || (pvRetiredKiloDefaults[u.DefaultModel] && d.DefaultModel == kiloDefaultModel) {
+	if u.DefaultModel == "" || (kiloRetired(u.DefaultModel) && d.DefaultModel == kiloDefaultModel()) {
 		u.DefaultModel = d.DefaultModel // a retired keyless default stalls or 404s: migrate it
 	}
 	if u.Headers == nil && d.Headers != nil {
@@ -766,13 +770,17 @@ func (c *Config) APIKey(provider string) string {
 	case 1:
 		return keys[0]
 	}
-	return c.pickPoolKey(provider, "", keys)
+	return c.pickPoolKey(provider, "", keys, 0)
 }
 
 // APIKeyFor is APIKey scoped to a model ref: a pooled key is only chosen when
 // it is alive for that ref (its per-key budget bucket is not dead). Called by
 // the providers at request time, when the model is known.
 func (c *Config) APIKeyFor(ref string) string {
+	return c.keyForRequest(ref, 0)
+}
+
+func (c *Config) keyForRequest(ref string, tokens int) string {
 	prov, _ := SplitModel(ref)
 	keys := c.APIKeys(prov)
 	switch len(keys) {
@@ -781,7 +789,7 @@ func (c *Config) APIKeyFor(ref string) string {
 	case 1:
 		return keys[0]
 	}
-	return c.pickPoolKey(prov, ref, keys)
+	return c.pickPoolKey(prov, ref, keys, tokens)
 }
 
 // pvAltKeyEnv lists alternative env var names accepted for a key.
@@ -850,7 +858,7 @@ func (c *Config) PickDefaultModel() string {
 	if pc, ok := c.Providers["kilo"]; ok {
 		return "kilo/" + pc.DefaultModel
 	}
-	return "kilo/" + kiloDefaultModel
+	return "kilo/" + kiloDefaultModel()
 }
 
 func (c *Config) NewProvider(provider string) (Provider, error) {

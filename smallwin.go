@@ -49,7 +49,7 @@ func (a *Agent) smallWin(ref string) bool {
 		return false
 	}
 	w, _ := a.limitsOf(ref)
-	return w <= swMaxWindow
+	return w <= swMaxWindow || a.cfg.tightCap(ref) > 0
 }
 
 // swSpecs is the tool list of the compact request: the core tools, with the
@@ -80,8 +80,12 @@ func (a *Agent) swSystem(ref string) string {
 			}
 		}
 		a.swSys = b.String()
-		w, _ := a.limitsOf(ref)
-		a.ui.Warn(fmt.Sprintf("%s tem janela pequena (%d tokens): prompt curto e só read/write/edit/bash", ref, w))
+		// a tight budget is announced when the request goes out (agent.go):
+		// the router also builds this prompt just to size a candidate
+		if a.cfg.tightCap(ref) == 0 {
+			w, _ := a.limitsOf(ref)
+			a.ui.Warn(fmt.Sprintf("%s tem janela pequena (%d tokens): prompt curto e só read/write/edit/bash", ref, w))
+		}
 	}
 	return a.swSys
 }

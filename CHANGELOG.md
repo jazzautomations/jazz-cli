@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.15.4-dev (em desenvolvimento)
+
+Groq cabe no limite, o pool de chaves espera em vez de desistir, e os modelos grátis se atualizam sozinhos.
+
+- **Groq para de estourar o limite de entrada.** O primeiro pedido num projeto quase vazio tinha 6433 tokens, contra um teto de 8000 por minuto; o primeiro arquivo lido já passava. Provedor com teto de até 12k tokens por pedido agora recebe prompt curto, quatro ferramentas e o histórico cortado para caber: o mesmo pedido caiu para 1908. A conversa inteira continua salva para quando outro modelo assumir.
+- **A estimativa conta os schemas das ferramentas.** Ela dizia 3379 onde a Groq contava 6433.
+- **O pool espera a chave que volta primeiro.** Uma chave recusada encerrava o turno mesmo com as outras a segundos de liberar. Saída reservada e não usada também deixa de ocupar a chave.
+- **Modelo lotado não derruba a chave.** O 429 "rate-limited upstream" do OpenRouter e do Kilo esfria só aquele modelo.
+- **Catálogo de modelos grátis automático.** O CI aplica uma prova de agente a cada 6 h e commita `catalog/free-models.json`; o jazz instalado baixa o arquivo uma vez por dia, ou quando um modelo some. `jazz omni update` baixa na hora. `JAZZ_NO_UPDATE_CHECK=1` desliga.
+- **`nemotron-3-ultra` saiu.** Respondia 404 no Kilo, no OpenRouter e na NVIDIA em 25/12/2026. Config que salvou esse padrão migra sozinha.
+- **SambaNova e Vercel saem do rodízio grátis:** passaram a exigir cartão cadastrado.
+- O Jazz ajusta a reserva de saída ao limite do modelo. Um pedido curto com 16 mil tokens de saída configurados volta a funcionar na Groq.
+- A seleção de chave considera o tamanho do pedido e o saldo de cada chave. A Groq informa a cota diária nos cabeçalhos da resposta.
+- `jazz doctor --pool groq` testa as chaves em ordem. Respostas vazias falham no diagnóstico. Uma chave que volta a funcionar recupera seu lugar sem apagar as cotas das outras.
+
 ## 0.15.3 — 2026-12-09
 
 Interop real com clientes ACP e correção do CI Windows.

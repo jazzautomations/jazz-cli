@@ -85,7 +85,7 @@ func TestQuota429RotatesAcrossProviders(t *testing.T) {
 	now := pvSetClock(t, time.Date(2026, 10, 26, 12, 0, 0, 0, time.UTC))
 	t.Setenv("GROQ_API_KEY", "gsk_test")
 	c.Omni.Enabled = true
-	first := "kilo/" + kiloDefaultModel
+	first := "kilo/" + kiloDefaultModel()
 	before := c.Candidates(first)
 	if len(before) < 2 || before[0] != first {
 		t.Fatalf("chain before: %v", before)

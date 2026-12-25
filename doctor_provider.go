@@ -57,13 +57,13 @@ func pfDoctorProvider(cfg *Config, arg string, w io.Writer) int {
 			fmt.Fprintf(w, "  ✗ sem chave: rode jazz key %s (ou exporte %s)\n\n", prov, pc.KeyEnv)
 			return 1
 		}
-		key := cfg.APIKey(prov)
+		key := cfg.keyForRequest(ref, pvEstTokens(pfProbe(model)))
 		fmt.Fprintf(w, "  chave    %s (de %s)\n", pfMaskKey(key), src)
 		if wn := KeyFormatWarning(cfg, prov, key); wn != "" {
 			fmt.Fprintln(w, "  aviso:", wn)
 		}
 		if st := cfg.pvState(ref, 0); st.Dead {
-			fmt.Fprintf(w, "  aviso: o jazz marcou %s como indisponível (%s); um teste bem-sucedido aqui limpa a marca\n", ref, st.Why)
+			fmt.Fprintf(w, "  aviso: o jazz marcou %s como indisponível (%s); o teste ignora a marca\n", ref, st.Why)
 		}
 	}
 	p, err := cfg.NewProvider(prov)
@@ -71,11 +71,62 @@ func pfDoctorProvider(cfg *Config, arg string, w io.Writer) int {
 		fmt.Fprintln(w, "  ✗", err)
 		return 1
 	}
+	defer FlushRateLimits()
+	return pfProbeResult(p, model, w, false)
+}
+
+func pfProbe(model string) ChatRequest {
+	return ChatRequest{Model: model, MaxTokens: 512, Messages: []Message{{Role: "user", Content: "Responda apenas: ok"}}}
+}
+
+func pfDoctorPool(cfg *Config, arg string, w io.Writer) int {
+	ref, err := cfg.ResolveModel(strings.TrimSpace(arg))
+	if err != nil || isOmniRef(ref) {
+		fmt.Fprintln(w, "informe um provedor concreto e um modelo válido")
+		return 2
+	}
+	prov, model := SplitModel(ref)
+	keys := cfg.APIKeys(prov)
+	if len(keys) == 0 {
+		fmt.Fprintln(w, "sem chaves de API para testar")
+		return 1
+	}
+	p, err := cfg.NewProvider(prov)
+	if err != nil {
+		fmt.Fprintln(w, err)
+		return 1
+	}
+	defer FlushRateLimits()
+	fmt.Fprintf(w, "%s · %d chave(s) de %s\n", ref, len(keys), pfKeySource(cfg, prov))
+	ok := 0
+	for i, key := range keys {
+		switch v := p.(type) {
+		case *OpenAIProvider:
+			v.Key, v.fixedKey = key, true
+		case *AnthropicProvider:
+			v.Key, v.fixedKey = key, true
+		default:
+			fmt.Fprintln(w, "provedor sem suporte a pool de chaves")
+			return 2
+		}
+		fmt.Fprintf(w, "  #%d ", i+1)
+		if pfProbeResult(p, model, w, true) == 0 {
+			ok++
+			rlConfirmKey(prov, key)
+		}
+	}
+	fmt.Fprintf(w, "%d/%d chaves responderam com texto.\n", ok, len(keys))
+	if ok != len(keys) {
+		return 1
+	}
+	return 0
+}
+
+func pfProbeResult(p Provider, model string, w io.Writer, brief bool) int {
 	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 	t0 := time.Now()
-	resp, err := p.Chat(ctx, ChatRequest{Model: model, MaxTokens: 32,
-		Messages: []Message{{Role: "user", Content: "Responda apenas: ok"}}}, nil)
+	resp, err := p.Chat(ctx, pfProbe(model), nil)
 	ms := time.Since(t0).Milliseconds()
 	var ae *APIError
 	switch {
@@ -87,17 +138,40 @@ func pfDoctorProvider(cfg *Config, arg string, w io.Writer) int {
 		fmt.Fprintf(w, "  ✗ HTTP 200 em %d ms, mas o modelo recusou (stop_reason %q): %s\n", ms, resp.Stop, redactSecrets(why))
 		fmt.Fprintln(w, "    a conexão e a chave funcionam; o recusado foi o conteúdo. Reformule ou troque de modelo (/model).")
 		return 1
+	case err == nil && (resp == nil || strings.TrimSpace(resp.Text) == ""):
+		fmt.Fprintf(w, "  ✗ HTTP 200 em %d ms, resposta vazia", ms)
+		if resp != nil {
+			fmt.Fprintf(w, " (stop %s, %d tokens de saída)", resp.Stop, resp.Usage.Out)
+		}
+		fmt.Fprintln(w)
+		return 1
 	case err == nil:
+		if brief {
+			fmt.Fprintf(w, "  ✓ HTTP 200 em %d ms\n", ms)
+			return 0
+		}
 		fmt.Fprintf(w, "  ✓ HTTP 200 em %d ms · stop %s · %d+%d tokens · resposta: %s\n\n", ms, resp.Stop, resp.Usage.In, resp.Usage.Out, oneLine(redactSecrets(resp.Text), 80))
-		ResetRateLimits(prov) // a working key clears an old "credencial recusada"
+		switch v := p.(type) {
+		case *OpenAIProvider:
+			rlConfirmKey(v.Name, v.Key)
+		case *AnthropicProvider:
+			rlConfirmKey(v.Name, v.Key)
+		}
 		return 0
 	case errors.As(err, &ae):
 		fmt.Fprintf(w, "  ✗ HTTP %d em %d ms\n", ae.Status, ms)
+		if brief {
+			return 1
+		}
 		fmt.Fprintf(w, "    corpo: %s\n", oneLine(redactSecrets(ae.Body), 600))
 		if h := pfDoctorHint(ae); h != "" {
 			fmt.Fprintln(w, "    →", h)
 		}
 	default:
+		if brief {
+			fmt.Fprintln(w, "  ✗ falha de conexão ou protocolo")
+			return 1
+		}
 		fmt.Fprintf(w, "  ✗ falhou em %d ms: %s\n", ms, oneLine(redactSecrets(err.Error()), 600))
 	}
 	fmt.Fprintln(w)

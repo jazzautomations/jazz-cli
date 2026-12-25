@@ -21,7 +21,7 @@ import (
 	"jazzcli/internal/early" // GC tuned before this package's init (internal/early)
 )
 
-var version = "0.15.3"
+var version = "0.15.4-dev"
 
 func usage() {
 	fmt.Print(`jazz — agente de código no terminal
@@ -54,6 +54,7 @@ uso:
   jazz update [--check]              atualiza o jazz (verifica sha256)
   jazz bug                           gera um pacote .tar.gz pra reportar problema
   jazz doctor [-v] [--sandbox-probe] diagnóstico (-v: argv do sandbox; probe: o que o sandbox lê)
+  jazz doctor --pool <p>[/modelo]     testa cada chave com uma requisição, sem exibir as chaves
   jazz doctor --provider <p>[/modelo] testa um pedido real e mostra HTTP + erro (sem a chave)
   jazz script [nome] ['{json}']      lista os scripts prontos ou roda um (JSON no stdout, sem modelo)
   jazz sessions [--json] [-n N]      sessões desta pasta: situação (concluída/incompleta/negada), tokens, custo, duração
@@ -356,7 +357,8 @@ func main() {
 		fatal(err.Error())
 	}
 	pfNoteConfig(cfg)
-	x11Autodetect() // own X socket + SSH → real GUI opens (x11.go)
+	fcRefresh(fcTTL) // free-model catalog, once a day in the background (freecat.go)
+	x11Autodetect()  // own X socket + SSH → real GUI opens (x11.go)
 	if err := otlpConfigure(cfg, *otlpEndpoint); err != nil {
 		pfUsageErr(err.Error())
 	}
@@ -605,7 +607,7 @@ func main() {
 	cfg.StrictModel = *strictModel || os.Getenv("JAZZ_STRICT_MODEL") == "1"
 	if cfg.StrictModel && !cfg.Pinned {
 		why := ""
-		if cfg.Model == "kilo/"+kiloDefaultModel {
+		if cfg.Model == "kilo/"+kiloDefaultModel() {
 			why = "; o model da config (" + cfg.Model + ") é o padrão da instalação, não conta como escolha — passe -m ou mude o model na config"
 		}
 		pfUsageErr("--strict-model precisa de um modelo escolhido (-m provedor/modelo)" + why)
@@ -2855,6 +2857,11 @@ func cmdDoctor(cfg *Config, root string, args []string, verbose bool) {
 			verbose = true
 		case "sandbox-probe", "probe":
 			probe = true
+		case "pool":
+			if i+1 >= len(args) {
+				pfUsageErr("uso: jazz doctor --pool <provedor>[/modelo]")
+			}
+			pfQuit(pfDoctorPool(cfg, args[i+1], os.Stdout))
 		case "provider", "p":
 			if i+1 >= len(args) {
 				pfUsageErr("uso: jazz doctor --provider <provedor>[/modelo]   (ex.: anthropic, anthropic/claude-sonnet-5-5)")

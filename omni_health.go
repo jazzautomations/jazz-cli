@@ -24,10 +24,11 @@ func omniHealthProbe(cfg *Config, timeout time.Duration) (string, int) {
 	var rows []res
 	dead := 0
 	pres := omniPresets()
-	for _, pm := range presetModels {
-		if !acHasTier(pm.mc.Tiers, "free") {
+	for ref, mc := range presetModelMap() {
+		if !acHasTier(mc.Tiers, "free") {
 			continue
 		}
+		pm := presetModel{ref: ref}
 		prov, model := SplitModel(pm.ref)
 		pc := pres[prov]
 		if pc == nil {
@@ -65,7 +66,7 @@ func omniHealthProbe(cfg *Config, timeout time.Duration) (string, int) {
 		b.WriteByte('\n')
 	}
 	if dead > 0 {
-		fmt.Fprintf(&b, "\n%d modelo(s) free MORTO(s) (404) — atualize presetModels/kiloFastFree em omni.go\n", dead)
+		fmt.Fprintf(&b, "\n%d modelo(s) free MORTO(s) (404). kilo/openrouter/nvidia/groq: o CI troca sozinho e jazz omni update baixa; os outros: presetModels em omni.go\n", dead)
 	} else {
 		b.WriteString("\nnenhum modelo free morto (404) entre os que têm credencial\n")
 	}

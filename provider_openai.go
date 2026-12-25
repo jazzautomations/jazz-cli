@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -16,14 +17,15 @@ import (
 // (Router, Quirks); when those are empty (tests, hand-made configs) they are
 // guessed from the base URL.
 type OpenAIProvider struct {
-	Name    string
-	BaseURL string
-	Key     string
-	Headers map[string]string // extra headers (already expandEnv'd)
-	Router  string            // "openrouter" | "kilo" | "" (guess from URL)
-	Quirks  []string          // see ProviderConf.Quirks
-	Ollama  bool              // send options.num_ctx
-	cfg     *Config           // limits, rate limiter, models cache (nil in tests)
+	Name     string
+	BaseURL  string
+	Key      string
+	fixedKey bool              // doctor probes exactly one credential
+	Headers  map[string]string // extra headers (already expandEnv'd)
+	Router   string            // "openrouter" | "kilo" | "" (guess from URL)
+	Quirks   []string          // see ProviderConf.Quirks
+	Ollama   bool              // send options.num_ctx
+	cfg      *Config           // limits, rate limiter, models cache (nil in tests)
 }
 
 func (p *OpenAIProvider) router() string {
@@ -269,9 +271,35 @@ func pvEstTokens(req ChatRequest) int {
 		}
 	}
 	for _, t := range req.Tools {
-		n += len(t.Name) + len(t.Description) + 200
+		n += len(t.Name) + len(t.Description) + 60 + pvSchemaBytes(t)
 	}
 	return n*10/35 + req.MaxTokens
+}
+
+var pvSchemaSize sync.Map // tool name + description size -> bytes of its JSON schema
+
+// pvSchemaBytes is the size of a tool's schema on the wire. A flat guess of
+// 200 bytes per tool put the first request at 3379 tokens when Groq counted
+// 6433 (25/12/2026): over a cap the router believed it was under.
+func pvSchemaBytes(t ToolSpec) int {
+	if len(t.Params) == 0 {
+		return 0
+	}
+	key := fmt.Sprintf("%s\x00%d\x00%d", t.Name, len(t.Description), len(t.Params))
+	if v, ok := pvSchemaSize.Load(key); ok {
+		return v.(int)
+	}
+	b, _ := json.Marshal(t.Params)
+	pvSchemaSize.Store(key, len(b))
+	return len(b)
+}
+
+func (c *Config) fitOutput(ref string, req *ChatRequest) {
+	if c == nil || req.MaxTokens <= 0 {
+		return
+	}
+	n := Need{Tokens: pvEstTokens(*req), output: req.MaxTokens}
+	req.MaxTokens -= n.Tokens - n.tokensFor(c, ref)
 }
 
 func (p *OpenAIProvider) Chat(ctx context.Context, req ChatRequest, fn StreamFn) (*ChatResponse, error) {
@@ -282,6 +310,7 @@ func (p *OpenAIProvider) Chat(ctx context.Context, req ChatRequest, fn StreamFn)
 		model = strings.TrimPrefix(model, "models/")
 	}
 	ref := p.Name + "/" + model
+	p.cfg.fitOutput(ref, &req)
 	cacheCtl := router == "openrouter" && (strings.HasPrefix(model, "anthropic/") || strings.HasPrefix(model, "google/gemini"))
 	opts := pvOAOpts{prov: p.Name, details: router != "", rc: p.quirk("deepseek-reasoning") || strings.HasPrefix(strings.ToLower(model), "deepseek"),
 		ids9: p.quirk("mistral-ids9"), thoughtSig: p.quirk("gemini-thought-sig"), cache: cacheCtl}
@@ -336,8 +365,8 @@ func (p *OpenAIProvider) Chat(ctx context.Context, req ChatRequest, fn StreamFn)
 	}
 
 	tokens := pvEstTokens(req)
-	if p.cfg != nil {
-		if k := p.cfg.APIKeyFor(ref); k != "" {
+	if p.cfg != nil && !p.fixedKey {
+		if k := p.cfg.keyForRequest(ref, tokens); k != "" {
 			p.Key = k // key pools: re-pick now that the model (and its scope) is known
 		}
 	}
