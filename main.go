@@ -21,7 +21,7 @@ import (
 	"jazzcli/internal/early" // GC tuned before this package's init (internal/early)
 )
 
-var version = "0.15.4-dev"
+var version = "0.15.4"
 
 func usage() {
 	fmt.Print(`jazz — agente de código no terminal

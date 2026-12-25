@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.15.4-dev (em desenvolvimento)
+## 0.15.4 (2026-12-25)
 
 Groq cabe no limite, o pool de chaves espera em vez de desistir, e os modelos grátis se atualizam sozinhos.
 
