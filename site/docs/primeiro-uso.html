@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Primeiro uso · jazz-cli docs</title>
-<meta name="description" content="Primeiro uso">
+<meta name="description" content="O diagnóstico do pool aceita também um modelo, como jazz doctor --pool groq/openai/gpt-oss-20b. Ele consome cota, numera as chaves na ordem salva e sai com código 1 se alguma falhar. Uma chave recu...">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#242933">
 <link rel="canonical" href="https://jazz-cli.jazzautomations.com.br/docs/primeiro-uso">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="jazz-cli docs">
 <meta property="og:title" content="Primeiro uso · jazz-cli docs">
-<meta property="og:description" content="Primeiro uso">
+<meta property="og:description" content="O diagnóstico do pool aceita também um modelo, como jazz doctor --pool groq/openai/gpt-oss-20b. Ele consome cota, numera as chaves na ordem salva e sai com código 1 se alguma falhar. Uma chave recu...">
 <meta property="og:url" content="https://jazz-cli.jazzautomations.com.br/docs/primeiro-uso">
 <meta property="og:image" content="https://jazz-cli.jazzautomations.com.br/assets/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,10 +128,16 @@
 <pre class="code mono"><code>jazz                      # modo interativo; na primeira vez (sem chave) abre 3 passos: como rodar, chave, teste
 jazz setup                # os mesmos 3 passos quando quiser (grátis, Anthropic, OpenAI, ChatGPT, Ollama)
 jazz doctor               # diagnóstico: provedores com credencial, shell, sandbox, terminal
+jazz doctor --provider groq  # testa o modelo padrão com a chave selecionada
+jazz doctor --pool groq      # testa cada chave com um pedido real
 jazz omni setup           # mostra seus provedores, liga o roteamento e sugere chaves grátis
 jazz login                # entra com a conta do ChatGPT (código de dispositivo, sem navegador)
 jazz key openrouter       # salva uma chave (lida escondida); vale pra qualquer provedor</code></pre>
-<ul><li><strong>Sem chave nenhuma</strong> o jazz já funciona: o padrão é <code>kilo/nvidia/nemotron-3-ultra-550b-a55b:free</code>, com
+<p>O diagnóstico do pool aceita também um modelo, como <code>jazz doctor --pool groq/openai/gpt-oss-20b</code>.
+Ele consome cota, numera as chaves na ordem salva e sai com código 1 se alguma falhar.
+Uma chave recusada fica fora da rotação até voltar a responder no teste ou ser substituída.
+Se <code>GROQ_API_KEY</code> estiver definida, ela tem prioridade e só essa chave é testada.</p>
+<ul><li><strong>Sem chave nenhuma</strong> o jazz já funciona: o padrão é o melhor modelo <code>:free</code> do Kilo naquele dia (testado a cada 6 h, veja <code>catalog/free-models.json</code>), com
 reserva automática em outros modelos grátis rápidos. São 200 pedidos/hora por IP nos modelos
 <code>:free</code>; a qualidade varia e <strong>não é lugar pra dado sensível</strong>.</li><li><strong>Provedores grátis e o roteador omni:</strong> com chaves grátis de vários provedores (OpenRouter, Groq,
 Gemini, Mistral, NVIDIA, Cerebras, Cloudflare…), <code>jazz omni setup</code> liga o <strong>omni</strong>, que distribui
@@ -145,12 +151,13 @@ LM Studio, qualquer URL compatível com OpenAI) ou <code>--ollama</code>.</li><l
 por provedor (↑↓ ou o número, digite pra filtrar; grátis/pago, latência medida, "sem chave" pede a
 chave ali mesmo). <code>jazz models</code> lista.</li></ul></div>
 <div class="doc-body" data-l="en" lang="en"><h1 id="first-run">First run<a class="anchor" href="#first-run" aria-label="link">#</a></h1>
-<pre class="code mono"><code>jazz doctor               # diagnostics: providers with credentials, shell, sandbox, terminal
+<pre class="code mono"><code>jazz doctor --pool groq   # one real request per effective key, exits 1 on any failure
+jazz doctor               # diagnostics: providers with credentials, shell, sandbox, terminal
 jazz                      # interactive mode in the current folder
 jazz omni setup           # shows your providers, turns on routing, suggests free keys
 jazz login                # sign in with your ChatGPT account (device code, no browser needed)
 jazz key openrouter       # store a key (hidden input); works for any provider</code></pre>
-<ul><li><strong>No key at all</strong> still works: the default is <code>kilo/nvidia/nemotron-3-ultra-550b-a55b:free</code>, with automatic
+<ul><li><strong>No key at all</strong> still works: the default is the best Kilo <code>:free</code> model of the day (tested every 6 h, see <code>catalog/free-models.json</code>), with automatic
 fallback to other fast free models. Free <code>:free</code> models allow 200 requests/hour per IP; quality
 varies and they are <strong>no place for sensitive data</strong>.</li><li><strong>Free providers and the omni router:</strong> with free keys from several providers (OpenRouter, Groq,
 Gemini, Mistral, NVIDIA, Cerebras, Cloudflare…), <code>jazz omni setup</code> turns on <strong>omni</strong>, which spreads
