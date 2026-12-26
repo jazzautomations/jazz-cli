@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-26T05:55:49Z",
+  "updated": "2026-12-26T13:09:12Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3.5-super-vl:free",
@@ -11,7 +11,7 @@
     "prime-intellect/intellect-4:free",
     "upstage/solar-mini-4-5-free",
     "nvidia/nemotron-3.5-lightning:free",
-    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+    "openrouter/free"
   ],
   "models": [
     {
@@ -141,18 +141,6 @@
       "last_ok": "2026-12-26"
     },
     {
-      "ref": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "q": 54,
-      "context": 256000,
-      "max_out": 65536,
-      "tiers": [
-        "free",
-        "fast"
-      ],
-      "exam": 4,
-      "last_ok": "2026-12-26"
-    },
-    {
       "ref": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "q": 54,
       "tiers": [
@@ -175,18 +163,6 @@
       "last_ok": "2026-12-25"
     },
     {
-      "ref": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "q": 54,
-      "context": 256000,
-      "max_out": 65536,
-      "tiers": [
-        "free",
-        "fast"
-      ],
-      "exam": 4,
-      "last_ok": "2026-12-26"
-    },
-    {
       "ref": "groq/openai/gpt-oss-20b",
       "q": 52,
       "context": 131072,
@@ -199,15 +175,14 @@
       "last_ok": "2026-12-25"
     },
     {
-      "ref": "kilo/recursive/flint-v1.1:free",
+      "ref": "kilo/openrouter/free",
       "q": 52,
-      "context": 262144,
-      "max_out": 235929,
+      "context": 200000,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 3,
+      "exam": 4,
       "last_ok": "2026-12-26"
     },
     {
@@ -224,15 +199,14 @@
       "last_ok": "2026-12-26"
     },
     {
-      "ref": "openrouter/recursive/flint-v1.1:free",
+      "ref": "openrouter/openrouter/free",
       "q": 52,
-      "context": 262144,
-      "max_out": 235929,
+      "context": 200000,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 3,
+      "exam": 4,
       "last_ok": "2026-12-26"
     },
     {
@@ -249,6 +223,18 @@
       "last_ok": "2026-12-26"
     },
     {
+      "ref": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "q": 48,
+      "context": 256000,
+      "max_out": 65536,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2026-12-26"
+    },
+    {
       "ref": "nvidia/poolside/laguna-xs-2.1",
       "q": 48,
       "tiers": [
@@ -259,20 +245,10 @@
       "last_ok": "2026-12-25"
     },
     {
-      "ref": "kilo/openrouter/free",
-      "q": 46,
-      "context": 200000,
-      "tiers": [
-        "free",
-        "fast"
-      ],
-      "exam": 3,
-      "last_ok": "2026-12-26"
-    },
-    {
-      "ref": "openrouter/openrouter/free",
-      "q": 46,
-      "context": 200000,
+      "ref": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "q": 48,
+      "context": 256000,
+      "max_out": 65536,
       "tiers": [
         "free",
         "fast"
