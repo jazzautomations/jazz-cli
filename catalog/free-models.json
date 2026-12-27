@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-27T13:18:46Z",
+  "updated": "2026-12-27T22:18:49Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3.5-super-vl:free",
@@ -282,26 +282,26 @@
     },
     {
       "ref": "kilo/liquid/lfm-3-1.7b:free",
-      "q": 29,
+      "q": 35,
       "context": 262144,
       "max_out": 8192,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 3,
+      "exam": 4,
       "last_ok": "2026-12-27"
     },
     {
       "ref": "openrouter/liquid/lfm-3-1.7b:free",
-      "q": 29,
+      "q": 35,
       "context": 262144,
       "max_out": 8192,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 3,
+      "exam": 4,
       "last_ok": "2026-12-27"
     }
   ],
