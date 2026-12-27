@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-27T05:47:19Z",
+  "updated": "2026-12-27T13:18:46Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3.5-super-vl:free",
@@ -165,6 +165,18 @@
       "last_ok": "2026-12-27"
     },
     {
+      "ref": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "q": 54,
+      "context": 256000,
+      "max_out": 65536,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-27"
+    },
+    {
       "ref": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "q": 54,
       "tiers": [
@@ -185,6 +197,18 @@
       ],
       "exam": 4,
       "last_ok": "2026-12-25"
+    },
+    {
+      "ref": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "q": 54,
+      "context": 256000,
+      "max_out": 65536,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-27"
     },
     {
       "ref": "groq/openai/gpt-oss-20b",
@@ -247,18 +271,6 @@
       "last_ok": "2026-12-26"
     },
     {
-      "ref": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "q": 48,
-      "context": 256000,
-      "max_out": 65536,
-      "tiers": [
-        "free",
-        "fast"
-      ],
-      "exam": 3,
-      "last_ok": "2026-12-27"
-    },
-    {
       "ref": "nvidia/poolside/laguna-xs-2.1",
       "q": 48,
       "tiers": [
@@ -269,10 +281,10 @@
       "last_ok": "2026-12-25"
     },
     {
-      "ref": "openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-      "q": 48,
-      "context": 256000,
-      "max_out": 65536,
+      "ref": "kilo/liquid/lfm-3-1.7b:free",
+      "q": 29,
+      "context": 262144,
+      "max_out": 8192,
       "tiers": [
         "free",
         "fast"
@@ -281,27 +293,15 @@
       "last_ok": "2026-12-27"
     },
     {
-      "ref": "kilo/liquid/lfm-3-1.7b:free",
-      "q": 35,
-      "context": 262144,
-      "max_out": 8192,
-      "tiers": [
-        "free",
-        "fast"
-      ],
-      "exam": 4,
-      "last_ok": "2026-12-27"
-    },
-    {
       "ref": "openrouter/liquid/lfm-3-1.7b:free",
-      "q": 35,
+      "q": 29,
       "context": 262144,
       "max_out": 8192,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 4,
+      "exam": 3,
       "last_ok": "2026-12-27"
     }
   ],
