@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-27T22:18:49Z",
+  "updated": "2026-12-28T06:35:02Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3.5-super-vl:free",
@@ -26,7 +26,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b",
@@ -51,7 +51,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "groq/openai/gpt-oss-120b",
@@ -88,7 +88,7 @@
         "fast"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "kilo/upstage/solar-mini-4-5-free",
@@ -101,7 +101,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "openrouter/prime-intellect/intellect-4:free",
@@ -126,7 +126,7 @@
         "fast"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "kilo/nvidia/nemotron-3.5-lightning:free",
@@ -139,7 +139,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -162,7 +162,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -174,7 +174,7 @@
         "fast"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "nvidia/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -208,7 +208,7 @@
         "fast"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "groq/openai/gpt-oss-20b",
@@ -231,7 +231,7 @@
         "fast"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "kilo/scaledown/toolcall:free",
@@ -255,7 +255,7 @@
         "fast"
       ],
       "exam": 4,
-      "last_ok": "2026-12-27"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "openrouter/scaledown/toolcall:free",
@@ -282,27 +282,27 @@
     },
     {
       "ref": "kilo/liquid/lfm-3-1.7b:free",
-      "q": 35,
+      "q": 29,
       "context": 262144,
       "max_out": 8192,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 4,
-      "last_ok": "2026-12-27"
+      "exam": 3,
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "openrouter/liquid/lfm-3-1.7b:free",
-      "q": 35,
+      "q": 29,
       "context": 262144,
       "max_out": 8192,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 4,
-      "last_ok": "2026-12-27"
+      "exam": 3,
+      "last_ok": "2026-12-28"
     }
   ],
   "retired": [
@@ -312,8 +312,8 @@
     "nvidia/nemotron-3-ultra-550b-a55b:free"
   ],
   "dead": {
-    "kilo/nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-27",
+    "kilo/nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-28",
     "nvidia/nvidia/nemotron-3-ultra-550b-a55b": "2026-12-25",
-    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-27"
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-28"
   }
 }
