@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-28T06:35:02Z",
+  "updated": "2026-12-28T22:31:53Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3.5-super-vl:free",
@@ -8,8 +8,8 @@
     "openrouter": "nvidia/nemotron-3.5-super-vl:free"
   },
   "kilo_fast": [
+    "particle-ai/particle-1:free",
     "prime-intellect/intellect-4:free",
-    "recursive/flint-v1.1:free",
     "upstage/solar-mini-4-5-free",
     "nvidia/nemotron-3.5-lightning:free"
   ],
@@ -66,6 +66,19 @@
       "last_ok": "2026-12-25"
     },
     {
+      "ref": "kilo/particle-ai/particle-1:free",
+      "q": 58,
+      "context": 1048576,
+      "max_out": 943718,
+      "tiers": [
+        "free",
+        "fast",
+        "long"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-28"
+    },
+    {
       "ref": "kilo/prime-intellect/intellect-4:free",
       "q": 58,
       "context": 1048576,
@@ -79,22 +92,23 @@
       "last_ok": "2026-12-26"
     },
     {
-      "ref": "kilo/recursive/flint-v1.1:free",
+      "ref": "kilo/upstage/solar-mini-4-5-free",
       "q": 58,
-      "context": 262144,
-      "max_out": 235929,
+      "context": 524288,
+      "max_out": 131072,
       "tiers": [
         "free",
-        "fast"
+        "fast",
+        "long"
       ],
       "exam": 4,
       "last_ok": "2026-12-28"
     },
     {
-      "ref": "kilo/upstage/solar-mini-4-5-free",
+      "ref": "openrouter/particle-ai/particle-1:free",
       "q": 58,
-      "context": 524288,
-      "max_out": 131072,
+      "context": 1048576,
+      "max_out": 943718,
       "tiers": [
         "free",
         "fast",
@@ -115,18 +129,6 @@
       ],
       "exam": 4,
       "last_ok": "2026-12-26"
-    },
-    {
-      "ref": "openrouter/recursive/flint-v1.1:free",
-      "q": 58,
-      "context": 262144,
-      "max_out": 235929,
-      "tiers": [
-        "free",
-        "fast"
-      ],
-      "exam": 4,
-      "last_ok": "2026-12-28"
     },
     {
       "ref": "kilo/nvidia/nemotron-3.5-lightning:free",
@@ -223,52 +225,28 @@
       "last_ok": "2026-12-25"
     },
     {
-      "ref": "kilo/openrouter/free",
+      "ref": "kilo/recursive/flint-v1.1:free",
       "q": 52,
-      "context": 200000,
+      "context": 262144,
+      "max_out": 235929,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 4,
+      "exam": 3,
       "last_ok": "2026-12-28"
     },
     {
-      "ref": "kilo/scaledown/toolcall:free",
+      "ref": "openrouter/recursive/flint-v1.1:free",
       "q": 52,
-      "context": 1000000,
-      "max_out": 900000,
-      "tiers": [
-        "free",
-        "fast",
-        "long"
-      ],
-      "exam": 3,
-      "last_ok": "2026-12-26"
-    },
-    {
-      "ref": "openrouter/openrouter/free",
-      "q": 52,
-      "context": 200000,
+      "context": 262144,
+      "max_out": 235929,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 4,
-      "last_ok": "2026-12-28"
-    },
-    {
-      "ref": "openrouter/scaledown/toolcall:free",
-      "q": 52,
-      "context": 1000000,
-      "max_out": 900000,
-      "tiers": [
-        "free",
-        "fast",
-        "long"
-      ],
       "exam": 3,
-      "last_ok": "2026-12-26"
+      "last_ok": "2026-12-28"
     },
     {
       "ref": "nvidia/poolside/laguna-xs-2.1",
@@ -281,10 +259,9 @@
       "last_ok": "2026-12-25"
     },
     {
-      "ref": "kilo/liquid/lfm-3-1.7b:free",
-      "q": 29,
-      "context": 262144,
-      "max_out": 8192,
+      "ref": "kilo/openrouter/free",
+      "q": 46,
+      "context": 200000,
       "tiers": [
         "free",
         "fast"
@@ -293,15 +270,62 @@
       "last_ok": "2026-12-28"
     },
     {
-      "ref": "openrouter/liquid/lfm-3-1.7b:free",
-      "q": 29,
+      "ref": "openrouter/openrouter/free",
+      "q": 46,
+      "context": 200000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2026-12-28"
+    },
+    {
+      "ref": "kilo/scaledown/toolcall:free",
+      "q": 42,
+      "context": 1000000,
+      "max_out": 900000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2026-12-28"
+    },
+    {
+      "ref": "openrouter/scaledown/toolcall:free",
+      "q": 42,
+      "context": 1000000,
+      "max_out": 900000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2026-12-28"
+    },
+    {
+      "ref": "kilo/liquid/lfm-3-1.7b:free",
+      "q": 35,
       "context": 262144,
       "max_out": 8192,
       "tiers": [
         "free",
         "fast"
       ],
-      "exam": 3,
+      "exam": 4,
+      "last_ok": "2026-12-28"
+    },
+    {
+      "ref": "openrouter/liquid/lfm-3-1.7b:free",
+      "q": 35,
+      "context": 262144,
+      "max_out": 8192,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
       "last_ok": "2026-12-28"
     }
   ],
