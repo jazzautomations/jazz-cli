@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-29T07:11:24Z",
+  "updated": "2026-12-29T20:00:53Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3.5-super-vl:free",
@@ -10,8 +10,8 @@
   "kilo_fast": [
     "particle-ai/particle-1:free",
     "prime-intellect/intellect-4:free",
-    "upstage/solar-mini-4-5-free",
-    "nvidia/nemotron-3.5-lightning:free"
+    "recursive/flint-v1.1:free",
+    "upstage/solar-mini-4-5-free"
   ],
   "models": [
     {
@@ -92,6 +92,18 @@
       "last_ok": "2026-12-26"
     },
     {
+      "ref": "kilo/recursive/flint-v1.1:free",
+      "q": 58,
+      "context": 262144,
+      "max_out": 235929,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-29"
+    },
+    {
       "ref": "kilo/upstage/solar-mini-4-5-free",
       "q": 58,
       "context": 524288,
@@ -129,6 +141,18 @@
       ],
       "exam": 4,
       "last_ok": "2026-12-26"
+    },
+    {
+      "ref": "openrouter/recursive/flint-v1.1:free",
+      "q": 58,
+      "context": 262144,
+      "max_out": 235929,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-29"
     },
     {
       "ref": "kilo/nvidia/nemotron-3.5-lightning:free",
@@ -225,6 +249,28 @@
       "last_ok": "2026-12-25"
     },
     {
+      "ref": "kilo/openrouter/free",
+      "q": 52,
+      "context": 200000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-29"
+    },
+    {
+      "ref": "openrouter/openrouter/free",
+      "q": 52,
+      "context": 200000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-29"
+    },
+    {
       "ref": "nvidia/poolside/laguna-xs-2.1",
       "q": 48,
       "tiers": [
@@ -233,28 +279,6 @@
       ],
       "exam": 4,
       "last_ok": "2026-12-25"
-    },
-    {
-      "ref": "kilo/openrouter/free",
-      "q": 46,
-      "context": 200000,
-      "tiers": [
-        "free",
-        "fast"
-      ],
-      "exam": 3,
-      "last_ok": "2026-12-29"
-    },
-    {
-      "ref": "openrouter/openrouter/free",
-      "q": 46,
-      "context": 200000,
-      "tiers": [
-        "free",
-        "fast"
-      ],
-      "exam": 3,
-      "last_ok": "2026-12-29"
     },
     {
       "ref": "kilo/scaledown/toolcall:free",
