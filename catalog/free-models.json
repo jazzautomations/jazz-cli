@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-12-30T06:29:10Z",
+  "updated": "2026-12-30T19:35:44Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3.5-super-vl:free",
@@ -225,6 +225,17 @@
       "last_ok": "2026-12-25"
     },
     {
+      "ref": "kilo/openrouter/free",
+      "q": 52,
+      "context": 200000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 4,
+      "last_ok": "2026-12-30"
+    },
+    {
       "ref": "kilo/recursive/flint-v1.1:free",
       "q": 52,
       "context": 262144,
@@ -237,16 +248,14 @@
       "last_ok": "2026-12-30"
     },
     {
-      "ref": "kilo/scaledown/toolcall:free",
+      "ref": "openrouter/openrouter/free",
       "q": 52,
-      "context": 1000000,
-      "max_out": 900000,
+      "context": 200000,
       "tiers": [
         "free",
-        "fast",
-        "long"
+        "fast"
       ],
-      "exam": 3,
+      "exam": 4,
       "last_ok": "2026-12-30"
     },
     {
@@ -262,19 +271,6 @@
       "last_ok": "2026-12-30"
     },
     {
-      "ref": "openrouter/scaledown/toolcall:free",
-      "q": 52,
-      "context": 1000000,
-      "max_out": 900000,
-      "tiers": [
-        "free",
-        "fast",
-        "long"
-      ],
-      "exam": 3,
-      "last_ok": "2026-12-30"
-    },
-    {
       "ref": "nvidia/poolside/laguna-xs-2.1",
       "q": 48,
       "tiers": [
@@ -285,9 +281,10 @@
       "last_ok": "2026-12-25"
     },
     {
-      "ref": "kilo/openrouter/free",
-      "q": 46,
-      "context": 200000,
+      "ref": "kilo/scaledown/toolcall:free",
+      "q": 42,
+      "context": 1000000,
+      "max_out": 900000,
       "tiers": [
         "free",
         "fast"
@@ -296,9 +293,10 @@
       "last_ok": "2026-12-30"
     },
     {
-      "ref": "openrouter/openrouter/free",
-      "q": 46,
-      "context": 200000,
+      "ref": "openrouter/scaledown/toolcall:free",
+      "q": 42,
+      "context": 1000000,
+      "max_out": 900000,
       "tiers": [
         "free",
         "fast"
