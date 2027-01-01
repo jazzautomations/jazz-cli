@@ -1,16 +1,16 @@
 {
   "v": 1,
-  "updated": "2027-01-01T06:57:25Z",
+  "updated": "2027-01-01T19:55:17Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
-    "kilo": "particle-ai/particle-1:free",
+    "kilo": "nvidia/nemotron-3-ultra-550b-a55b:free",
     "nvidia": "nvidia/nemotron-3.5-super-vl-120b-a12b",
-    "openrouter": "particle-ai/particle-1:free"
+    "openrouter": "nvidia/nemotron-3-ultra-550b-a55b:free"
   },
   "kilo_fast": [
     "nvidia/nemotron-3.5-super-vl:free",
+    "particle-ai/particle-1:free",
     "prime-intellect/intellect-4:free",
-    "recursive/flint-v1.1:free",
     "upstage/solar-mini-4-5-free"
   ],
   "models": [
@@ -54,6 +54,34 @@
       "last_ok": "2026-12-31"
     },
     {
+      "ref": "kilo/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "q": 75,
+      "context": 1000000,
+      "max_out": 65536,
+      "tiers": [
+        "free",
+        "coder",
+        "smart",
+        "long"
+      ],
+      "exam": 4,
+      "last_ok": "2027-01-01"
+    },
+    {
+      "ref": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+      "q": 75,
+      "context": 1000000,
+      "max_out": 65536,
+      "tiers": [
+        "free",
+        "coder",
+        "smart",
+        "long"
+      ],
+      "exam": 4,
+      "last_ok": "2027-01-01"
+    },
+    {
       "ref": "groq/openai/gpt-oss-120b",
       "q": 66,
       "context": 131072,
@@ -87,18 +115,6 @@
         "free",
         "fast",
         "long"
-      ],
-      "exam": 4,
-      "last_ok": "2027-01-01"
-    },
-    {
-      "ref": "kilo/recursive/flint-v1.1:free",
-      "q": 58,
-      "context": 262144,
-      "max_out": 235929,
-      "tiers": [
-        "free",
-        "fast"
       ],
       "exam": 4,
       "last_ok": "2027-01-01"
@@ -138,18 +154,6 @@
         "free",
         "fast",
         "long"
-      ],
-      "exam": 4,
-      "last_ok": "2027-01-01"
-    },
-    {
-      "ref": "openrouter/recursive/flint-v1.1:free",
-      "q": 58,
-      "context": 262144,
-      "max_out": 235929,
-      "tiers": [
-        "free",
-        "fast"
       ],
       "exam": 4,
       "last_ok": "2027-01-01"
@@ -260,19 +264,6 @@
       "last_ok": "2026-12-31"
     },
     {
-      "ref": "kilo/scaledown/toolcall:free",
-      "q": 52,
-      "context": 1000000,
-      "max_out": 900000,
-      "tiers": [
-        "free",
-        "fast",
-        "long"
-      ],
-      "exam": 3,
-      "last_ok": "2027-01-01"
-    },
-    {
       "ref": "openrouter/openrouter/free",
       "q": 52,
       "context": 200000,
@@ -284,19 +275,6 @@
       "last_ok": "2026-12-31"
     },
     {
-      "ref": "openrouter/scaledown/toolcall:free",
-      "q": 52,
-      "context": 1000000,
-      "max_out": 900000,
-      "tiers": [
-        "free",
-        "fast",
-        "long"
-      ],
-      "exam": 3,
-      "last_ok": "2027-01-01"
-    },
-    {
       "ref": "nvidia/poolside/laguna-xs-2.1",
       "q": 48,
       "tiers": [
@@ -305,6 +283,30 @@
       ],
       "exam": 4,
       "last_ok": "2026-12-25"
+    },
+    {
+      "ref": "kilo/scaledown/toolcall:free",
+      "q": 42,
+      "context": 1000000,
+      "max_out": 900000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2027-01-01"
+    },
+    {
+      "ref": "openrouter/scaledown/toolcall:free",
+      "q": 42,
+      "context": 1000000,
+      "max_out": 900000,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2027-01-01"
     },
     {
       "ref": "kilo/liquid/lfm-3-1.7b:free",
@@ -335,13 +337,11 @@
     "poolside/laguna-s-2.1:free",
     "cohere/north-mini-code:free",
     "minimax/minimax-m3.1-flash:free",
-    "nvidia/nemotron-3-ultra-550b-a55b:free",
     "upstage/solar-mini-4-5-free",
-    "nvidia/nemotron-3.5-super-vl:free"
+    "nvidia/nemotron-3.5-super-vl:free",
+    "particle-ai/particle-1:free"
   ],
   "dead": {
-    "kilo/nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-28",
-    "nvidia/nvidia/nemotron-3-ultra-550b-a55b": "2026-12-25",
-    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-28"
+    "nvidia/nvidia/nemotron-3-ultra-550b-a55b": "2026-12-25"
   }
 }
