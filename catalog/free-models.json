@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2027-01-01T19:55:17Z",
+  "updated": "2027-01-02T06:17:12Z",
   "defaults": {
     "groq": "openai/gpt-oss-120b",
     "kilo": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -65,7 +65,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -79,7 +79,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "groq/openai/gpt-oss-120b",
@@ -104,7 +104,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "kilo/prime-intellect/intellect-4:free",
@@ -130,7 +130,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "openrouter/particle-ai/particle-1:free",
@@ -143,7 +143,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "openrouter/prime-intellect/intellect-4:free",
@@ -169,7 +169,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b",
@@ -192,7 +192,7 @@
         "long"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "kilo/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
@@ -264,6 +264,18 @@
       "last_ok": "2026-12-31"
     },
     {
+      "ref": "kilo/recursive/flint-v1.1:free",
+      "q": 52,
+      "context": 262144,
+      "max_out": 235929,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2027-01-02"
+    },
+    {
       "ref": "openrouter/openrouter/free",
       "q": 52,
       "context": 200000,
@@ -273,6 +285,18 @@
       ],
       "exam": 4,
       "last_ok": "2026-12-31"
+    },
+    {
+      "ref": "openrouter/recursive/flint-v1.1:free",
+      "q": 52,
+      "context": 262144,
+      "max_out": 235929,
+      "tiers": [
+        "free",
+        "fast"
+      ],
+      "exam": 3,
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "nvidia/poolside/laguna-xs-2.1",
@@ -294,7 +318,7 @@
         "fast"
       ],
       "exam": 3,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "openrouter/scaledown/toolcall:free",
@@ -306,7 +330,7 @@
         "fast"
       ],
       "exam": 3,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "kilo/liquid/lfm-3-1.7b:free",
@@ -318,7 +342,7 @@
         "fast"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     },
     {
       "ref": "openrouter/liquid/lfm-3-1.7b:free",
@@ -330,7 +354,7 @@
         "fast"
       ],
       "exam": 4,
-      "last_ok": "2027-01-01"
+      "last_ok": "2027-01-02"
     }
   ],
   "retired": [
